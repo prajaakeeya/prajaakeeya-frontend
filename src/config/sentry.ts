@@ -2,8 +2,9 @@ import * as Sentry from '@sentry/react';
 
 // Query params that may carry a JWT or PII and must never reach Sentry.
 // `token` is the auth JWT (OAuth callback URL + SSE chat stream URL); `user`
-// is the url-encoded user JSON in the OAuth callback URL.
-const SENSITIVE_QUERY_KEYS = ['token', 'user'];
+// is the url-encoded user JSON in the OAuth callback URL; `code`/`state` are
+// the cookie-mode one-time OAuth exchange credentials + CSRF state.
+const SENSITIVE_QUERY_KEYS = ['token', 'user', 'code', 'state'];
 
 // Replaces the value of any sensitive query param in a URL-ish string with
 // `[redacted]`, leaving everything else intact. Works on absolute URLs,
@@ -75,6 +76,9 @@ export function initSentry(): void {
     beforeSend(event) {
       if (event.request?.url) {
         event.request.url = scrubUrl(event.request.url);
+      }
+      if (typeof event.request?.query_string === 'string') {
+        event.request.query_string = scrubUrl(event.request.query_string);
       }
       if (event.extra && typeof event.extra.url === 'string') {
         event.extra.url = scrubUrl(event.extra.url);

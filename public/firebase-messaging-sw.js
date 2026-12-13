@@ -39,7 +39,16 @@ function notificationLink(data) {
   if (data.FCM_MSG && data.FCM_MSG.data) {
     data = { ...data, ...data.FCM_MSG.data };
   }
-  return data.link || "/user/dashboard";
+  const link = data.link || "/user/dashboard";
+  // Only same-origin targets may be followed on notification tap. The backend
+  // sends relative in-app routes; an absolute cross-origin link here would
+  // turn a trusted notification tap into an open redirect.
+  try {
+    const url = new URL(link, self.location.origin);
+    return url.origin === self.location.origin ? link : "/user/dashboard";
+  } catch (e) {
+    return "/user/dashboard";
+  }
 }
 
 // Stash the pending deep-link route in the Cache API. The PAGE reads this when

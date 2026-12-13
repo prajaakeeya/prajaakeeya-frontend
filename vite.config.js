@@ -153,7 +153,14 @@ export default defineConfig(({ command, mode }) => {
             },
           },
           {
-            urlPattern: /\/api\/.*/i,
+            // Session-specific profile responses are excluded: the cache key
+            // is URL+method only (no Authorization/cookie), so caching
+            // /auth/me or /users/me could serve one user's profile to the
+            // next user of a shared/offline device within the TTL window.
+            urlPattern: ({ url }) =>
+              url.pathname.startsWith('/api/') &&
+              !url.pathname.endsWith('/auth/me') &&
+              !url.pathname.endsWith('/users/me'),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'api-cache',
