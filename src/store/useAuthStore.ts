@@ -63,6 +63,12 @@ const useAuthStore = create<AuthState>()(
         set({ token: null, user: null, isAdmin: false, isAuthenticated: false });
         setSentryUser(null);
         delete apiClient.defaults.headers.common.Authorization;
+        // Drop cached API responses too (mirrors logout): the SW api-cache is
+        // keyed by URL only, so leaving it behind could serve this user's
+        // responses to the next session on a shared device.
+        if (typeof window !== 'undefined' && 'caches' in window) {
+          void caches.delete('api-cache').catch(() => undefined);
+        }
         const preserveKeys = ['theme-storage', 'i18nextLng'];
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
