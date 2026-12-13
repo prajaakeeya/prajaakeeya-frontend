@@ -31,7 +31,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import meetingsService, { Meeting } from '../../services/meetingsService';
 import { getWards } from '../../services/wardService';
 import { Autocomplete } from '@mui/material';
-import { safeUrl } from '../../utils/safeUrl';
+import { safeMeetingUrl } from '../../utils/meetingUrl';
 
 const AdminMeetingsPage: React.FC = () => {
     const [meetings, setMeetings] = useState<Meeting[]>([]);
@@ -113,10 +113,12 @@ const AdminMeetingsPage: React.FC = () => {
     };
 
     const openMeetingLink = (url: string) => {
-        // C-SEC-4: meetingLink is user-supplied — block script-capable schemes.
-        const safe = safeUrl(url);
+        // Meeting links are aspirant-supplied: enforce the same https +
+        // known-platform allowlist used at creation time, not just the
+        // script-scheme denylist.
+        const safe = safeMeetingUrl(url);
         if (!safe) return;
-        window.open(safe, '_blank');
+        window.open(safe, '_blank', 'noopener,noreferrer');
     };
 
     return (

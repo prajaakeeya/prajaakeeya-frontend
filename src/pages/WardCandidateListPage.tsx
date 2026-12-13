@@ -80,6 +80,7 @@ import capitolActiveImg from '../assets/images/capitol1.webp';
 import { BRAND } from '../theme';
 import SopAgreementCard from '../components/aspirant/SopAgreementCard';
 import { safeUrl } from '../utils/safeUrl';
+import { safeMeetingUrl } from '../utils/meetingUrl';
 
 interface Candidate {
   id: number;
@@ -2625,11 +2626,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                     sx={{ mt: 1.2, height: 34, borderRadius: '8px', textTransform: 'none', fontWeight: 800, color: '#fff', fontSize: '0.74rem', ...getPlatformButtonStyle(meeting.platform), '&.Mui-disabled': { background: 'rgba(120,120,120,0.25)', color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.6)', '& .MuiSvgIcon-root': { color: isDark ? 'rgba(255,255,255,0.35)' : '#1976d2' } } }}
                                     onClick={() => {
                                       void trackInteraction(candidate.id);
-                                      const raw = meeting.meetingLink;
-                                      const prefixed = raw && !/^https?:\/\//i.test(raw) ? `https://${raw}` : raw;
-                                      // C-SEC-4: meetingLink is aspirant-supplied — never navigate to a
-                                      // script-capable scheme. safeUrl returns null for those; bail out.
-                                      const link = safeUrl(prefixed);
+                                      // Meeting links are aspirant-supplied: enforce the same
+                                      // https + known-platform allowlist used at creation time
+                                      // (safeUrl alone is only a script-scheme denylist, so any
+                                      // https phishing host would pass). Bail out otherwise.
+                                      const link = safeMeetingUrl(meeting.meetingLink);
                                       if (!link) return;
                                       // iOS standalone PWA / wrapped WebView silently no-ops window.open('_blank'),
                                       // which is why Instagram (and other) meeting links rendered blank on iOS while

@@ -219,8 +219,9 @@ function goTo(path: string): void {
 }
 
 /** Follow a notification deep link. Same-origin targets go through React Router
- *  (no full reload, no WKWebView host-allowlist round-trip); external URLs fall
- *  back to the browser, which the shell opens in SFSafariViewController.
+ *  (no full reload, no WKWebView host-allowlist round-trip). Cross-origin
+ *  targets are ignored: backend push links are relative in-app routes, and
+ *  following an absolute external URL here would be an open redirect.
  *  Shared by the iOS native bridge and the web-push stash consumer above.
  *
  *  On a cold launch (empty history) we first seed the user dashboard as a base
@@ -235,9 +236,8 @@ export function followDeepLink(link: string): void {
         goTo(DEEP_LINK_HOME);
       }
       goTo(path);
-    } else {
-      window.location.assign(link);
     }
+    // Cross-origin: ignore (see doc comment) rather than assigning.
   } catch {
     // Not a parseable URL — treat as an in-app relative path.
     if (isColdLaunch() && link !== DEEP_LINK_HOME) goTo(DEEP_LINK_HOME);
