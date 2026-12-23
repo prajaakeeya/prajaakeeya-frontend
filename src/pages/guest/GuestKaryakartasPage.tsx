@@ -127,7 +127,7 @@ const GuestKaryakartasPage: React.FC = () => {
               <CheckCircleIcon sx={{ color: '#22c55e', fontSize: 32 }} />
               <Box>
                 <Typography variant="h6" sx={{ fontFamily: FF_HEADING, fontWeight: 800, color: '#111827' }}>
-                  You're registered as a Karyakarta!
+                  You&apos;re registered as a Karyakarta!
                 </Typography>
                 <Typography variant="body2" sx={{ fontFamily: FF_HEADING, color: '#6B7280' }}>
                   Welcome to the team. Your voice matters in shaping our democracy.

@@ -544,7 +544,7 @@ const DisavowPage: React.FC = () => {
                 No filings yet
               </Typography>
               <Typography variant="body2" sx={{ fontFamily: FF_HEADING, color: '#9CA3AF', mb: 2 }}>
-                You haven't filed any disavow requests yet.
+                You haven&apos;t filed any disavow requests yet.
               </Typography>
               <Button variant="contained" startIcon={<FlagIcon />} sx={{ fontFamily: FF_HEADING, fontWeight: 700, bgcolor: BRAND.red }}>
                 File First Request

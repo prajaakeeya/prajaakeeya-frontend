@@ -345,7 +345,7 @@ const OathPage: React.FC = () => {
                 fullWidth
                 disabled={!pledged}
                 onClick={() => {
-                  try { localStorage.setItem('__PRAJKP_ONBOARDING__', 'pledged'); } catch {}
+                  try { localStorage.setItem('__PRAJKP_ONBOARDING__', 'pledged'); } catch { /* ignore storage errors */ }
                   navigate(flow === 'portal' ? '/register/portal' : '/register', { state: { fromPledge: true } });
                 }}
                 sx={{

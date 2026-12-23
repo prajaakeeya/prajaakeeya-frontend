@@ -49,7 +49,7 @@ const GuestContactPage: React.FC = () => {
                     Main Headquarters
                   </Typography>
                   <Typography variant="body2" sx={{ fontFamily: FF_HEADING, color: '#6B7280', lineHeight: 1.7 }}>
-                    No. 7A, "Sumane", 1st Cross, 6th Phase, BSK 3rd Stage,<br />
+                    No. 7A, &ldquo;Sumane&rdquo;, 1st Cross, 6th Phase, BSK 3rd Stage,<br />
                     Kathriguppe, Bengaluru, Karnataka - 560085
                   </Typography>
                 </Box>

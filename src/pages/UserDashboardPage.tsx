@@ -1073,7 +1073,7 @@ const heroBg = isDark
           >
             {t('userDashboard.actions.continueAspirantRegistration')}
           </Button>
-          <IconButton size="small" color="inherit" onClick={() => setPendingAlertDismissed(true)}>
+          <IconButton aria-label="Dismiss" size="small" color="inherit" onClick={() => setPendingAlertDismissed(true)}>
             <CloseIcon fontSize="small" />
           </IconButton>
         </Stack>
@@ -1097,7 +1097,7 @@ const heroBg = isDark
             >
               {t('userDashboard.actions.continueAspirantRegistration')}
             </Button>
-            <IconButton size="small" color="inherit" onClick={() => setPendingAlertDismissed(true)}>
+            <IconButton aria-label="Dismiss" size="small" color="inherit" onClick={() => setPendingAlertDismissed(true)}>
               <CloseIcon fontSize="small" />
             </IconButton>
           </Stack>

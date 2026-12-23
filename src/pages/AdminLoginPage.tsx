@@ -124,6 +124,7 @@ const AdminLoginPage = () => {
           : 'Switch to dark mode'
       }>
         <IconButton
+          aria-label="Toggle theme"
           onClick={toggleTheme}
           size="small"
           sx={{

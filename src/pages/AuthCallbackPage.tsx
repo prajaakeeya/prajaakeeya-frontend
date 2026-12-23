@@ -70,7 +70,7 @@ const AuthCallbackPage = () => {
     } else {
       setAuth(jwt, user);
     }
-    try { localStorage.setItem('__PRAJKP_ONBOARDING__', 'complete'); } catch {}
+    try { localStorage.setItem('__PRAJKP_ONBOARDING__', 'complete'); } catch { /* ignore storage errors */ }
     const isPortalRegister = sessionStorage.getItem('__PORTAL_REGISTER__') === '1';
     sessionStorage.removeItem('__PORTAL_REGISTER__');
     navigate(isPortalRegister ? '/portal' : '/', { replace: true });

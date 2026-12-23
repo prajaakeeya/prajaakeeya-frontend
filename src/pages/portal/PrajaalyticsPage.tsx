@@ -790,7 +790,7 @@ const PrajaalyticsPage: React.FC = () => {
                       </Box>
                     </Box>
                     <Typography variant="body2" sx={{ fontFamily: FF_HEADING, fontWeight: 500, color: '#4B5563', mb: 1 }}>
-                      "{feedback.comment}"
+                      &ldquo;{feedback.comment}&rdquo;
                     </Typography>
                     <Typography variant="caption" sx={{ fontFamily: FF_HEADING, fontWeight: 600, color: '#9CA3AF' }}>
                       {new Date(feedback.date).toLocaleDateString()}

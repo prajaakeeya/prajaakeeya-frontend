@@ -125,7 +125,7 @@ const UserChatPage: React.FC = () => {
                         }}>{t('discussion.roomLabel') || 'Interview room'}</Typography>
                     </Box>
                 </Box>
-                <IconButton onClick={() => navigate(-1)}><CloseIcon /></IconButton>
+                <IconButton aria-label="Go back" onClick={() => navigate(-1)}><CloseIcon /></IconButton>
             </Box>
             <Card sx={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
                 <CardContent sx={{ display: 'flex', flexDirection: 'column', p: { xs: 2, sm: 3 }, height: '100%', flex: 1 }}>

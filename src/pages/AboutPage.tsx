@@ -631,7 +631,7 @@ const AboutPage: React.FC = () => {
                 Are you a techie &amp; interested in Open Source?
               </Typography>
               <Typography sx={{ fontFamily: FF, fontSize: '0.9rem', color: isDark ? '#A0A5B0' : '#6B7280', lineHeight: 1.6 }}>
-                Prajaakeeya's frontend is open source. If you care about democracy and technology, we'd love your contribution — bug fixes, features, translations, anything helps.
+                Prajaakeeya&apos;s frontend is open source. If you care about democracy and technology, we&apos;d love your contribution — bug fixes, features, translations, anything helps.
               </Typography>
             </Box>
             <Box
