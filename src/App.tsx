@@ -21,6 +21,8 @@ import { COOKIE_AUTH } from "./config/authMode";
 const loadPush = () => import("./services/pushNotifications");
 import Preloader, { dismissPreloader } from "./components/Preloader";
 import OfflineBanner from "./components/OfflineBanner";
+import usePreferenceStore from "./store/usePreferenceStore";
+import { BRAND } from "./theme";
 
 // Coming Soon branch renders these BEFORE the <Suspense> boundary, so keep
 // them static (the legal pages are tiny and also reused in normal routes).
@@ -50,6 +52,7 @@ const AdminMunicipalityPage = lazy(() => import("./pages/admin/AdminMunicipality
 const AdminGramaPanchayatPage = lazy(() => import("./pages/admin/AdminGramaPanchayatPage"));
 const AdminAspirantListPage = lazy(() => import("./pages/admin/AdminAspirantListPage"));
 const UserRegisterPage = lazy(() => import("./pages/UserRegisterPage"));
+const PortalRegisterPage = lazy(() => import("./pages/PortalRegisterPage"));
 const AuthCallbackPage = lazy(() => import("./pages/AuthCallbackPage"));
 const UserConstituencyOnboardingPage = lazy(() => import("./pages/UserConstituencyOnboardingPage"));
 const UserDashboardPage = lazy(() => import("./pages/UserDashboardPage"));
@@ -69,10 +72,17 @@ const RegisteredAspirantsPage = lazy(() => import("./pages/RegisteredAspirantsPa
 const AspirantViewDetailsPage = lazy(() => import("./pages/AspirantViewDetailsPage"));
 const DemoAspirantViewPage = lazy(() => import("./pages/DemoAspirantViewPage"));
 const VotingResultPage = lazy(() => import("./pages/VotingResultPage"));
+const KattePage = lazy(() => import("./pages/KattePage"));
 const ErrorPage = lazy(() => import("./pages/ErrorPage"));
 const LoadingPage = lazy(() => import("./pages/LoadingPage"));
 const HomePage = lazy(() => import("./pages/HomePage"));
 const OathPage = lazy(() => import("./pages/OathPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const PreferencesPage = lazy(() => import("./pages/PreferencesPage"));
+const PortalPage = lazy(() => import("./pages/PortalPage"));
+const PrajaaVartePage = lazy(() => import("./pages/portal/PrajaaVartePage"));
+const PrajaalyticsPage = lazy(() => import("./pages/portal/PrajaalyticsPage"));
+const DisavowPage = lazy(() => import("./pages/portal/DisavowPage"));
 
 // Aspirant mobile route pages
 const AspirantProfilePage = lazy(() => import("./pages/aspirant/AspirantProfilePage"));
@@ -90,6 +100,10 @@ const GuestAspirantsPage = lazy(() => import("./pages/guest/GuestAspirantsPage")
 const GuestRegisteredAspirantsPage = lazy(() => import("./pages/guest/GuestRegisteredAspirantsPage"));
 const GuestCivicIssuesPage = lazy(() => import("./pages/guest/GuestCivicIssuesPage"));
 const GuestSopPage = lazy(() => import("./pages/guest/GuestSopPage"));
+const GuestContactPage = lazy(() => import("./pages/guest/GuestContactPage"));
+const GuestKaryakartasPage = lazy(() => import("./pages/guest/GuestKaryakartasPage"));
+const GuestStatsPage = lazy(() => import("./pages/guest/GuestStatsPage"));
+const GuestPlaceholderPage = lazy(() => import("./pages/guest/GuestPlaceholderPage"));
 
 const UserChatPage = lazy(() => import("./pages/UserChatPage"));
 
@@ -105,6 +119,7 @@ const RedirectIfAuth = ({ children }: { children: React.ReactElement }) => {
 const App = () => {
   const { t } = useTranslation();
   const { isAdmin, isAuthenticated, token, user, fetchProfile } = useAuthStore();
+  const { activeLayout } = usePreferenceStore();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -264,18 +279,77 @@ const App = () => {
 
   return (
     <>
-      {(location.pathname === "/" ||
-        location.pathname === "/index.html" ||
-        location.pathname === "/loading") && <Preloader />}
-      <OfflineBanner />
-      <Suspense
+      {activeLayout && (
+        <style>{`
+          /* Preferences Overrides */
+
+          /* --- REVERSE VIEW PREFERENCE --- */
+          .layout-pref-reverse .MuiGrid-container,
+          .layout-pref-reverse .MuiGrid2-container,
+          .layout-pref-reverse .MuiGrid-root.MuiGrid-container,
+          .layout-pref-reverse .MuiGrid2-root.MuiGrid2-container {
+            flex-direction: row-reverse !important;
+          }
+
+          /* --- STRAIGHT STACK VIEW PREFERENCE --- */
+          .layout-pref-straight .MuiGrid-item,
+          .layout-pref-straight .MuiGrid2-root:not(.MuiGrid2-container) {
+            max-width: 100% !important;
+            flex-basis: 100% !important;
+            width: 100% !important;
+          }
+
+          /* --- CARD OVER FLOW VIEW PREFERENCE --- */
+          .layout-pref-cardover .MuiGrid-item,
+          .layout-pref-cardover .MuiGrid2-root:not(.MuiGrid2-container) {
+            max-width: 100% !important;
+            flex-basis: 100% !important;
+            width: 100% !important;
+            position: sticky !important;
+            background-color: inherit;
+            border-radius: 12px;
+          }
+
+          /* Card over z-indexes for smooth overlapping transitions */
+          .layout-pref-cardover .MuiGrid-item:nth-of-type(1),
+          .layout-pref-cardover .MuiGrid2-root:nth-of-type(1) {
+            top: 100px !important;
+            z-index: 10 !important;
+          }
+
+          .layout-pref-cardover .MuiGrid-item:nth-of-type(2),
+          .layout-pref-cardover .MuiGrid2-root:nth-of-type(2) {
+            top: 130px !important;
+            z-index: 20 !important;
+          }
+
+          .layout-pref-cardover .MuiGrid-item:nth-of-type(3),
+          .layout-pref-cardover .MuiGrid2-root:nth-of-type(3) {
+            top: 160px !important;
+            z-index: 30 !important;
+          }
+
+          .layout-pref-cardover .MuiCard-root,
+          .layout-pref-cardover .MuiPaper-root {
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.15), 0 10px 30px rgba(0,0,0,0.15) !important;
+          }
+        `}</style>
+      )}
+
+      <Box className={activeLayout ? `layout-pref-${activeLayout}` : ""} sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+        {(location.pathname === "/" ||
+          location.pathname === "/index.html" ||
+          location.pathname === "/loading") && <Preloader />}
+        <OfflineBanner />
+        <Suspense
         fallback={
           <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            minHeight="100vh"
-          >
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minHeight: "100vh"
+            }}>
             <CircularProgress />
           </Box>
         }
@@ -288,6 +362,22 @@ const App = () => {
                 <HomePage />
               </RedirectIfAuth>
             }
+          />
+          <Route
+            path="/portal"
+            element={<PortalPage />}
+          />
+          <Route
+            path="/portal/prajaa-varte"
+            element={<PrajaaVartePage />}
+          />
+          <Route
+            path="/portal/prajaalytics"
+            element={<PrajaalyticsPage />}
+          />
+          <Route
+            path="/portal/disavow"
+            element={<DisavowPage />}
           />
           <Route
             path="/oath"
@@ -316,12 +406,17 @@ const App = () => {
                 </RedirectIfAuth>
               }
             />
+            <Route
+              path="/register/portal"
+              element={<PortalRegisterPage />}
+            />
           </Route>
 
           {/* Public routes accessible from landing page */}
           <Route element={<PublicLayout />}>
             {/* <Route path="/aspirantslist" element={<WardCandidateListPage />} /> */}
             <Route path="/elections" element={<VotingResultPage />} />
+            <Route path="/about" element={<AboutPage />} />
           </Route>
 
           {/* Signed SOP should use the same header as UserLayout */}
@@ -442,8 +537,13 @@ const App = () => {
               element={<WardVotersPage />}
             />
             <Route path="chat/:aspirantId" element={<UserChatPage />} />
+            <Route path="discussions" element={<KattePage />} />
             <Route path="sop" element={<SopPage />} />
             <Route path="notifications" element={<NotificationsPage />} />
+            <Route path="karyakartas" element={<GuestPlaceholderPage title="Karyakartas" />} />
+            <Route path="stats" element={<GuestPlaceholderPage title="Stats" />} />
+            <Route path="contact-us" element={<GuestPlaceholderPage title="Contact Us" />} />
+            <Route path="about" element={<AboutPage />} />
           </Route>
 
           {/* Guest routes — no auth required */}
@@ -465,11 +565,18 @@ const App = () => {
               path="aspirants/demo/view"
               element={<DemoAspirantViewPage />}
             />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="elections" element={<VotingResultPage />} />
+            <Route path="stats" element={<GuestStatsPage />} />
+            <Route path="contact-us" element={<GuestContactPage />} />
+            <Route path="karyakartas" element={<GuestKaryakartasPage />} />
+            <Route path="discussions" element={<KattePage />} />
           </Route>
 
           <Route path="/auth/callback" element={<AuthCallbackPage />} />
           <Route path="/oauth/success" element={<AuthCallbackPage />} />
           <Route path="/loading" element={<LoadingPage />} />
+          <Route path="/preferences" element={<PreferencesPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route
             path="/terms-and-conditions"
@@ -483,6 +590,7 @@ const App = () => {
           <Route path="*" element={<ErrorPage />} />
         </Routes>
       </Suspense>
+      </Box>
     </>
   );
 };
