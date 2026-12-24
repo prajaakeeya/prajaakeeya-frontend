@@ -44,6 +44,24 @@ interface AspirantForm {
   whatsappNumber?: string;
   // Detailed candidate responses are captured via the questionnaire `answers` array
 }
+export const resolveElectionType = async (
+  electionId: number | string,
+  cached: Election[],
+  fetcher: typeof fetchElectionsList = fetchElectionsList,
+): Promise<string | undefined> => {
+  const findType = (items: Election[]) =>
+    items.find((e) => String(e.id) === String(electionId))?.type;
+  const cachedType = findType(cached);
+  if (cachedType) return cachedType;
+  try {
+    const resp = await fetcher();
+    return findType(Array.isArray(resp.data) ? resp.data : []);
+  } catch {
+    return undefined;
+  }
+};
+
+export const registrationPartyForElection = (party: string | undefined, electionType: string | undefined) => !electionType ? undefined : (electionType === 'state_assembly' || electionType === 'municipal_corporation') ? 'Uttama Prajaakeeya Party' : party;
 
 const AspirantRegistrationPage = () => {
   const { t } = useTranslation();
@@ -290,11 +308,14 @@ const AspirantRegistrationPage = () => {
       return;
     }
 
+    const electionType = await resolveElectionType(values.electionId, electionsRef.current);
+    const registrationParty = registrationPartyForElection(values.party, electionType);
+    if (!registrationParty) { setError(t('forms.aspirant.messages.partyElectionVerification', { defaultValue: 'Please verify your election and party selection before continuing.' })); setLoading(false); return; }
     const payload: AspirantPayload = {
       name: values.name,
       electionId: values.electionId !== undefined && values.electionId !== '' ? Number(values.electionId) : undefined,
       constituencyId: values.constituencyId !== undefined && values.constituencyId !== '' ? Number(values.constituencyId) : undefined,
-      party: values.party,
+      party: registrationParty,
       age: values.age !== undefined && values.age !== null && values.age !== '' ? Number(values.age) : undefined,
       address: values.address,
       education: values.education,

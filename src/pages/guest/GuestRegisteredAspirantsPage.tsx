@@ -1,3 +1,4 @@
+import { displayAspirantParty as displayParty } from '../../utils/displayAspirantParty';
 import { useEffect, useState } from 'react';
 import {
     Box, Typography, CircularProgress, Table, TableHead, TableBody, TableRow, TableCell,
@@ -55,7 +56,7 @@ const GuestRegisteredAspirantsPage = () => {
         setAspirants(
             allAspirants.filter((a: any) =>
                 (a.name || '').toLowerCase().includes(lower) ||
-                (a.party || '').toLowerCase().includes(lower) ||
+                displayParty(a.party).toLowerCase().includes(lower) || (a.party || '').toLowerCase().includes(lower) ||
                 (a.electionName || '').toLowerCase().includes(lower) ||
                 (a.constituencyName || '').toLowerCase().includes(lower)
             )
@@ -138,7 +139,7 @@ const GuestRegisteredAspirantsPage = () => {
                                                 {a.name || ''}
                                             </Typography>
                                             <Stack direction="row" spacing={0.6} flexWrap="wrap" sx={{ mt: 0.4 }}>
-                                                <Chip label={a.party || 'Independent'} size="small" sx={{ fontSize: '0.68rem', height: 18, fontFamily: FF, bgcolor: 'rgba(245,168,0,0.12)', color: GOLD, border: '1px solid rgba(245,168,0,0.25)' }} />
+                                                <Chip label={displayParty(a.party)} size="small" sx={{ fontSize: '0.68rem', height: 18, fontFamily: FF, bgcolor: 'rgba(245,168,0,0.12)', color: GOLD, border: '1px solid rgba(245,168,0,0.25)' }} />
                                             </Stack>
                                             <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FF, display: 'block', mt: 0.3, lineHeight: 1.3 }}>
                                                 {a.electionName || ''}{a.constituencyName ? ` · ${a.constituencyName}` : ''}
@@ -198,7 +199,7 @@ const GuestRegisteredAspirantsPage = () => {
                                         </Stack>
                                     </TableCell>
                                     <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem' }}>
-                                        <Chip label={a.party || 'Independent'} size="small" sx={{ fontSize: '0.68rem', height: 20, fontFamily: FF, bgcolor: 'rgba(245,168,0,0.1)', color: GOLD, border: '1px solid rgba(245,168,0,0.22)' }} />
+                                        <Chip label={displayParty(a.party)} size="small" sx={{ fontSize: '0.68rem', height: 20, fontFamily: FF, bgcolor: 'rgba(245,168,0,0.1)', color: GOLD, border: '1px solid rgba(245,168,0,0.22)' }} />
                                     </TableCell>
                                     <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem', color: 'text.secondary' }}>{a.electionName || ''}</TableCell>
                                     <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem', color: 'text.secondary' }}>{a.constituencyName || ''}</TableCell>

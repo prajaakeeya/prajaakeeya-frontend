@@ -23,7 +23,7 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'en', changeLanguage: () => Promise.resolve() },
   }),
   Trans: ({ children }: any) => children,
-  initReactI18next: { type: '3rdParty', init: () => {} },
+  initReactI18next: { type: '3rdParty', init: () => { } },
 }));
 
 // Election + geography services — every fetch resolves with a valid empty shape.
@@ -135,4 +135,26 @@ describe('CandidateInformationStep', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Update Profile' }));
     expect(screen.getByTestId('picker-open')).toBeInTheDocument();
   });
+  it('shows the party label for an existing municipal aspirant without changing the stored value', async () => {
+    vi.mocked(fetchElections).mockResolvedValueOnce({ data: [{ id: 1, type: 'municipal_corporation' }] } as any);
+    const setValue = vi.fn();
+    const watch = vi.fn((name: string) => name === 'electionId' ? '1' : name === 'party' ? 'Independent' : '');
+    renderWithProviders(<CandidateInformationStep {...makeProps({ watch, setValue, user: { name: 'Asha Rao', aspirantId: 99 } })} />);
+    await waitFor(() => expect(fetchElections).toHaveBeenCalled());
+    expect(screen.getByLabelText('forms.aspirant.party')).toBeDisabled();
+    expect(screen.getByLabelText('forms.aspirant.party')).toHaveValue('Uttama Prajaakeeya Party');
+    expect(screen.queryByRole('combobox', { name: 'forms.aspirant.party' })).not.toBeInTheDocument();
+    expect(setValue).not.toHaveBeenCalledWith('party', 'Uttama Prajaakeeya Party', expect.anything());
+  });
+  it('shows UPP as the fixed party for new municipal applicants', async () => { vi.mocked(fetchElections).mockResolvedValueOnce({ data: [{ id: 2, type: 'municipal_corporation' }] } as any); const watch = vi.fn((name: string) => name === 'electionId' ? '2' : name === 'party' ? 'Independent' : ''); renderWithProviders(<CandidateInformationStep {...makeProps({ watch })} />); await waitFor(() => expect(fetchElections).toHaveBeenCalled()); expect(screen.getByLabelText('forms.aspirant.party')).toBeDisabled(); expect(screen.queryByRole('combobox', { name: 'forms.aspirant.party' })).not.toBeInTheDocument(); expect(screen.getByLabelText('forms.aspirant.party')).toHaveValue('Uttama Prajaakeeya Party'); });
+  it('shows UPP as the fixed party for new Assembly applicants', async () => { vi.mocked(fetchElections).mockResolvedValueOnce({ data: [{ id: 2, type: 'state_assembly' }] } as any); const watch = vi.fn((name: string) => name === 'electionId' ? '2' : name === 'party' ? 'Independent' : ''); renderWithProviders(<CandidateInformationStep {...makeProps({ watch })} />); await waitFor(() => expect(fetchElections).toHaveBeenCalled()); expect(screen.getByLabelText('forms.aspirant.party')).toBeDisabled(); expect(screen.queryByRole('combobox', { name: 'forms.aspirant.party' })).not.toBeInTheDocument(); expect(screen.getByLabelText('forms.aspirant.party')).toHaveValue('Uttama Prajaakeeya Party'); });
+});
+
+it("does not reset the party while switching tabs", async () => {
+  const setValue = vi.fn();
+  const watch = vi.fn((name: string) => name === "party" ? "Uttama Prajaakeeya Party" : "");
+  renderWithProviders(<CandidateInformationStep {...makeProps({ watch, setValue })} />);
+  await waitFor(() => expect(fetchElections).toHaveBeenCalled());
+  fireEvent.click(screen.getByText("userDashboard.actions.myStateAssemblyAspirants"));
+  expect(setValue).not.toHaveBeenCalledWith("party", "Independent");
 });

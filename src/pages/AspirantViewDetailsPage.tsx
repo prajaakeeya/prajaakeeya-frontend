@@ -1,3 +1,4 @@
+import { displayAspirantParty } from '../utils/displayAspirantParty';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
@@ -256,7 +257,7 @@ const AspirantViewDetailsPage: React.FC = () => {
                                     </Tooltip>
                                 )}
                                 <Chip
-                                    label={aspirant.party || 'Independent'}
+                                    label={displayAspirantParty(aspirant.party)}
                                     size="small"
                                     sx={{ fontFamily: FF, fontWeight: 700, fontSize: '0.68rem', height: 20, bgcolor: isDark ? 'rgba(245,168,0,0.18)' : 'rgba(245,168,0,0.14)', color: isDark ? '#F5A800' : '#92400e', border: `1px solid ${isDark ? 'rgba(245,168,0,0.4)' : 'rgba(245,168,0,0.3)'}` }}
                                 />

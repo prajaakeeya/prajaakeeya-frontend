@@ -160,7 +160,7 @@ const AdminLoginPage = () => {
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
             }}>
-              {i18n.language === 'kn' ? 'ದಿ ರಿಯಲ್ ಪ್ರಜಾಕೀಯ' : 'The Real Prajaakeeya'}
+              {i18n.language === 'kn' ? 'ಉತ್ತಮ ಪ್ರಜಾಕೀಯ ಪಕ್ಷ' : 'Uttama Prajaakeeya Party'}
             </Typography>
           </Box>
 

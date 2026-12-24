@@ -70,6 +70,7 @@ describe('AspirantViewDetailsPage', () => {
   it('renders the aspirant name after loading', async () => {
     renderWithProviders(<AspirantViewDetailsPage />);
     expect(await screen.findByText('Ravi Kumar')).toBeInTheDocument();
+    expect(screen.getByText('Uttama Prajaakeeya Party')).toBeInTheDocument();
   });
 
   it('renders the Personal Information section heading', async () => {

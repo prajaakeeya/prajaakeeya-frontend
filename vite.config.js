@@ -38,7 +38,7 @@ export default defineConfig(({ command, mode }) => {
       includeAssets: ['prajakeeya.png', 'images/**/*'],
       devOptions: { enabled: false },
       manifest: {
-        name: 'Prajaakeeya - Multi-Election Democratic Platform',
+        name: 'Uttama Prajaakeeya Party',
         short_name: 'Prajaakeeya',
         description: 'Prajaakeeya - Your Voice, Your Rule, Your Vote',
         start_url: '/',

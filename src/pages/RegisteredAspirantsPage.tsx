@@ -1,3 +1,4 @@
+import { displayAspirantParty } from '../utils/displayAspirantParty';
 import React, { useEffect, useState } from 'react';
 import {
     Box, Typography, CircularProgress, Table, TableHead, TableBody, TableRow, TableCell,
@@ -130,7 +131,7 @@ const RegisteredAspirantsPage: React.FC = () => {
                                                     {a.name || ''}
                                                 </Typography>
                                                 <Stack direction="row" spacing={0.5} flexWrap="wrap" sx={{ mt: 0.4 }}>
-                                                    <Chip label={a.party || 'Independent'} size="small" sx={{ fontSize: '0.7rem', height: 20 }} />
+                                                    <Chip label={displayAspirantParty(a.party)} size="small" sx={{ fontSize: '0.7rem', height: 20 }} />
                                                 </Stack>
                                                 <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FF, display: 'block', mt: 0.3 }}>
                                                     {a.electionName || ''}{a.constituencyName ? ` · ${a.constituencyName}` : ''}
@@ -177,7 +178,7 @@ const RegisteredAspirantsPage: React.FC = () => {
                                                     <Typography sx={{ fontFamily: FF, fontWeight: 700, fontSize: '0.9rem' }}>{a.name || ''}</Typography>
                                                 </Stack>
                                             </TableCell>
-                                            <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem' }}>{a.party || 'Independent'}</TableCell>
+                                            <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem' }}>{displayAspirantParty(a.party)}</TableCell>
                                             <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem' }}>{a.electionName || ''}</TableCell>
                                             <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem' }}>{a.constituencyName || ''}</TableCell>
                                             <TableCell sx={{ width: 32, p: 0.5 }}><ChevronRightIcon sx={{ color: 'text.disabled', fontSize: '1.1rem' }} /></TableCell>

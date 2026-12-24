@@ -539,7 +539,7 @@ const UserDashboardPage = () => {
         </Box>
         <Stack spacing={0.375} alignItems="center" sx={{ px: 2.5, py: 2, position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <Typography sx={{ fontFamily: FF, fontWeight: 800, fontSize: '1.5rem', color: GOLD, lineHeight: 1.1 }}>
-            {isKannada ? 'ದಿ ರಿಯಲ್ ಪ್ರಜಾಕೀಯ' : 'The Real Prajaakeeya'}
+            {isKannada ? 'ಉತ್ತಮ ಪ್ರಜಾಕೀಯ ಪಕ್ಷ' : 'Uttama Prajaakeeya Party'}
           </Typography>
           {!isAspirant && <Box sx={{ fontSize: '1.4rem', lineHeight: 1, mt: 1 }}>👑</Box>}
           <Stack direction="row" spacing={0.6} alignItems="center">

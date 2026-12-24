@@ -226,7 +226,7 @@ const WardVotersPage: React.FC = () => {
                             size="small"
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
-                            placeholder={isKannada ? 'ದಿ ರಿಯಲ್ ಪ್ರಜಾಕೀಯರನ್ನು ಹುಡುಕಿ' : 'Search The Real Prajaakeeyan'}
+                            placeholder={isKannada ? 'ಮತದಾರರನ್ನು ಹುಡುಕಿ' : 'Search voters'}
                             sx={{
                                 '& .MuiOutlinedInput-root': { borderRadius: 2 },
                                 '& input::placeholder': { fontSize: '0.75rem' },

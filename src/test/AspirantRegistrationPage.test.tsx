@@ -20,7 +20,7 @@
 //   - Auth store seeded per test.
 
 import { renderWithProviders, screen, waitFor } from './test-utils';
-import AspirantRegistrationPage from '../pages/AspirantRegistrationPage';
+import AspirantRegistrationPage, { registrationPartyForElection } from '../pages/AspirantRegistrationPage';
 import useAuthStore from '../store/useAuthStore';
 import { fetchElections } from '../services/electionService';
 
@@ -30,7 +30,7 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'en', changeLanguage: () => Promise.resolve() },
   }),
   Trans: ({ children }: any) => children,
-  initReactI18next: { type: '3rdParty', init: () => {} },
+  initReactI18next: { type: '3rdParty', init: () => { } },
 }));
 
 const navigate = vi.fn();
@@ -124,3 +124,4 @@ describe('AspirantRegistrationPage', () => {
     expect(screen.queryByText('forms.aspirant.title')).not.toBeInTheDocument();
   });
 });
+it('resolves and validates a registration party by election', () => { expect(registrationPartyForElection('Independent', 'state_assembly')).toBe('Uttama Prajaakeeya Party'); expect(registrationPartyForElection('Independent', 'municipal_corporation')).toBe('Uttama Prajaakeeya Party'); expect(registrationPartyForElection('Uttama Prajaakeeya Party', 'municipal_corporation')).toBe('Uttama Prajaakeeya Party'); expect(registrationPartyForElection('Independent', 'lok_sabha')).toBe('Independent'); expect(registrationPartyForElection('Independent', undefined)).toBeUndefined(); expect(registrationPartyForElection("Uttama Prajaakeeya Party", "gram_panchayat")).toBe("Uttama Prajaakeeya Party"); });

@@ -111,6 +111,7 @@ interface UserInfo {
   age?: number | null;
   wardId?: number | null;
   category?: string | null;
+  aspirantId?: number | null;
 }
 
 // ── Props ──────────────────────────────────────────────────────────────────
@@ -728,15 +729,13 @@ const CandidateInformationStep = ({
     {
       id: 'party', colXs: 12, colMd: 6,
       node: (
-        <TextField
-          fullWidth
-          label={t('forms.aspirant.party')}
-          value={t('forms.aspirant.defaults.party')}
-          placeholder={t('forms.aspirant.party')}
-          disabled
-          InputLabelProps={{ shrink: true, sx: { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)', fontFamily: FF } }}
-          sx={disabledFieldSx}
-        />
+          <TextField
+            fullWidth
+            label={t('forms.aspirant.party')}
+            value={(selectedElectionForAge?.type === 'state_assembly' || selectedElectionForAge?.type === 'municipal_corporation') ? t('forms.aspirant.uppParty', { defaultValue: 'Uttama Prajaakeeya Party' }) : t('forms.aspirant.defaults.party')}
+            disabled
+            sx={disabledFieldSx}
+          />
       ),
     },
     {

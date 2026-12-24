@@ -60,6 +60,9 @@ describe('RegisteredAspirantsPage (/user/registered-aspirants)', () => {
     expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
     expect(screen.getByText('Ravi Kumar')).toBeInTheDocument();
     expect(screen.getByText('Bangalore North')).toBeInTheDocument();
+    expect(screen.getByText('Uttama Prajaakeeya Party')).toBeInTheDocument();
+    expect(screen.getByText('XYZ Party')).toBeInTheDocument();
+    expect(sampleAspirants[0].party).toBe('Independent');
   });
 
   it('shows the empty state when no aspirants are returned', async () => {

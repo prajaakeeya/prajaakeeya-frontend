@@ -90,9 +90,9 @@ describe('UserDashboardPage', () => {
 
   it('renders the desktop hero banner heading', () => {
     renderWithProviders(<UserDashboardPage />, { route: '/user/dashboard' });
-    // Non-aspirant hero shows the English brand line ("The Real Prajaakeeya")
+    // Non-aspirant hero shows the English brand line ("Uttama Prajaakeeya Party")
     // since i18n.language is 'en'.
-    expect(screen.getByText('The Real Prajaakeeya')).toBeInTheDocument();
+    expect(screen.getByText('Uttama Prajaakeeya Party')).toBeInTheDocument();
   });
 
   it('renders the embedded aspirants list (WardCandidateListPage)', () => {

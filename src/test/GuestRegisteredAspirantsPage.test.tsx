@@ -23,7 +23,7 @@ const i18n = { language: 'en', changeLanguage: () => Promise.resolve(), t };
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t, i18n }),
   Trans: ({ children }: any) => children,
-  initReactI18next: { type: '3rdParty', init: () => {} },
+  initReactI18next: { type: '3rdParty', init: () => { } },
 }));
 
 const navigate = vi.fn();
@@ -95,6 +95,32 @@ describe('GuestRegisteredAspirantsPage (/guest/registered-aspirants)', () => {
     expect(screen.getByText('Ravi Kumar')).toBeInTheDocument();
     // The page does not refetch on search; only the mount call happened.
     expect(getAllAspirants).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows and searches the display party without changing stored affiliations', async () => {
+    renderWithProviders(<GuestRegisteredAspirantsPage />, { route: '/guest/registered-aspirants' });
+    expect(await screen.findByText('Uttama Prajaakeeya Party')).toBeInTheDocument();
+    expect(screen.queryByText('Independent')).not.toBeInTheDocument();
+    expect(screen.getByText('XYZ Party')).toBeInTheDocument();
+    expect(sampleAspirants[0].party).toBe('Independent');
+    fireEvent.change(screen.getByPlaceholderText('Search by name, party, election...'), { target: { value: 'Uttama Prajaakeeya Party' } });
+    await waitFor(() => expect(screen.queryByText('Ravi Kumar')).not.toBeInTheDocument());
+    expect(screen.getByText('Asha Rao')).toBeInTheDocument();
+
+  });
+
+  it('shows the fallback party in mobile cards without changing data', async () => {
+    const matchMedia = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true, addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn() } as any);
+    vi.mocked(getAllAspirants).mockResolvedValue({ data: { data: [{ ...sampleAspirants[0], party: null }, sampleAspirants[1]], total: 2, totalPages: 1 } } as any);
+    try {
+      renderWithProviders(<GuestRegisteredAspirantsPage />, { route: '/guest/registered-aspirants' });
+      expect(await screen.findByText('Uttama Prajaakeeya Party')).toBeInTheDocument();
+      expect(screen.getByText('XYZ Party')).toBeInTheDocument();
+      expect(sampleAspirants[0].party).toBe('Independent');
+
+    } finally {
+      matchMedia.mockRestore();
+    }
   });
 
   it('shows an error message when the fetch fails', async () => {

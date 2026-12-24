@@ -372,7 +372,7 @@
       },
       "documents": {
         "title": "Upload Required Documents",
-        "subtitle": "Please download the SOP of The Real Prajaakeeya, sign it in both language sections, and upload the signed document below.",
+        "subtitle": "Please download the SOP of Uttama Prajaakeeya Party, sign it in both language sections, and upload the signed document below.",
         "agreementsTitle": "Please download and read the following documents before proceeding",
         "agreements": {
           "terms": "Agreement: Candidate Terms",
@@ -1577,7 +1577,7 @@
         "subtitle": "We'll send a 6-digit OTP to your email"
       },
       "oath": {
-        "title": "The Real Prajaakeeya",
+        "title": "Uttama Prajaakeeya Party",
         "subtitle": "Please read before agreeing",
         "scrollHint": "↓ scroll to continue",
         "fullRead": "Read Full Oath",
@@ -1608,7 +1608,7 @@
       "epicNote": "We collect the Voter ID (EPIC) only to allocate the correct ward based on your voting area.",
       "alreadyHaveAccount": "Already have an account?",
       "signIn": "Login",
-      "welcomeMessage": "Welcome to The Real Prajaakeeya!",
+      "welcomeMessage": "Welcome to Uttama Prajaakeeya Party!",
       "welcomeTo": "Welcome to",
       "welcomeHighlight": "I am a revolutionary citizen who has decided to take responsibility.",
       "continueButton": "Continue →",

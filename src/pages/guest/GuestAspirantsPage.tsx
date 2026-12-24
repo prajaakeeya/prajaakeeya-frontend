@@ -1,3 +1,4 @@
+import { displayAspirantParty } from '../../utils/displayAspirantParty';
 import { useEffect, useRef, useState } from 'react';
 import {
   Box, Typography, Card, CardContent, Avatar, CircularProgress, Stack, useTheme,
@@ -487,7 +488,7 @@ const GuestAspirantsPage = () => {
                         </Box>
                         {asp.party && (
                           <Chip
-                            label={asp.party.toLowerCase() !== 'independent' ? asp.party : t('forms.aspirant.defaults.party', { defaultValue: 'Independent' })}
+                            label={displayAspirantParty(asp.party)}
                             size="small"
                             sx={{ borderRadius: '6px', bgcolor: 'rgba(245,168,0,0.12)', color: GOLD, border: '1px solid rgba(245,168,0,0.3)', fontWeight: 700, fontSize: '0.65rem', flexShrink: 0, height: 20 }}
                           />

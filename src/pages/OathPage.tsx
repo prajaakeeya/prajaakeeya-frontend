@@ -92,19 +92,7 @@ const OathPage: React.FC = () => {
           <Typography sx={{ fontFamily: '"Bebas Neue", "Impact", sans-serif', fontSize: { xs: '1.4rem', sm: '1.7rem' }, letterSpacing: '0.08em', lineHeight: 1.4, px: 2, py: 0.5, background: isDark ? 'linear-gradient(135deg, #E02010 0%, #FFCB00 45%, #F5A800 100%)' : 'linear-gradient(135deg, #E02010 0%, #c32d0c 45%, #ff9500 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
             {t('pages.login.oath.title')}
           </Typography>
-          <Typography
-            sx={{
-              fontFamily: '"Bebas Neue", "Impact", sans-serif',
-              fontSize: { xs: '1.1rem', sm: '1.3rem' },
-              letterSpacing: '0.25em',
-              color: isDark ? '#ffffff' : '#000000',
-              textShadow: isDark ? '0 0 4px rgba(255,255,255,0.4)' : 'none',
-              textTransform: 'uppercase',
-            }}
-          >
-            {t('forms.aspirant.defaults.party')}
-          </Typography>
-        </Box>
+          </Box>
 
         <Stack spacing={1.5} sx={{ width: '100%' }}>
           {oathParagraphs.map((text, idx) => (
