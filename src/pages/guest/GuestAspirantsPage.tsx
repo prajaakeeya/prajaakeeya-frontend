@@ -463,8 +463,8 @@ const GuestAspirantsPage = () => {
                     </Box>
 
                     <Box sx={{ flex: 1, minWidth: 0 }}>
-                      <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1 }}>
-                        <Box sx={{ minWidth: 0, pr: 1 }}>
+                      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.75 }}>
+                        <Box sx={{ minWidth: 0, maxWidth: '100%', overflowWrap: 'anywhere' }}>
                           <Typography sx={{ fontWeight: 800, fontSize: '0.98rem', lineHeight: 1.25, color: textPrimary, fontFamily: FF }}>
                             {isKannada ? (asp.nameKn || asp.name || 'Aspirant') : (asp.nameEn || asp.name || 'Aspirant')}
                           </Typography>
@@ -490,7 +490,7 @@ const GuestAspirantsPage = () => {
                           <Chip
                             label={displayAspirantParty(asp.party)}
                             size="small"
-                            sx={{ borderRadius: '6px', bgcolor: 'rgba(245,168,0,0.12)', color: GOLD, border: '1px solid rgba(245,168,0,0.3)', fontWeight: 700, fontSize: '0.65rem', flexShrink: 0, height: 20 }}
+                            sx={{ borderRadius: '6px', bgcolor: 'rgba(245,168,0,0.12)', color: GOLD, border: '1px solid rgba(245,168,0,0.3)', fontWeight: 700, fontSize: '0.65rem', maxWidth: '100%', height: 'auto', minHeight: 20, '& .MuiChip-label': { whiteSpace: 'normal', overflowWrap: 'anywhere', py: '2px' } }}
                           />
                         )}
                       </Box>

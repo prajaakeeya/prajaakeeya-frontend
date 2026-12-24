@@ -1,3 +1,4 @@
+import { displayAspirantParty } from '../utils/displayAspirantParty';
 import { useEffect, useState, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Portal from '@mui/material/Portal';
@@ -2430,7 +2431,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                 label={(() => {
                                   const INDEPENDENT_VARIANTS = ['independent', 'ಸ್ವತಂತ್ರ'];
                                   const isIndependent = !candidate.party || INDEPENDENT_VARIANTS.includes(candidate.party.toLowerCase().trim());
-                                  return isIndependent ? t('forms.aspirant.defaults.party') : candidate.party;
+                                  return displayAspirantParty(isIndependent ? null : candidate.party);
                                 })()}
                                 size="small"
                                 sx={{ borderRadius: '6px', bgcolor: 'rgba(245,168,0,0.12)', color: GOLD, border: '1px solid rgba(245,168,0,0.3)', fontWeight: 700, fontSize: '0.65rem', flexShrink: 0, height: 20 }}

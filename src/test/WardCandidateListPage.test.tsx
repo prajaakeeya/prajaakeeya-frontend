@@ -170,4 +170,20 @@ describe('WardCandidateListPage', () => {
     fireEvent.click(screen.getByText('userDashboard.actions.myStateAssemblyAspirants'));
     expect(screen.getByText('pages.wardCandidates.title')).toBeInTheDocument();
   });
+
+  it('displays the party label for independent candidates without changing other parties', async () => {
+    const { fetchAspirantsByConstituency } = await import('../services/aspirantService');
+    vi.mocked(fetchAspirantsByConstituency).mockResolvedValue({ data: [
+      { id: 101, name: 'Synthetic Aspirant', party: 'Independent', status: 'approved', documentStatus: 'completed' },
+      { id: 102, name: 'Other Aspirant', party: 'Other Party', status: 'approved', documentStatus: 'completed' },
+    ] } as any);
+    renderWithProviders(<WardCandidateListPage />, { route: '/' });
+    const { waitFor } = await import('@testing-library/react');
+    await waitFor(() => {
+      expect(screen.getByText('Synthetic Aspirant')).toBeInTheDocument();
+      expect(screen.getByText('Uttama Prajaakeeya Party')).toBeInTheDocument();
+      expect(screen.getByText('Other Party')).toBeInTheDocument();
+      expect(screen.queryByText('Independent')).not.toBeInTheDocument();
+    }, { timeout: 8000 });
+  });
 });
