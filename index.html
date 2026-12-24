@@ -407,6 +407,8 @@
       animation: plFadeSlideUp .6s 3.7s ease both
     }
 
+    #pl-new-party { margin-top: -14px; }
+    #pl-new-sub { text-align: center; letter-spacing: clamp(2px, 0.5vw, 4px); }
     .pl-tagline-wrap {
       position: absolute;
       bottom: -78px;
@@ -713,6 +715,7 @@
       <div class="pl-word-new">
         <div class="pl-new-prefix" id="pl-new-prefix">ಉತ್ತಮ</div>
         <div class="pl-new-word" id="pl-new-word">ಪ್ರಜಾಕೀಯ</div>
+      <div class="pl-new-prefix" id="pl-new-party">ಪಕ್ಷ</div>
         <div class="pl-new-kannada" id="pl-new-sub">UTTAMA PRAJAAKEEYA PARTY</div>
       </div>
 
@@ -772,6 +775,7 @@
         s('pl-old-sub', d.oldSub);
         s('pl-new-prefix', d.prefix);
         s('pl-new-word', d.nw);
+      if (lang !== 'kn') document.getElementById('pl-new-party').style.display = 'none';
         s('pl-new-sub', d.nwSub);
         s('pl-art-a', d.a);
         s('pl-art-r', d.r);
