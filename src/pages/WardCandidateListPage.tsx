@@ -1635,10 +1635,10 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       py: { xs: 1.4, sm: 1.6 },
                       borderRadius: 2,
                       border: isActive
-                        ? '1.5px solid rgba(245,168,0,0.55)'
+                        ? '1.5px solid rgba(139,164,184,0.65)'
                         : `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,24,39,0.08)'}`,
                       background: isActive
-                        ? 'linear-gradient(135deg, rgba(245,168,0,0.95) 0%, rgba(224,32,16,0.85) 100%)'
+                        ? '#465F76'
                         : isDark
                           ? 'rgba(255,255,255,0.03)'
                           : 'rgba(17,24,39,0.02)',
@@ -3118,9 +3118,9 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                 startIcon={<WhatsAppIcon sx={{ fontSize: 16 }} />}
                                 sx={{
                                   minHeight: 40, borderRadius: '8px', textTransform: 'none', fontWeight: 700,
-                                  background: '#25D366', color: '#fff', border: '1px solid rgba(37,211,102,0.12)',
+                                  background: '#465F76', color: '#fff', border: '1px solid rgba(139,164,184,0.35)',
                                   fontSize: '0.72rem',
-                                  '&:hover': { background: '#1fa851' },
+                                  '&:hover': { background: '#344B60' },
                                 }}
                                 onClick={() => {
                                   const _contactTs = Date.now();
@@ -3163,8 +3163,8 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                 sx={{
                                   px: 1.25, py: 0.45, minWidth: 84, minHeight: 40, borderRadius: 1.2,
                                   textTransform: 'none', fontWeight: 700, fontSize: '0.68rem',
-                                  background: GOLD, color: '#fff', border: '1px solid rgba(245,168,0,0.3)',
-                                  '&:hover': { bgcolor: '#FFD700', background: '#FFD700', color: '#111', border: '1px solid #FFD700' }
+                                  background: '#465F76', color: '#fff', border: '1px solid rgba(139,164,184,0.35)',
+                                  '&:hover': { bgcolor: '#344B60', background: '#344B60', color: '#fff', border: '1px solid #7890A4' }
                                 }}
                                 variant="outlined"
                               >
@@ -3183,9 +3183,9 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                               startIcon={<ForumIcon sx={{ fontSize: 16 }} />}
                               sx={{
                                 minHeight: 40, borderRadius: '8px', textTransform: 'none', fontWeight: 700,
-                                color: '#fff', background: `linear-gradient(135deg, ${BRAND.red} 0%, ${BRAND.red2} 100%)`,
+                                color: '#fff', background: `#465F76`,
                                 fontSize: '0.72rem',
-                                '&:hover': { background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.red} 100%)` },
+                                '&:hover': { background: `#344B60` },
                               }}
                               onClick={() => {
                                 const _contactTs = Date.now();

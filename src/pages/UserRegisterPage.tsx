@@ -660,7 +660,7 @@ const UserRegisterPage = () => {
                 inset: 0,
                 zIndex: 99999,
                 background: isDark
-                  ? "radial-gradient(ellipse at 50% 30%, #1a0505 0%, #0d0000 60%, #000 100%)"
+                  ? "radial-gradient(ellipse at 50% 30%, #303A48 0%, #2D3643 60%, #252D39 100%)"
                   : "radial-gradient(ellipse at 50% 30%, #fffaf4 0%, #f9f4eb 60%, #f3ede3 100%)",
                 display: "flex",
                 flexDirection: "column",
