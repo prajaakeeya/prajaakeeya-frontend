@@ -3796,7 +3796,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                 exit={{ opacity: 0, transition: { duration: 0.6 } }}
                 style={{
                   position: 'fixed', inset: 0, zIndex: 9999,
-                  background: 'radial-gradient(ellipse at 50% 15%, #2a1008 0%, #150E0E 55%, #0d0505 100%)',
+                  background: 'linear-gradient(160deg, #303A48 0%, #2D3643 50%, #252D39 100%)',
                   display: 'flex', flexDirection: 'column', alignItems: 'center',
                   justifyContent: 'center', overflow: 'hidden', padding: '24px',
                 }}
@@ -3959,7 +3959,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                 exit={{ opacity: 0, scale: 0.9, y: 16 }}
                 transition={{ duration: 0.4, type: 'spring', stiffness: 260, damping: 22 }}
                 style={{
-                  background: isDark ? 'linear-gradient(160deg, #1C1010 0%, #130A0A 100%)' : '#FFFFFF',
+                  background: isDark ? 'linear-gradient(160deg, #303A48 0%, #252D39 100%)' : '#FFFFFF',
                   border: '1px solid rgba(245,168,0,0.18)',
                   borderRadius: '20px',
                   padding: '28px 24px 24px',

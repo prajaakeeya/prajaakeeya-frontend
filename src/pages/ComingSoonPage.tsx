@@ -149,7 +149,7 @@ const ComingSoonPage = () => {
         justifyContent: "center",
         position: "relative",
         overflow: "hidden",
-        background: `radial-gradient(ellipse at 50% 20%, #1a0a08 0%, ${BRAND.black} 70%)`,
+        background: `linear-gradient(160deg, #303A48 0%, #2D3643 50%, #252D39 100%)`,
       }}
     >
       {/* ── Ambient gradient blobs ─────────────────────────────────── */}
@@ -244,7 +244,7 @@ const ComingSoonPage = () => {
             fontWeight: 800,
             fontSize: { xs: "2.2rem", sm: "3rem", md: "3.8rem" },
             textAlign: "center",
-            background: `linear-gradient(135deg, ${BRAND.yellow2}, ${BRAND.saffron}, ${BRAND.red})`,
+            background: '#FFDB00',
             backgroundClip: "text",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",

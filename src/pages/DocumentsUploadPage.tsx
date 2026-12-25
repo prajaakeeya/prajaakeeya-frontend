@@ -454,7 +454,7 @@ const DocumentsUploadPage = () => {
         BackdropProps={{ sx: { backdropFilter: 'blur(6px)', background: 'rgba(0,0,0,0.74)' } }}
         PaperProps={{
           sx: {
-            bgcolor: isDark ? '#0A0808' : '#FFFFFF',
+            bgcolor: isDark ? '#2D3643' : '#FFFFFF',
             color: theme.palette.text.primary,
             borderRadius: '16px',
             overflow: 'hidden',

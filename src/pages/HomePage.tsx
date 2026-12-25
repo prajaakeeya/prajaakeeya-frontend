@@ -157,7 +157,7 @@ const HomePage: React.FC = () => {
   }, []);
 
   // ── Theme-aware tokens ──
-  const bg = isDark ? '#18202B' : theme.palette.background.default;
+  const bg = isDark ? 'linear-gradient(160deg, #303A48 0%, #2D3643 50%, #252D39 100%)' : theme.palette.background.default;
   const paper = theme.palette.background.paper;
 
   const noEntryCardStyle: React.CSSProperties = {
@@ -210,8 +210,8 @@ const HomePage: React.FC = () => {
     redTitle: {
       fontFamily: "'Bebas Neue', sans-serif", fontSize: 20, letterSpacing: isEn ? 3 : 0, lineHeight: 1.5, margin: '0 0 2px',
       ...(isDark
-        ? { background: 'linear-gradient(135deg, rgb(224,32,16) 0%, rgb(255,203,0) 45%, rgb(245,168,0) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }
-        : { color: '#7F1D1D' }),
+        ? { color: '#FFDB00' }
+        : { color: '#8A6500' }),
     },
     quote: { fontSize: 17, color: isDark ? '#ffffff' : '#000000', lineHeight: 1.45, margin: '0 0 10px', textAlign: 'center' as const },
     tagRow: { display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' },
@@ -248,7 +248,7 @@ const HomePage: React.FC = () => {
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 400,
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         px: 2, py: 1.2,
-        bgcolor: isDark ? 'rgba(10,8,8,0.92)' : 'rgba(255,255,255,0.92)',
+        bgcolor: isDark ? 'rgba(37,45,57,0.92)' : 'rgba(255,255,255,0.92)',
         backdropFilter: 'blur(12px)',
         borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'}`,
       }}>

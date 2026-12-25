@@ -104,7 +104,7 @@ const UserLayout = () => {
 
   // Theme-aware colour helpers
   const navBg = isDark
-    ? 'radial-gradient(130% 140% at 0% 0%, rgba(200,24,10,0.2) 0%, rgba(10,8,8,1) 55%), radial-gradient(120% 130% at 100% 0%, rgba(37,58,154,0.16) 0%, rgba(10,8,8,1) 55%)'
+    ? 'radial-gradient(130% 140% at 0% 0%, rgba(200,24,10,0.2) 0%, rgba(37,45,57,1) 55%), radial-gradient(120% 130% at 100% 0%, rgba(37,58,154,0.16) 0%, rgba(37,45,57,1) 55%)'
     : `linear-gradient(135deg, #fff 0%, #FFF8F0 100%)`;
 
   const subtleText = isDark ? 'rgba(255,255,255,0.52)' : 'rgba(17,24,39,0.45)';
@@ -342,7 +342,7 @@ const UserLayout = () => {
           zIndex: (theme) => theme.zIndex.appBar,
           // Solid opaque base so page content scrolling underneath never shows
           // through; the gradient sits on top via backgroundImage.
-          backgroundColor: isDark ? '#0a0808' : '#ffffff',
+          backgroundColor: isDark ? '#252D39' : '#ffffff',
           backgroundImage: navBg,
           borderTop: `1px solid ${theme.palette.divider}`,
           pb: 'calc(8px + env(safe-area-inset-bottom))',

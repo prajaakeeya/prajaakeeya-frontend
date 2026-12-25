@@ -384,14 +384,15 @@ function BulletList({
 
 export default function PrivacyPolicyPage() {
   const theme = useTheme();
-  const isDark = theme.palette.mode === "dark";
+  const themeIsDark = theme.palette.mode === "dark";
+  const isDark = false; // Keep the policy readable on its white background.
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const toggleTheme = useThemeStore((s) => s.toggleTheme);
   const { i18n, t } = useTranslation();
   const navigate = useNavigate();
 
   // theme-derived tokens
-  const pageBg = isDark ? BRAND.black : "#F3F0EB";
+  const pageBg = "#FFFFFF";
   const cardBg = isDark
     ? "linear-gradient(160deg,#1C1212 0%,#150E0E 100%)"
     : "linear-gradient(160deg,#FFFFFF 0%,#FFF8F0 100%)";
@@ -523,7 +524,7 @@ export default function PrivacyPolicyPage() {
                 fontSize: isMobile ? "1.15rem" : "1.45rem",
                 fontWeight: 900,
                 lineHeight: 1.1,
-                background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.yellow2} 45%, ${BRAND.yellow} 100%)`,
+                background: isDark ? "#FFDB00" : "#8A6500",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
@@ -568,7 +569,7 @@ export default function PrivacyPolicyPage() {
             }}
             aria-label={t("privacyPolicy.header.themeToggleLabel")}
           >
-            {isDark ? (
+            {themeIsDark ? (
               <LightModeRounded fontSize="small" />
             ) : (
               <DarkModeRounded fontSize="small" />

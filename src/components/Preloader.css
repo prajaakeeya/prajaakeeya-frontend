@@ -8,7 +8,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #08060A;
+  background: linear-gradient(150deg, #303A48 0%, #2D3643 40%, #252D39 100%);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -240,7 +240,7 @@
   font-size: clamp(42px, 9vw, 82px);
   font-weight: 900;
   letter-spacing: 3px; line-height: 1;
-  background: linear-gradient(135deg, #E02010, #F5A800, #FFCB00);
+  background: #FFDB00;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -305,7 +305,7 @@
   font-family: 'Baloo 2', cursive;
   font-size: clamp(18px, 3vw, 26px);
   font-weight: 900;
-  background: linear-gradient(135deg, #E02010, #F5A800);
+  background: #FFDB00;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

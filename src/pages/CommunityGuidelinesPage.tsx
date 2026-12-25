@@ -540,14 +540,14 @@ export default function CommunityGuidelinesPage() {
   const navigate = useNavigate();
 
   // theme-derived tokens
-  const pageBg = isDark ? BRAND.black : "#F3F0EB";
+  const pageBg = isDark ? "linear-gradient(160deg, #303A48 0%, #2D3643 50%, #252D39 100%)" : "#F3F0EB";
   const cardBg = isDark
-    ? "linear-gradient(160deg,#1C1212 0%,#150E0E 100%)"
+    ? "linear-gradient(160deg,#303A48 0%,#252D39 100%)"
     : "linear-gradient(160deg,#FFFFFF 0%,#FFF8F0 100%)";
   const cardShadow = isDark
     ? "0 8px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(200,24,10,0.2)"
     : "0 8px 40px rgba(0,0,0,0.08), 0 0 0 1px rgba(200,24,10,0.1)";
-  const headerBg = isDark ? "rgba(10,8,8,0.85)" : "rgba(243,240,235,0.92)";
+  const headerBg = isDark ? "rgba(37,45,57,0.92)" : "rgba(243,240,235,0.92)";
   const bodyText = isDark ? "rgba(255,255,255,0.75)" : "rgba(17,24,39,0.78)";
   const dimText = isDark ? "rgba(255,255,255,0.4)" : "rgba(17,24,39,0.5)";
 
@@ -672,7 +672,7 @@ export default function CommunityGuidelinesPage() {
                 fontSize: isMobile ? "1.15rem" : "1.45rem",
                 fontWeight: 900,
                 lineHeight: 1.1,
-                background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.yellow2} 45%, ${BRAND.yellow} 100%)`,
+                background: isDark ? "#FFDB00" : "#8A6500",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}

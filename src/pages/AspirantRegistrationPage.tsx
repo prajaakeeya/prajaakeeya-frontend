@@ -486,7 +486,7 @@ const AspirantRegistrationPage = () => {
         }}
         PaperProps={{
           sx: {
-            bgcolor: theme.palette.mode === 'dark' ? '#0A0808' : '#FFFFFF',
+            bgcolor: theme.palette.mode === 'dark' ? '#2D3643' : '#FFFFFF',
             color: theme.palette.text.primary,
             borderRadius: '16px',
             overflow: 'hidden',

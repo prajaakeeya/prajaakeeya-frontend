@@ -42,7 +42,7 @@ const OathPage: React.FC = () => {
         alignItems: 'center',
         justifyContent: 'center',
         background: isDark
-          ? 'radial-gradient(ellipse at 50% 0%, rgba(200,24,10,0.10) 0%, transparent 60%), #0A0808'
+          ? 'linear-gradient(160deg, #303A48 0%, #2D3643 50%, #252D39 100%)'
           : 'radial-gradient(ellipse at 50% 0%, rgba(200,24,10,0.06) 0%, transparent 60%), #FFFFFF',
         px: 2,
         pt: 9,
@@ -89,7 +89,7 @@ const OathPage: React.FC = () => {
       <Stack spacing={3} alignItems="center" sx={{ maxWidth: 560, width: '100%' }}>
         <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
           <Box component="img" src={prajakeeyaLogo} alt="Prajaakeeya" sx={{ height: { xs: 64, sm: 80 }, objectFit: 'contain' }} />
-          <Typography sx={{ fontFamily: '"Bebas Neue", "Impact", sans-serif', fontSize: { xs: '1.4rem', sm: '1.7rem' }, letterSpacing: '0.08em', lineHeight: 1.4, px: 2, py: 0.5, background: isDark ? 'linear-gradient(135deg, #E02010 0%, #FFCB00 45%, #F5A800 100%)' : 'linear-gradient(135deg, #E02010 0%, #c32d0c 45%, #ff9500 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+          <Typography sx={{ fontFamily: '"Bebas Neue", "Impact", sans-serif', fontSize: { xs: '1.4rem', sm: '1.7rem' }, letterSpacing: '0.08em', lineHeight: 1.4, px: 2, py: 0.5, color: isDark ? '#FFDB00' : '#8A6500' }}>
             {t('pages.login.oath.title')}
           </Typography>
           </Box>
@@ -168,10 +168,7 @@ const OathPage: React.FC = () => {
                               color: '#FFD700',
                               textShadow: '0 0 20px rgba(255,215,0,.35)',
                             } : {
-                              background: 'linear-gradient(135deg, #E02010 0%, #c32d0c 45%, #ff9500 100%)',
-                              WebkitBackgroundClip: 'text',
-                              WebkitTextFillColor: 'transparent',
-                              backgroundClip: 'text',
+                              color: '#8A6500',
                             }),
                             display: 'inline',
                           }}>

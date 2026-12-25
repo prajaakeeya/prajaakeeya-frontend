@@ -57,9 +57,9 @@ export default function SplitAuthLayout({
   const { i18n, t } = useTranslation();
 
   // Derive colours from the theme + BRAND constants so both modes look great
-  const bg = isDark ? BRAND.black : "#F3F0EB";
+  const bg = isDark ? "linear-gradient(160deg, #303A48 0%, #2D3643 50%, #252D39 100%)" : "#F3F0EB";
   const cardBg = isDark
-    ? "linear-gradient(160deg, #1C1212 0%, #150E0E 100%)"
+    ? "linear-gradient(160deg, #303A48 0%, #252D39 100%)"
     : "linear-gradient(160deg, #FFFFFF 0%, #FFF8F0 100%)";
   const cardShadow = isDark
     ? "0 24px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(200,24,10,0.25), inset 0 1px 0 rgba(255,255,255,0.06)"
@@ -280,7 +280,7 @@ export default function SplitAuthLayout({
           justifyContent: "space-between",
           px: isMobile ? 1.5 : 3,
           py: isMobile ? 1 : 1.2,
-          bgcolor: isDark ? "rgba(8,6,10,0.92)" : "rgba(255,255,255,0.92)",
+          bgcolor: isDark ? "rgba(37,45,57,0.92)" : "rgba(255,255,255,0.92)",
           backdropFilter: "blur(12px)",
         }}
       >
@@ -476,7 +476,7 @@ export default function SplitAuthLayout({
                 fontWeight: 900,
                 letterSpacing: "2px",
                 lineHeight: 1.17,
-                background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.yellow2} 45%, ${BRAND.yellow} 100%)`,
+                background: isDark ? "#FFDB00" : "#8A6500",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 filter: "drop-shadow(0 2px 12px rgba(245,168,0,0.35))",
@@ -803,7 +803,7 @@ export default function SplitAuthLayout({
               left: 0,
               right: 0,
               zIndex: 350,
-              bgcolor: isDark ? "rgba(8,6,10,0.92)" : "rgba(255,255,255,0.92)",
+              bgcolor: isDark ? "rgba(37,45,57,0.92)" : "rgba(255,255,255,0.92)",
               backdropFilter: "blur(12px)",
               borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.06)" : "rgba(17,24,39,0.08)"}`,
             }}

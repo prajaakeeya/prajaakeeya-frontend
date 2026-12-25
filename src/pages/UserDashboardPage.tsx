@@ -753,7 +753,7 @@ const UserDashboardPage = () => {
                   <Box component="img" src={prajakeeyaLogo} alt="logo" sx={{ height: 32 }} />
                   <Typography sx={{
                     fontFamily: FF, fontWeight: 900, fontSize: '1.1rem',
-                    background: 'linear-gradient(135deg, #C8180A 0%, #F5A800 100%)',
+                    background: isDark ? '#FFDB00' : '#8A6500',
                     backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                   }}>
                     {t('userDashboard.frame.brandName', { defaultValue: 'Prajaakeeya' })}

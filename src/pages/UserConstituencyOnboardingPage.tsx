@@ -974,7 +974,7 @@ const UserConstituencyOnboardingPage = () => {
           alignItems: "center",
           justifyContent: "center",
           background: isDark
-            ? "radial-gradient(ellipse at 50% 0%, #1a0a0a 0%, #0a0505 55%, #000 100%)"
+            ? "linear-gradient(160deg, #303A48 0%, #2D3643 50%, #252D39 100%)"
             : "radial-gradient(ellipse at 50% 0%, #fff8ee 0%, #f5efe2 55%, #ece4d2 100%)",
         }}
       >
@@ -988,7 +988,7 @@ const UserConstituencyOnboardingPage = () => {
       sx={{
         minHeight: "100vh",
         background: isDark
-          ? "radial-gradient(ellipse at 50% 0%, #1a0a0a 0%, #0a0505 55%, #000 100%)"
+          ? "linear-gradient(160deg, #303A48 0%, #2D3643 50%, #252D39 100%)"
           : "radial-gradient(ellipse at 50% 0%, #fff8ee 0%, #f5efe2 55%, #ece4d2 100%)",
         display: "flex",
         flexDirection: "column",
@@ -1016,8 +1016,7 @@ const UserConstituencyOnboardingPage = () => {
               fontFamily: '"Bebas Neue", "Impact", sans-serif',
               fontSize: { xs: "1.05rem", sm: "1.2rem" },
               letterSpacing: "0.08em",
-              background:
-                "linear-gradient(135deg, #E02010 0%, #FFCB00 45%, #F5A800 100%)",
+              background: isDark ? '#FFDB00' : '#8A6500',
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}

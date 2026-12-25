@@ -153,9 +153,7 @@ const AdminLoginPage = () => {
               lineHeight: 1,
               mt: 1,
               pb: 0.7,
-              background: theme.palette.mode === 'dark'
-                ? 'linear-gradient(135deg, #E02010 0%, #FFCB00 45%, #F5A800 100%)'
-                : 'linear-gradient(135deg, #E02010 0%, #c32d0c 45%, #ff9500 100%)',
+              background: theme.palette.mode === 'dark' ? '#FFDB00' : '#8A6500',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',

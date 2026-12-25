@@ -254,9 +254,7 @@ const UserRegisterPage = () => {
                 fontSize: { xs: "1.4rem", sm: "1.7rem" },
                 letterSpacing: "0.08em",
                 lineHeight: 1,
-                background: isDark
-                  ? "linear-gradient(135deg, #E02010 0%, #FFCB00 45%, #F5A800 100%)"
-                  : "linear-gradient(135deg, #E02010 0%, #c32d0c 45%, #ff9500 100%)",
+                background: isDark ? "#FFDB00" : "#8A6500",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -856,8 +854,7 @@ const UserRegisterPage = () => {
                       fontSize: { xs: "1.1rem", sm: "1.3rem" },
                       letterSpacing: "0.12em",
                       textTransform: "uppercase",
-                      background:
-                        "linear-gradient(135deg, #E02010 0%, #FFCB00 45%, #F5A800 100%)",
+                      background: isDark ? "#FFDB00" : "#8A6500",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       display: "block",
@@ -875,8 +872,7 @@ const UserRegisterPage = () => {
                       lineHeight: 1,
                       letterSpacing: "0.06em",
                       textTransform: "uppercase",
-                      background:
-                        "linear-gradient(135deg, #E02010 0%, #FFCB00 45%, #F5A800 100%)",
+                      background: isDark ? "#FFDB00" : "#8A6500",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       display: "block",

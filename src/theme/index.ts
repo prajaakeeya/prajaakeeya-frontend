@@ -74,7 +74,7 @@ export const getTheme = (mode: PaletteMode) =>
         /* BACKGROUNDS */
         background:
           mode === 'dark'
-            ? { default: BRAND.black, paper: '#150E0E' }
+            ? { default: '#2D3643', paper: '#303A48' }
             : { default: '#F8FAFC', paper: '#FFFFFF' },
 
         /* TEXT */
@@ -203,7 +203,7 @@ export const getTheme = (mode: PaletteMode) =>
           styleOverrides: {
             root: ({ theme }) => ({
               backgroundColor:
-                theme.palette.mode === 'dark' ? BRAND.black : '#FFFFFF',
+                theme.palette.mode === 'dark' ? '#252D39' : '#FFFFFF',
               color:
                 theme.palette.mode === 'dark' ? '#FFFFFF' : '#111827',
               boxShadow:
