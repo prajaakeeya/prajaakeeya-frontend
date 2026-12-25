@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap');
 /* C-PERF-2: Inter + Playfair Display are now loaded via the single
    consolidated <link> in index.html (faster, non-render-blocking) instead
    of this @import, which CSS serialises after the parent stylesheet. */
@@ -40,3 +41,8 @@ h4 {
 }
 
 /* Desktop uses the component's static layout by default */
+/* Site typography */
+body,
+body :is(h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, select, label, li):not([class*="material-icons"]):not([class*="material-symbols"]) {
+    font-family: 'Noto Sans', 'Noto Sans Kannada', sans-serif !important;
+}
