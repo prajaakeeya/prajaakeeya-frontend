@@ -658,7 +658,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
   const textSecondary = theme.palette.text.secondary;
   const textDim = isDark ? 'rgba(255,255,255,0.38)' : 'rgba(17,24,39,0.42)';
   const textFaint = isDark ? 'rgba(255,255,255,0.45)' : 'rgba(17,24,39,0.52)';
-  const cardBg = isDark ? 'linear-gradient(160deg, #1C1010 0%, #130B0B 100%)' : theme.palette.background.paper;
+  const cardBg = isDark ? '}linear-gradient(160deg, #344556 0%, #293A4A 100%)' : theme.palette.background.paper;
   const panelBg = isDark ? 'linear-gradient(160deg, #1C1010 0%, #160C0C 100%)' : theme.palette.background.paper;
   const dialogBg = isDark ? 'linear-gradient(160deg, #1C1212 0%, #150E0E 100%)' : theme.palette.background.paper;
   const insetBg = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(17,24,39,0.04)';
