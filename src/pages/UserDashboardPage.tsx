@@ -519,9 +519,9 @@ const UserDashboardPage = () => {
   // ── Mobile hero (matches the redesign mockup) — centered avatar, welcome
   //    banner, name + verified tick and the registered-citizens count. Only
   //    used on xs screens; desktop keeps the original hero + tile grid below.
-  // Warm orange → blackish gradient for the mobile hero card (matches the reference).
+  // Muted slate gradient for the mobile hero card.
   const mobileHeroBg = isDark
-    ? 'radial-gradient(135% 125% at 78% -12%, rgba(245,150,25,0.36) 0%, rgba(150,55,10,0.45) 26%, rgba(42,20,10,0.97) 60%, #0b0704 100%)'
+    ? 'linear-gradient(145deg, #46586C 0%, #344557 100%)'
     : 'linear-gradient(160deg, #fff4e2 0%, #ffe7c4 48%, #fff9f0 100%)';
   const mobileHero = (
     <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42 }}>
@@ -583,7 +583,7 @@ const UserDashboardPage = () => {
           sx={{
             borderRadius: '16px', cursor: 'pointer',
             background: isDark
-              ? 'radial-gradient(ellipse at 60% 0%, rgba(200,80,0,0.12) 0%, rgba(10,6,4,0.98) 55%), #0a0604'
+              ? 'linear-gradient(145deg, #3D5063 0%, #344557 100%)'
               : 'linear-gradient(150deg, #fffdf7 0%, #fff8e8 100%)',
             border: `1.5px solid ${isDark
               ? (index % 2 === 0 ? 'rgba(245,140,0,0.65)' : 'rgba(80,110,240,0.55)')
