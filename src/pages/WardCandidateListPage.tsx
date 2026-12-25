@@ -211,6 +211,10 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
   const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
 
   const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const CANDIDATE_PAGE_SIZE = 12;
+  const [candidatePage, setCandidatePage] = useState(0);
+  const pageCount = Math.max(1, Math.ceil(candidates.length / CANDIDATE_PAGE_SIZE));
+  const visibleCandidatePage = Math.min(candidatePage, pageCount - 1);
   const [demoSopOpen, setDemoSopOpen] = useState(false);
   const [sopCandidate, setSopCandidate] = useState<Candidate | null>(null);
 
@@ -799,6 +803,24 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
     setSearchParams(next, { replace: true });
   }, [searchParams, urlType, elections, setSearchParams]);
 
+  // Auto mode loads by the profile constituency; later label hydration is not a new list.
+  const paginationElectionId = autoFilterMode ? null : selectedElectionId;
+  const paginationConstituencyId = autoFilterMode ? autoUserConstituencyId : selectedConstituency?.id;
+  const paginationVillageId = autoFilterMode ? null : selectedGpVillage?.id;
+  useEffect(() => {
+    setCandidatePage(0);
+  }, [autoFilterMode, autoElectionType, paginationElectionId, paginationConstituencyId, paginationVillageId]);
+
+  useEffect(() => {
+    let target = searchParams.get('aspirantId');
+    if (!target) {
+      try { target = sessionStorage.getItem('wardlist_return_aspirant'); } catch { /* ignore */ }
+    }
+    if (!target) return;
+    const index = candidates.findIndex((candidate) => candidate.id === Number(target));
+    if (index >= 0) setCandidatePage(Math.floor(index / CANDIDATE_PAGE_SIZE));
+  }, [candidates, searchParams]);
+
   // Scroll to a specific aspirant card after candidates render (from ?aspirantId=…).
   // The param is then stripped so subsequent re-renders don't re-scroll.
   useEffect(() => {
@@ -813,7 +835,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
     const next = new URLSearchParams(searchParams);
     next.delete('aspirantId');
     setSearchParams(next, { replace: true });
-  }, [candidates, searchParams, setSearchParams]);
+  }, [candidates, searchParams, setSearchParams, visibleCandidatePage]);
 
   // Returning from the chat page: scroll back to the aspirant card the user
   // opened chat from (set in sessionStorage on click) instead of jumping to top.
@@ -862,7 +884,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
     window.setTimeout(() => {
       try { sessionStorage.removeItem('wardlist_return_aspirant'); } catch { /* ignore */ }
     }, 2500);
-  }, [candidates, loading]);
+  }, [candidates, loading, visibleCandidatePage]);
 
   // Fetch elections on mount & restore saved election filter
   useEffect(() => {
@@ -2319,7 +2341,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
         )}
 
         {candidates.length > 0 && (
-          <Box
+          <Box id="candidate-list"
             sx={{
               mb: 0,
               pb: 0,
@@ -2335,7 +2357,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
               gap: 2,
             }}
           >
-            {candidates.map((candidate) => (
+            {candidates.slice(visibleCandidatePage * CANDIDATE_PAGE_SIZE, (visibleCandidatePage + 1) * CANDIDATE_PAGE_SIZE).map((candidate) => (
               <Box key={candidate.id} id={`aspirant-card-${candidate.id}`}>
                 <Card
                   sx={{
@@ -3469,6 +3491,18 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                 </Card>
               </Box>
             ))}
+          </Box>
+        )}
+
+        {pageCount > 1 && (
+          <Box component="nav" aria-label={t('pages.wardCandidates.paginationLabel', { defaultValue: 'Aspirant pages' })} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 2, my: 2 }}>
+            <Button disabled={visibleCandidatePage === 0} onClick={() => { setCandidatePage(visibleCandidatePage - 1); document.getElementById('candidate-list')?.scrollIntoView({ block: 'start' }); }}>
+              {t('pages.wardCandidates.paginationPrevious', { defaultValue: 'Previous' })}
+            </Button>
+            <Typography aria-live="polite">{t('pages.wardCandidates.paginationStatus', { current: visibleCandidatePage + 1, total: pageCount, defaultValue: 'Page {{current}} of {{total}}' })}</Typography>
+            <Button disabled={visibleCandidatePage >= pageCount - 1} onClick={() => { setCandidatePage(visibleCandidatePage + 1); document.getElementById('candidate-list')?.scrollIntoView({ block: 'start' }); }}>
+              {t('pages.wardCandidates.paginationNext', { defaultValue: 'Next' })}
+            </Button>
           </Box>
         )}
 
