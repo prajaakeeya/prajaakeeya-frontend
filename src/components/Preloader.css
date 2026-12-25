@@ -111,7 +111,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 24px;
-  animation: plLogoIn 0.9s 0.1s cubic-bezier(0.34,1.56,0.64,1) both;
+  animation: plLogoIn 0.9s 3.0s cubic-bezier(0.34,1.56,0.64,1) both;
 }
 .pl-logo-wrap::before {
   content: "";
@@ -206,7 +206,7 @@
   content: '';
   position: absolute;
   left: -4%; top: 50%;
-  width: 0%; height: 3px;
+  width: 0%; height: 5px;
   background: linear-gradient(90deg, #C8180A, #E02010);
   box-shadow: 0 0 10px rgba(200,24,10,0.7);
   animation: plStrike 0.7s 1.0s ease forwards;
