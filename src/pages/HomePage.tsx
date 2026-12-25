@@ -130,9 +130,9 @@ const CSS = `
   .pulse-dot{width:7px;height:7px;border-radius:50%;background:rgb(255,0,0);animation:dotP 2s ease infinite;display:inline-block}
   @keyframes dotP{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
 
-  .enter-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#C8180A 0%,#E8720A 50%,#F5A800 100%);border:none;border-radius:16px;padding:16px;cursor:pointer;font-size:15px;font-weight:700;color:#fff;letter-spacing:.5px;font-family:'DM Sans',sans-serif;box-shadow:0 4px 24px rgba(200,80,10,.35);transition:transform .15s ease,box-shadow .15s ease}
+  .enter-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#FFC247 0%,#F5A800 100%);border:none;border-radius:16px;padding:16px;cursor:pointer;font-size:15px;font-weight:700;color:#18202B;letter-spacing:.5px;font-family:'DM Sans',sans-serif;box-shadow:0 4px 24px rgba(200,80,10,.35);transition:transform .15s ease,box-shadow .15s ease}
   .enter-btn:active{transform:scale(.97);box-shadow:0 2px 12px rgba(200,80,10,.2)}
-  .enter-btn:hover{background:linear-gradient(135deg,#df210f 0%,#f08010 50%,#ffbe1a 100%);box-shadow:0 6px 32px rgba(200,80,10,.5)}
+  .enter-btn:hover{background:linear-gradient(135deg,#FFD071 0%,#FFC247 100%);box-shadow:0 6px 32px rgba(200,80,10,.5)}
 `;
 
 /* ═══════════════ MAIN ═══════════════ */
@@ -157,13 +157,13 @@ const HomePage: React.FC = () => {
   }, []);
 
   // ── Theme-aware tokens ──
-  const bg = theme.palette.background.default;
+  const bg = isDark ? '#18202B' : theme.palette.background.default;
   const paper = theme.palette.background.paper;
 
   const noEntryCardStyle: React.CSSProperties = {
     position: 'relative',
     background: isDark
-      ? 'linear-gradient(150deg,#1C0A0A 0%,#160707 40%,#120505 100%)'
+      ? 'linear-gradient(150deg,#303A48 0%,#2D3643 40%,#252D39 100%)'
       : '#FFF5F5',
     border: `1px solid ${isDark ? 'rgba(239,68,68,.18)' : 'rgba(239,68,68,.3)'}`,
     borderRadius: 22, padding: '20px 18px', overflow: 'hidden',
@@ -172,7 +172,7 @@ const HomePage: React.FC = () => {
 
   const welcomeCardStyle: React.CSSProperties = {
     position: 'relative',
-    background: isDark ? 'linear-gradient(135deg, rgba(200,24,10,0.18), rgba(245,168,0,0.12))' : 'rgb(255,245,245)',
+    background: isDark ? 'linear-gradient(135deg, #303A48, #252D39)' : 'rgb(255,245,245)',
     border: `1px solid ${isDark ? 'rgba(245,168,0,0.28)' : 'rgba(239,68,68,0.3)'}`,
     borderRadius: 24, padding: '24px 22px', overflow: 'hidden',
     transition: 'transform .2s ease',
