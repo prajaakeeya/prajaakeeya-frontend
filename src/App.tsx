@@ -483,9 +483,6 @@ const App = () => {
           <Route path="*" element={<ErrorPage />} />
         </Routes>
       </Suspense>
-      <footer style={{ padding: "16px 16px max(96px, calc(224px - 20vw))", textAlign: "center", background: "#252D39", color: "#fff", fontSize: 14, lineHeight: 1.5 }}>
-        Image credit: <a href="https://www.vecteezy.com/free-vector/kingly-throne" style={{ color: "#fff" }}>Kingly Throne Vectors by Vecteezy</a>
-      </footer>
     </>
   );
 };
