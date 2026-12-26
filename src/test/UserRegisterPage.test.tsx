@@ -1,3 +1,4 @@
+// @vitest-environment-options {"url":"https://prajaakeeya.org/"}
 // PAGE TEST for UserRegisterPage — backs the /register route.
 // Step 1 (default) is a Google sign-up card: a consent checkbox gates the
 // Google button, plus a "Continue as Guest" shortcut. Registration itself is
@@ -84,4 +85,18 @@ describe('UserRegisterPage (/register)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'pages.register.continueAsGuest' }));
     expect(navigate).toHaveBeenCalledWith('/guest/dashboard');
   });
+});
+
+it('asks for consent again on the canonical sign-in page', () => {
+  renderWithProviders(<UserRegisterPage />, { route: '/register?canonical_signin=1' });
+  expect(screen.getByText('Please accept the consent and click Sign in with Google again to continue.')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'pages.login.socialGoogle' })).toBeDisabled();
+});
+
+it('does not create OAuth state when browser sign-in starts on the apex', () => {
+  vi.mocked(getGoogleOAuthUrl).mockClear();
+  renderWithProviders(<UserRegisterPage />, { route: '/register' });
+  fireEvent.click(screen.getByRole('checkbox'));
+  fireEvent.click(screen.getByRole('button', { name: 'pages.login.socialGoogle' }));
+  expect(getGoogleOAuthUrl).not.toHaveBeenCalled();
 });
