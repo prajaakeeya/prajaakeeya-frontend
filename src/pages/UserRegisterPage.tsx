@@ -22,6 +22,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { getGoogleOAuthUrl } from "../services/authService";
+import { startBrowserGoogleSignIn } from "../services/googleSignInNavigation";
 import { COOKIE_AUTH } from "../config/authMode";
 import useAuthStore from "../store/useAuthStore";
 import * as yup from "yup";
@@ -173,13 +174,15 @@ const UserRegisterPage = () => {
       );
       return;
     }
-    setGoogleLoading(true);
-    // Mark that this OAuth flow started from the Register page so the
-    // callback can show the celebration screen for fresh signups.
-    sessionStorage.setItem("__FROM_REGISTER__", "1");
-    // replace() (not href=) so the register page is REPLACED in history, not
-    // stacked — so after sign-in, Back can't re-enter the Google sign-in flow.
-    window.location.replace(getGoogleOAuthUrl());
+    startBrowserGoogleSignIn(window.location, () => {
+      setGoogleLoading(true);
+      // Mark that this OAuth flow started from the Register page so the
+      // callback can show the celebration screen for fresh signups.
+      sessionStorage.setItem("__FROM_REGISTER__", "1");
+      // replace() (not href=) so the register page is REPLACED in history, not
+      // stacked — so after sign-in, Back can't re-enter the Google sign-in flow.
+      return getGoogleOAuthUrl();
+    });
   };
 
   // Apple sign-in is disabled pending native backend integration.
@@ -270,6 +273,9 @@ const UserRegisterPage = () => {
           {/* Step 1: Google Sign-In */}
           {step === 1 && (
             <Stack spacing={2}>
+              {searchParams.get("canonical_signin") === "1" && (
+                <Alert severity="info">{t("pages.login.canonicalSignIn", { defaultValue: "Please accept the consent and click Sign in with Google again to continue." })}</Alert>
+              )}
               {error && (
                 <Alert
                   severity="error"

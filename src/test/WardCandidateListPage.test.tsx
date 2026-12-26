@@ -186,4 +186,73 @@ describe('WardCandidateListPage', () => {
       expect(screen.queryByText('Independent')).not.toBeInTheDocument();
     }, { timeout: 8000 });
   });
+  it('renders a bounded page and lets users reach every candidate', async () => {
+    const { fetchAspirantsByConstituency } = await import('../services/aspirantService');
+    const rows = Array.from({ length: 25 }, (_, i) => ({ id: i + 1, name: `Candidate ${String(i + 1).padStart(2, '0')}`, status: 'approved', documentStatus: 'completed' }));
+    vi.mocked(fetchAspirantsByConstituency).mockResolvedValue({ data: rows } as any);
+    const originalScroll = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = vi.fn();
+    try {
+      renderWithProviders(<WardCandidateListPage />, { route: '/' });
+      fireEvent.click(screen.getByText('userDashboard.actions.myLokSabhaAspirants'));
+      await screen.findByText('Candidate 01', {}, { timeout: 8000 });
+      expect(document.querySelectorAll('[id^="aspirant-card-"]')).toHaveLength(12);
+      expect(screen.queryByText('Candidate 13')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+      await screen.findByText('Candidate 13');
+      expect(document.querySelectorAll('[id^="aspirant-card-"]')).toHaveLength(12);
+      expect(screen.queryByText('Candidate 01')).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+      await screen.findByText('Candidate 25');
+      expect(document.querySelectorAll('[id^="aspirant-card-"]')).toHaveLength(1);
+      expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+      fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
+      await screen.findByText('Candidate 13');
+      fireEvent.click(screen.getByText('userDashboard.actions.myStateAssemblyAspirants'));
+      await screen.findByText('Candidate 01');
+      expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
+    } finally {
+      Element.prototype.scrollIntoView = originalScroll;
+    }
+  });
+
+  it('opens the page containing a deep-linked candidate', async () => {
+    const { fetchAspirantsByConstituency } = await import('../services/aspirantService');
+    const rows = Array.from({ length: 25 }, (_, i) => ({ id: i + 1, name: `Candidate ${String(i + 1).padStart(2, '0')}`, status: 'approved', documentStatus: 'completed' }));
+    vi.mocked(fetchAspirantsByConstituency).mockResolvedValue({ data: rows } as any);
+    const originalScroll = Element.prototype.scrollIntoView;
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    try {
+      renderWithProviders(<WardCandidateListPage />, { route: '/?aspirantId=25' });
+      await screen.findByText('Candidate 25', {}, { timeout: 8000 });
+      expect(document.querySelectorAll('[id^="aspirant-card-"]')).toHaveLength(1);
+      const { waitFor } = await import('@testing-library/react');
+      await waitFor(() => expect(scroll).toHaveBeenCalled());
+    } finally {
+      Element.prototype.scrollIntoView = originalScroll;
+    }
+  });
+
+  it('returns to the page containing the candidate after chat', async () => {
+    const { fetchAspirantsByConstituency } = await import('../services/aspirantService');
+    const rows = Array.from({ length: 25 }, (_, i) => ({ id: i + 1, name: `Candidate ${String(i + 1).padStart(2, '0')}`, status: 'approved', documentStatus: 'completed' }));
+    vi.mocked(fetchAspirantsByConstituency).mockResolvedValue({ data: rows } as any);
+    const originalScroll = Element.prototype.scrollIntoView;
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    sessionStorage.setItem('wardlist_return_aspirant', '25');
+    try {
+      renderWithProviders(<WardCandidateListPage />, { route: '/' });
+      await screen.findByText('Candidate 25', {}, { timeout: 8000 });
+      expect(document.querySelectorAll('[id^="aspirant-card-"]')).toHaveLength(1);
+      const { waitFor } = await import('@testing-library/react');
+      await waitFor(() => expect(scroll).toHaveBeenCalled());
+    } finally {
+      sessionStorage.removeItem('wardlist_return_aspirant');
+      Element.prototype.scrollIntoView = originalScroll;
+    }
+  });
+
 });
