@@ -1,3 +1,4 @@
+import IntroGate from './components/IntroGate';
 import { Suspense, useEffect, lazy } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -267,6 +268,7 @@ const App = () => {
       {(location.pathname === "/" ||
         location.pathname === "/index.html" ||
         location.pathname === "/loading") && <Preloader />}
+      <IntroGate />
       <OfflineBanner />
       <Suspense
         fallback={
