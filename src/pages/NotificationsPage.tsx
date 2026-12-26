@@ -176,7 +176,7 @@ export default function NotificationsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const accent = isDark ? BRAND.yellow : BRAND.saffron;
+  const accent = isDark ? BRAND.lightTeal : BRAND.mediumTeal;
   const textPrimary = theme.palette.text.primary;
   const subText = isDark ? 'rgba(255,255,255,0.62)' : 'rgba(17,24,39,0.6)';
   const borderFaint = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(17,24,39,0.10)';
@@ -184,32 +184,32 @@ export default function NotificationsPage() {
   const KIND_META: Record<Kind, { icon: React.ReactNode; tint: string; label: string }> = {
     vote: {
       icon: <VoteIcon fontSize="small" />,
-      tint: BRAND.blue,
+      tint: BRAND.slate,
       label: t('notifications.kinds.vote') || 'Voting',
     },
     issue: {
       icon: <IssueIcon fontSize="small" />,
-      tint: BRAND.red,
+      tint: BRAND.deepTeal,
       label: t('notifications.kinds.issue') || 'Public Issue',
     },
     aspirant: {
       icon: <AspirantIcon fontSize="small" />,
-      tint: BRAND.brown,
+      tint: BRAND.slateDeep,
       label: t('notifications.kinds.aspirant') || 'Aspirant',
     },
     announcement: {
       icon: <CampaignIcon fontSize="small" />,
-      tint: BRAND.saffron,
+      tint: BRAND.mediumTeal,
       label: t('notifications.kinds.announcement') || 'Announcement',
     },
     chat: {
       icon: <ChatIcon fontSize="small" />,
-      tint: BRAND.blue,
+      tint: BRAND.slate,
       label: t('notifications.kinds.chat') || 'Chat',
     },
     meeting: {
       icon: <MeetingIcon fontSize="small" />,
-      tint: BRAND.brown,
+      tint: BRAND.slateDeep,
       label: t('notifications.kinds.meeting') || 'Meeting',
     },
   };
@@ -369,15 +369,15 @@ export default function NotificationsPage() {
               py: 0.6,
               transition: 'all 0.2s ease',
               '&:hover': {
-                bgcolor: isDark ? 'rgba(245,168,0,0.08)' : 'rgba(245,168,0,0.08)',
+                bgcolor: isDark ? 'rgba(169, 212, 216,0.08)' : 'rgba(169, 212, 216,0.08)',
                 color: accent,
               },
               '&.Mui-selected': {
-                background: 'linear-gradient(135deg, rgba(245,168,0,0.95) 0%, rgba(224,32,16,0.85) 100%)',
+                background: 'linear-gradient(135deg, rgba(169, 212, 216,0.95) 0%, rgba(224,32,16,0.85) 100%)',
                 color: '#fff',
-                boxShadow: '0 4px 12px -2px rgba(245,168,0,0.45)',
+                boxShadow: '0 4px 12px -2px rgba(169, 212, 216,0.45)',
                 '&:hover': {
-                  background: 'linear-gradient(135deg, rgba(245,168,0,1) 0%, rgba(224,32,16,0.95) 100%)',
+                  background: 'linear-gradient(135deg, rgba(169, 212, 216,1) 0%, rgba(224,32,16,0.95) 100%)',
                   color: '#fff',
                 },
               },
@@ -407,13 +407,13 @@ export default function NotificationsPage() {
               px: 2,
               py: 0.7,
               color: accent,
-              border: `1px solid ${isDark ? 'rgba(245,168,0,0.28)' : 'rgba(245,168,0,0.35)'}`,
-              background: isDark ? 'rgba(245,168,0,0.06)' : 'rgba(245,168,0,0.05)',
+              border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.28)' : 'rgba(169, 212, 216,0.35)'}`,
+              background: isDark ? 'rgba(169, 212, 216,0.06)' : 'rgba(169, 212, 216,0.05)',
               transition: 'all 0.2s ease',
               '&:hover': {
                 borderColor: accent,
-                background: isDark ? 'rgba(245,168,0,0.14)' : 'rgba(245,168,0,0.12)',
-                boxShadow: '0 4px 12px -3px rgba(245,168,0,0.35)',
+                background: isDark ? 'rgba(169, 212, 216,0.14)' : 'rgba(169, 212, 216,0.12)',
+                boxShadow: '0 4px 12px -3px rgba(169, 212, 216,0.35)',
               },
               '&.Mui-disabled': {
                 color: subText,
@@ -438,13 +438,13 @@ export default function NotificationsPage() {
               px: 2,
               py: 0.7,
               color: accent,
-              border: `1px solid ${isDark ? 'rgba(245,168,0,0.28)' : 'rgba(245,168,0,0.35)'}`,
-              background: isDark ? 'rgba(245,168,0,0.06)' : 'rgba(245,168,0,0.05)',
+              border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.28)' : 'rgba(169, 212, 216,0.35)'}`,
+              background: isDark ? 'rgba(169, 212, 216,0.06)' : 'rgba(169, 212, 216,0.05)',
               transition: 'all 0.2s ease',
               '&:hover': {
                 borderColor: accent,
-                background: isDark ? 'rgba(245,168,0,0.14)' : 'rgba(245,168,0,0.12)',
-                boxShadow: '0 4px 12px -3px rgba(245,168,0,0.35)',
+                background: isDark ? 'rgba(169, 212, 216,0.14)' : 'rgba(169, 212, 216,0.12)',
+                boxShadow: '0 4px 12px -3px rgba(169, 212, 216,0.35)',
               },
               '&.Mui-disabled': {
                 color: subText,
@@ -496,9 +496,9 @@ export default function NotificationsPage() {
               height: 64,
               mx: 'auto',
               mb: 1.6,
-              bgcolor: isDark ? 'rgba(245,168,0,0.14)' : 'rgba(245,168,0,0.15)',
+              bgcolor: isDark ? 'rgba(169, 212, 216,0.14)' : 'rgba(169, 212, 216,0.15)',
               color: accent,
-              border: `1px solid rgba(245,168,0,0.36)`,
+              border: `1px solid rgba(169, 212, 216,0.36)`,
             }}
           >
             <BellIcon />
@@ -560,14 +560,14 @@ export default function NotificationsPage() {
                           border: `1px solid ${
                             !n.read
                               ? isDark
-                                ? 'rgba(245,168,0,0.32)'
-                                : 'rgba(245,168,0,0.42)'
+                                ? 'rgba(169, 212, 216,0.32)'
+                                : 'rgba(169, 212, 216,0.42)'
                               : borderFaint
                           }`,
                           background: !n.read
                             ? isDark
-                              ? 'linear-gradient(135deg, rgba(245,168,0,0.08), rgba(200,24,10,0.05))'
-                              : 'linear-gradient(135deg, rgba(245,168,0,0.08), rgba(200,24,10,0.04))'
+                              ? 'linear-gradient(135deg, rgba(169, 212, 216,0.08), rgba(22, 93, 104,0.05))'
+                              : 'linear-gradient(135deg, rgba(169, 212, 216,0.08), rgba(22, 93, 104,0.04))'
                             : isDark
                               ? 'rgba(255,255,255,0.02)'
                               : '#fff',
@@ -600,8 +600,8 @@ export default function NotificationsPage() {
                               opacity: 0.7,
                               '&:hover': {
                                 opacity: 1,
-                                color: BRAND.red,
-                                bgcolor: isDark ? 'rgba(200,24,10,0.10)' : 'rgba(200,24,10,0.08)',
+                                color: BRAND.deepTeal,
+                                bgcolor: isDark ? 'rgba(22, 93, 104,0.10)' : 'rgba(22, 93, 104,0.08)',
                               },
                             }}
                           >

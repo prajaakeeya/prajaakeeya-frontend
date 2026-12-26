@@ -4,16 +4,16 @@ import { DarkModeRounded, LightModeRounded } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import useThemeStore from '../store/useThemeStore';
-import prajakeeyaLogo from '../assets/images/prajakeeya.webp';
+import prajakeeyaLogo from '../assets/images/hand-globe.jpg';
 import LanguageSelector from '../components/LanguageSelector';
 
 const amountPulse = keyframes`
   0%, 100% {
-    text-shadow: 0 0 10px rgba(255,180,0,0.7), 0 0 20px rgba(255,140,0,0.5), 0 0 40px rgba(255,100,0,0.3);
+    text-shadow: 0 0 10px rgba(169,212,216,0.7), 0 0 20px rgba(169,212,216,0.5), 0 0 40px rgba(169,212,216,0.3);
     background-position: 0% 50%;
   }
   50% {
-    text-shadow: 0 0 20px rgba(255,200,0,1), 0 0 40px rgba(255,160,0,0.8), 0 0 60px rgba(255,100,0,0.5), 0 0 80px rgba(255,60,0,0.3);
+    text-shadow: 0 0 20px rgba(169,212,216,1), 0 0 40px rgba(169,212,216,0.8), 0 0 60px rgba(169,212,216,0.5), 0 0 80px rgba(169,212,216,0.3);
     background-position: 100% 50%;
   }
 `;
@@ -43,7 +43,7 @@ const OathPage: React.FC = () => {
         justifyContent: 'center',
         background: isDark
           ? 'linear-gradient(160deg, #303A48 0%, #2D3643 50%, #252D39 100%)'
-          : 'radial-gradient(ellipse at 50% 0%, rgba(200,24,10,0.06) 0%, transparent 60%), #FFFFFF',
+          : 'radial-gradient(ellipse at 50% 0%, rgba(22, 93, 104,0.06) 0%, transparent 60%), #FFFFFF',
         px: 2,
         pt: 9,
         pb: 4,
@@ -65,7 +65,7 @@ const OathPage: React.FC = () => {
             sx={{
               minWidth: 40, width: 40, height: 40, p: 0, borderRadius: 50,
               bgcolor: isDark ? 'rgba(255,255,255,0.08)' : '#FFFFFF',
-              color: isDark ? '#F5A800' : '#111827',
+              color: isDark ? '#A9D4D8' : '#111827',
               border: `1px solid ${isDark ? 'rgba(255,255,255,0.14)' : 'rgba(17,24,39,0.12)'}`,
               boxShadow: isDark ? '0 2px 10px rgba(0,0,0,0.35)' : '0 2px 10px rgba(17,24,39,0.15)',
               '&:hover': { bgcolor: isDark ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.94)' },
@@ -78,9 +78,9 @@ const OathPage: React.FC = () => {
             size="small"
             sx={{
               px: 2, py: 0.6, fontSize: '0.82rem', fontWeight: 700, borderRadius: 50,
-              bgcolor: '#F5A800', color: '#0A0808', textTransform: 'none',
+              bgcolor: '#A9D4D8', color: '#0A0808', textTransform: 'none',
               boxShadow: '0 2px 10px rgba(0,0,0,0.35)',
-              '&:hover': { bgcolor: '#d99000' },
+              '&:hover': { bgcolor: '#82C0C7' },
             }}
           />
         </Box>
@@ -89,7 +89,7 @@ const OathPage: React.FC = () => {
       <Stack spacing={3} alignItems="center" sx={{ maxWidth: 560, width: '100%' }}>
         <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
           <Box component="img" src={prajakeeyaLogo} alt="Prajaakeeya" sx={{ height: { xs: 64, sm: 80 }, objectFit: 'contain' }} />
-          <Typography sx={{ fontFamily: '"Bebas Neue", "Impact", sans-serif', fontSize: { xs: '1.4rem', sm: '1.7rem' }, letterSpacing: '0.08em', lineHeight: 1.4, px: 2, py: 0.5, color: isDark ? '#FFDB00' : '#8A6500' }}>
+          <Typography sx={{ fontFamily: '"Bebas Neue", "Impact", sans-serif', fontSize: { xs: '1.4rem', sm: '1.7rem' }, letterSpacing: '0.08em', lineHeight: 1.4, px: 2, py: 0.5, color: isDark ? '#B6E0E4' : '#155E68' }}>
             {t('pages.login.oath.title')}
           </Typography>
           </Box>
@@ -104,13 +104,13 @@ const OathPage: React.FC = () => {
                 alignItems: 'flex-start',
                 p: '10px 12px',
                 borderRadius: '10px',
-                background: 'linear-gradient(135deg, rgba(200,24,10,0.18), rgba(245,168,0,0.12))',
-                border: '1px solid rgba(245,168,0,0.28)',
+                background: 'linear-gradient(135deg, rgba(22, 93, 104,0.18), rgba(169, 212, 216,0.12))',
+                border: '1px solid rgba(169, 212, 216,0.28)',
               }}
             >
               <Typography
                 component="span"
-                sx={{ color: '#F5A800', flexShrink: 0, fontSize: '0.9rem', mt: '3px' }}
+                sx={{ color: isDark ? '#B6E0E4' : '#155E68', filter: 'grayscale(1)', flexShrink: 0, fontSize: '0.9rem', mt: '3px' }}
               >
                 ✊
               </Typography>
@@ -139,8 +139,8 @@ const OathPage: React.FC = () => {
                               fontWeight: 900,
                               fontSize: '1.15em',
                               background: isDark
-                                ? 'linear-gradient(90deg, #FFD700, #FF8C00, #FFD700)'
-                                : 'linear-gradient(90deg, #E65100, #F57C00, #E65100)',
+                                ? 'linear-gradient(90deg, #B6E0E4, #A9D4D8, #B6E0E4)'
+                                : 'linear-gradient(90deg, #155E68, #246C78, #155E68)',
                               backgroundSize: '200% auto',
                               backgroundClip: 'text',
                               WebkitBackgroundClip: 'text',
@@ -165,10 +165,10 @@ const OathPage: React.FC = () => {
                             fontSize: '1.45em',
                             fontFamily: '"Bebas Neue", sans-serif',
                             ...(isDark ? {
-                              color: '#FFD700',
-                              textShadow: '0 0 20px rgba(255,215,0,.35)',
+                              color: '#B6E0E4',
+                              textShadow: '0 0 20px rgba(169,212,216,.35)',
                             } : {
-                              color: '#8A6500',
+                              color: '#155E68',
                             }),
                             display: 'inline',
                           }}>
@@ -195,11 +195,11 @@ const OathPage: React.FC = () => {
             fontSize: '1rem',
             borderRadius: '12px',
             color: '#fff',
-            background: 'linear-gradient(135deg, #C8180A 0%, #F5A800 100%)',
-            boxShadow: '0 8px 28px rgba(200,24,10,0.35)',
+            background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+            boxShadow: '0 8px 28px rgba(22, 93, 104,0.35)',
             '&:hover': {
-              background: 'linear-gradient(135deg, #df210f 0%, #ffbe1a 100%)',
-              boxShadow: '0 10px 34px rgba(200,24,10,0.5)',
+              background: 'linear-gradient(135deg, #246C78 0%, #246C78 100%)',
+              boxShadow: '0 10px 34px rgba(22, 93, 104,0.5)',
             },
           }}
         >

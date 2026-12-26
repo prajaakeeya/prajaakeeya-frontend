@@ -35,7 +35,7 @@ LocationCity as LocationCityIcon,
 import { useTranslation } from 'react-i18next';
 import useAuthStore from '../store/useAuthStore';
 import useThemeStore from '../store/useThemeStore';
-import prajakeeyaLogo from '../assets/images/prajakeeya.webp';
+import prajakeeyaLogo from '../assets/images/hand-globe.jpg';
 
 const drawerWidth = 280;
 
@@ -87,8 +87,8 @@ const AdminLayout = () => {
   };
 
   const drawer = (
-    <Box sx={{ bgcolor: '#f5550b', minHeight: '100vh' }}>
-      <Box sx={{ p: 2, pt: 2, bgcolor: '#f5550b' }}>
+    <Box sx={{ bgcolor: '#17636F', minHeight: '100vh' }}>
+      <Box sx={{ p: 2, pt: 2, bgcolor: '#17636F' }}>
         <Typography variant="overline" sx={{ px: 2, color: 'rgba(255,255,255,0.6)', fontWeight: 600 }}>
           {t('common.navigation')}
         </Typography>
@@ -97,7 +97,7 @@ const AdminLayout = () => {
         sx={{
           px: 1.5,
           pt: 1,
-          bgcolor: '#f5550b',
+          bgcolor: '#17636F',
           minHeight: '100vh'
         }}
       >
@@ -113,60 +113,60 @@ const AdminLayout = () => {
               sx={{
                 mb: 0.5,
                 borderRadius: 2,
-                bgcolor: isSelected ? 'white' : '#f5550b',
-                color: isSelected ? '#f5550b' : 'white',
+                bgcolor: isSelected ? 'white' : '#17636F',
+                color: isSelected ? '#17636F' : 'white',
                 fontWeight: isSelected ? 700 : 500,
                 '&:hover': {
                   bgcolor: isSelected ? 'white' : 'rgba(255, 255, 255, 0.1)',
-                  color: isSelected ? '#f5550b' : 'white',
+                  color: isSelected ? '#17636F' : 'white',
                   '& .MuiListItemIcon-root': {
-                    color: isSelected ? '#f5550b' : 'white',
+                    color: isSelected ? '#17636F' : 'white',
                   },
                   '& .MuiListItemText-primary': {
-                    color: isSelected ? '#f5550b' : 'white',
+                    color: isSelected ? '#17636F' : 'white',
                   }
                 },
                 '&:active': {
                   bgcolor: isSelected ? 'white' : 'rgba(255, 255, 255, 0.15)',
-                  color: isSelected ? '#f5550b' : 'white',
+                  color: isSelected ? '#17636F' : 'white',
                 },
                 '&:focus': {
-                  bgcolor: isSelected ? 'white' : '#f5550b',
-                  color: isSelected ? '#f5550b' : 'white',
+                  bgcolor: isSelected ? 'white' : '#17636F',
+                  color: isSelected ? '#17636F' : 'white',
                 },
                 '&.Mui-selected': {
                   bgcolor: 'white !important',
-                  color: '#f5550b !important',
+                  color: '#17636F !important',
                   '& .MuiListItemIcon-root': {
-                    color: '#f5550b !important',
+                    color: '#17636F !important',
                   },
                   '& .MuiListItemText-primary': {
-                    color: '#f5550b !important',
+                    color: '#17636F !important',
                     fontWeight: 700,
                   }
                 },
                 '&.Mui-selected:hover': {
                   bgcolor: 'white !important',
-                  color: '#f5550b !important',
+                  color: '#17636F !important',
                 },
                 '&.Mui-selected:active': {
                   bgcolor: 'white !important',
-                  color: '#f5550b !important',
+                  color: '#17636F !important',
                 },
                 '&.Mui-selected:focus': {
                   bgcolor: 'white !important',
-                  color: '#f5550b !important',
+                  color: '#17636F !important',
                 },
                 '& .MuiListItemIcon-root': {
-                  color: isSelected ? '#f5550b' : 'white',
+                  color: isSelected ? '#17636F' : 'white',
                 },
                 '& .MuiListItemText-primary': {
-                  color: isSelected ? '#f5550b' : 'white',
+                  color: isSelected ? '#17636F' : 'white',
                   fontWeight: isSelected ? 700 : 500,
                 }
               }}
             >
-              <ListItemIcon sx={{ color: isSelected ? '#f5550b' : 'white', minWidth: 40 }}>
+              <ListItemIcon sx={{ color: isSelected ? '#17636F' : 'white', minWidth: 40 }}>
                 {item.icon}
               </ListItemIcon>
               <ListItemText primary={item.label} />
@@ -287,7 +287,7 @@ const AdminLayout = () => {
               boxSizing: 'border-box',
               width: drawerWidth,
               borderRight: 'none',
-              bgcolor: '#f5550b',
+              bgcolor: '#17636F',
               overflow: 'auto',
               scrollbarWidth: 'none',
               '&::-webkit-scrollbar': {

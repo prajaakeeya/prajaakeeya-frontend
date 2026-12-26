@@ -16,7 +16,7 @@ import { COOKIE_AUTH } from '../config/authMode';
 import { isMockMode } from '../config/appMode';
 import * as yup from 'yup';
 import { emailSchema } from '../utils/validation';
-import prajakeeya1 from '../assets/images/prajakeeya.webp';
+import prajakeeya1 from '../assets/images/hand-globe.jpg';
 
 interface AdminLoginForm {
   email: string;
@@ -109,7 +109,7 @@ const AdminLoginPage = () => {
           : '0 8px 32px rgba(0,0,0,0.10)',
         border: '1px solid',
         borderColor: theme.palette.mode === 'dark'
-          ? 'rgba(245,168,0,0.12)'
+          ? 'rgba(169, 212, 216,0.12)'
           : 'rgba(0,0,0,0.06)',
         position: 'relative',
       }}
@@ -153,7 +153,7 @@ const AdminLoginPage = () => {
               lineHeight: 1,
               mt: 1,
               pb: 0.7,
-              background: theme.palette.mode === 'dark' ? '#FFDB00' : '#8A6500',
+              background: theme.palette.mode === 'dark' ? '#B6E0E4' : '#155E68',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',

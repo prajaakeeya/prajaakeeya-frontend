@@ -20,9 +20,9 @@ const GuestDashboardPage = () => {
   const isDark = theme.palette.mode === 'dark';
 
   const textPrimary = theme.palette.text.primary;
-  const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
+  const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
   const textHigh = isDark ? 'rgba(255,255,255,0.66)' : 'rgba(17,24,39,0.72)';
-  const BORDER = isDark ? 'rgba(245,168,0,0.20)' : 'rgba(245,168,0,0.35)';
+  const BORDER = isDark ? 'rgba(169, 212, 216,0.20)' : 'rgba(169, 212, 216,0.35)';
 
   const [totalCitizens, setTotalCitizens] = React.useState<number | null>(null);
   React.useEffect(() => {
@@ -38,8 +38,8 @@ const GuestDashboardPage = () => {
   }, []);
 
   const heroBg = isDark
-    ? 'radial-gradient(130% 150% at 6% 0%, rgba(200,24,10,0.2) 0%, rgba(10,8,8,1) 55%), radial-gradient(120% 130% at 100% 0%, rgba(37,58,154,0.16) 0%, rgba(10,8,8,1) 55%)'
-    : 'linear-gradient(135deg, rgba(200,24,10,0.07) 0%, rgba(245,168,0,0.07) 50%, rgba(37,58,154,0.05) 100%)';
+    ? 'radial-gradient(130% 150% at 6% 0%, rgba(22, 93, 104,0.2) 0%, rgba(32,49,59,1) 55%), radial-gradient(120% 130% at 100% 0%, rgba(37,58,154,0.16) 0%, rgba(32,49,59,1) 55%)'
+    : 'linear-gradient(135deg, rgba(22, 93, 104,0.07) 0%, rgba(169, 212, 216,0.07) 50%, rgba(37,58,154,0.05) 100%)';
   const gridOverlay = isDark
     ? 'linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px)'
     : 'linear-gradient(rgba(17,24,39,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(17,24,39,.02) 1px,transparent 1px)';
@@ -80,15 +80,15 @@ const GuestDashboardPage = () => {
       <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42 }}>
         <Box sx={{
           borderRadius: '20px', overflow: 'hidden', background: heroBg,
-          border: `1.5px solid ${isDark ? 'rgba(245,140,0,0.7)' : 'rgba(245,168,0,0.35)'}`,
+          border: `1.5px solid ${isDark ? 'rgba(90,164,173,0.7)' : 'rgba(169, 212, 216,0.35)'}`,
           boxShadow: isDark
-            ? '0 0 28px rgba(245,130,0,0.4), 0 0 60px rgba(200,80,0,0.2), 0 12px 40px rgba(0,0,0,0.6)'
-            : '0 0 0 1px rgba(245,168,0,0.08), 0 8px 32px rgba(17,24,39,0.07)',
+            ? '0 0 28px rgba(90,164,173,0.4), 0 0 60px rgba(36,108,120,0.2), 0 12px 40px rgba(0,0,0,0.6)'
+            : '0 0 0 1px rgba(169, 212, 216,0.08), 0 8px 32px rgba(17,24,39,0.07)',
           position: 'relative',
         }}>
           <Box sx={{ position: 'absolute', inset: 0, backgroundImage: gridOverlay, backgroundSize: '44px 44px', pointerEvents: 'none' }} />
           <Box sx={{ display: 'flex', height: '4px' }}>
-            {[BRAND.red, BRAND.blue, BRAND.brown].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+            {[BRAND.deepTeal, BRAND.slate, BRAND.slateDeep].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
           </Box>
           <Box sx={{
             px: { xs: 2.2, sm: 3.2, md: 4 }, py: { xs: 2.4, md: 3.2 },
@@ -143,51 +143,51 @@ const GuestDashboardPage = () => {
                 sx={{
                   height: '100%', borderRadius: '18px', cursor: 'pointer',
                   background: isDark
-                    ? `radial-gradient(ellipse at 60% 0%, rgba(200,80,0,0.12) 0%, rgba(10,6,4,0.98) 55%), radial-gradient(ellipse at 10% 90%, rgba(${index % 2 === 0 ? '200,80,0' : '37,58,154'},0.1) 0%, transparent 60%), #0a0604`
+                    ? `radial-gradient(ellipse at 60% 0%, rgba(36,108,120,0.12) 0%, rgba(10,6,4,0.98) 55%), radial-gradient(ellipse at 10% 90%, rgba(${index % 2 === 0 ? '36,108,120' : '37,58,154'},0.1) 0%, transparent 60%), #20313B`
                     : 'linear-gradient(150deg, #fffdf7 0%, #fff8e8 100%)',
                   backgroundImage: isDark
-                    ? 'radial-gradient(circle, rgba(255,180,60,0.13) 1px, transparent 1px), radial-gradient(circle, rgba(255,120,30,0.06) 1px, transparent 1px), radial-gradient(ellipse at 60% 0%, rgba(200,80,0,0.14) 0%, transparent 55%)'
+                    ? 'radial-gradient(circle, rgba(255,36,108,120.13) 1px, transparent 1px), radial-gradient(circle, rgba(169,212,216,0.06) 1px, transparent 1px), radial-gradient(ellipse at 60% 0%, rgba(36,108,120,0.14) 0%, transparent 55%)'
                     : 'none',
                   backgroundSize: isDark ? '48px 48px, 22px 22px, 100% 100%' : 'auto',
                   backgroundPosition: isDark ? '0 0, 11px 11px, 0 0' : '0 0',
                   border: `1.5px solid ${isDark
-                    ? (index % 2 === 0 ? 'rgba(245,140,0,0.65)' : 'rgba(80,110,240,0.55)')
-                    : (index % 2 === 0 ? 'rgba(245,168,0,0.4)' : 'rgba(37,58,154,0.35)')}`,
+                    ? (index % 2 === 0 ? 'rgba(90,164,173,0.65)' : 'rgba(80,110,240,0.55)')
+                    : (index % 2 === 0 ? 'rgba(169, 212, 216,0.4)' : 'rgba(37,58,154,0.35)')}`,
                   boxShadow: isDark
                     ? (index % 2 === 0
-                      ? '0 0 18px rgba(245,130,0,0.45), 0 0 42px rgba(200,80,0,0.2), inset 0 0 20px rgba(180,60,0,0.07)'
+                      ? '0 0 18px rgba(90,164,173,0.45), 0 0 42px rgba(36,108,120,0.2), inset 0 0 20px rgba(36,108,120,0.07)'
                       : '0 0 18px rgba(60,90,240,0.45), 0 0 42px rgba(37,58,154,0.22), inset 0 0 20px rgba(37,58,154,0.07)')
-                    : '0 4px 20px rgba(245,168,0,0.07)',
+                    : '0 4px 20px rgba(169, 212, 216,0.07)',
                   overflow: 'hidden',
                   transition: 'transform 0.28s cubic-bezier(.17,.67,.4,1.3), box-shadow 0.3s ease, border-color 0.3s ease',
                   '&:hover': {
                     transform: 'translateY(-6px) scale(1.018)',
                     boxShadow: isDark
                       ? (index % 2 === 0
-                        ? '0 0 30px rgba(245,140,0,0.65), 0 0 70px rgba(200,80,0,0.3), 0 24px 50px rgba(0,0,0,0.6)'
+                        ? '0 0 30px rgba(90,164,173,0.65), 0 0 70px rgba(36,108,120,0.3), 0 24px 50px rgba(0,0,0,0.6)'
                         : '0 0 30px rgba(80,110,240,0.65), 0 0 70px rgba(37,58,154,0.35), 0 24px 50px rgba(0,0,0,0.6)')
-                      : '0 0 24px rgba(245,168,0,0.2), 0 14px 32px rgba(17,24,39,0.1)',
+                      : '0 0 24px rgba(169, 212, 216,0.2), 0 14px 32px rgba(17,24,39,0.1)',
                     borderColor: isDark
-                      ? (index % 2 === 0 ? 'rgba(255,160,0,0.9)' : 'rgba(100,140,255,0.8)')
-                      : (index % 2 === 0 ? 'rgba(245,168,0,0.7)' : 'rgba(37,58,154,0.6)'),
+                      ? (index % 2 === 0 ? 'rgba(169,212,216,0.9)' : 'rgba(100,140,255,0.8)')
+                      : (index % 2 === 0 ? 'rgba(169, 212, 216,0.7)' : 'rgba(37,58,154,0.6)'),
                   },
                 }}>
                 {isDark && <Box sx={{
                   height: '3px', background: index % 2 === 0
-                    ? 'linear-gradient(90deg, rgba(255,160,0,0) 0%, rgba(255,160,0,0.9) 45%, rgba(255,160,0,0) 100%)'
+                    ? 'linear-gradient(90deg, rgba(169,212,216,0) 0%, rgba(169,212,216,0.9) 45%, rgba(169,212,216,0) 100%)'
                     : 'linear-gradient(90deg, rgba(100,140,255,0) 0%, rgba(100,140,255,0.85) 45%, rgba(100,140,255,0) 100%)'
                 }} />}
                 <CardContent sx={{ p: { xs: 2.2, md: 2.8 }, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 1.6, height: '100%' }}>
                   <Box sx={{
                     width: 72, height: 72, borderRadius: '20px',
                     background: isDark
-                      ? 'linear-gradient(145deg, #1a0f04 0%, #100a02 100%)'
-                      : 'radial-gradient(circle at 30% 30%, rgba(245,168,0,0.22), rgba(245,168,0,0.06))',
+                      ? 'linear-gradient(145deg, #1a0f04 0%, #20313B 100%)'
+                      : 'radial-gradient(circle at 30% 30%, rgba(169, 212, 216,0.22), rgba(169, 212, 216,0.06))',
                     color: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    border: `1.5px solid ${isDark ? 'rgba(245,168,0,0.35)' : 'rgba(245,168,0,0.4)'}`,
+                    border: `1.5px solid ${isDark ? 'rgba(169, 212, 216,0.35)' : 'rgba(169, 212, 216,0.4)'}`,
                     boxShadow: isDark
-                      ? '0 0 0 5px rgba(245,140,0,0.08), 0 0 18px rgba(245,130,0,0.25), inset 0 1px 0 rgba(255,255,255,0.05)'
-                      : '0 0 0 5px rgba(245,168,0,0.1), 0 4px 14px rgba(245,168,0,0.18)',
+                      ? '0 0 0 5px rgba(90,164,173,0.08), 0 0 18px rgba(90,164,173,0.25), inset 0 1px 0 rgba(255,255,255,0.05)'
+                      : '0 0 0 5px rgba(169, 212, 216,0.1), 0 4px 14px rgba(169, 212, 216,0.18)',
                     '& svg': { fontSize: 30 },
                   }}>
                     {action.icon}

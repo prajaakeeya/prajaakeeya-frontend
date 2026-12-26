@@ -756,7 +756,7 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
             <Card sx={{
                 borderRadius: 3,
                 overflow: 'hidden',
-                border: `1px solid ${isDark ? 'rgba(245,168,0,0.18)' : 'rgba(245,168,0,0.3)'}`,
+                border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.18)' : 'rgba(169, 212, 216,0.3)'}`,
                 boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.5)' : '0 12px 40px rgba(17,24,39,0.12)',
             }}>
                 <CardContent sx={{ pt: 2, pb: '16px !important', px: { xs: 1.5, sm: 2.5 } }}>
@@ -787,7 +787,7 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                             width: 28,
                                             height: 28,
                                             bgcolor: isDark ? '#1a1f2e' : '#fff',
-                                            border: `2px solid ${BRAND.yellow}`,
+                                            border: `2px solid ${BRAND.lightTeal}`,
                                             boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
                                             '&:hover': { bgcolor: isDark ? '#252a3a' : '#f5f5f5' },
                                         }}
@@ -851,10 +851,10 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                 '& .MuiInputLabel-root': { color: isDark ? '#fff' : '#000' },
                                 '& .MuiInputLabel-root.Mui-focused': { color: isDark ? '#fff' : '#000' },
                                 '& .MuiInputLabel-root.Mui-disabled': { color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' },
-                                '& .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline': { borderColor: isDark ? 'rgba(245,168,0,0.4)' : 'rgba(200,130,0,0.45)' },
-                                '& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': { borderColor: isDark ? 'rgba(245,168,0,0.7)' : 'rgba(200,130,0,0.75)' },
-                                '& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: isDark ? '#F5A800' : '#c88200' },
-                                '& .MuiOutlinedInput-root.Mui-disabled .MuiOutlinedInput-notchedOutline': { borderColor: isDark ? 'rgba(245,168,0,0.2)' : 'rgba(200,130,0,0.2)' },
+                                '& .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline': { borderColor: isDark ? 'rgba(169, 212, 216,0.4)' : 'rgba(200,130,0,0.45)' },
+                                '& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': { borderColor: isDark ? 'rgba(169, 212, 216,0.7)' : 'rgba(200,130,0,0.75)' },
+                                '& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: isDark ? '#A9D4D8' : '#c88200' },
+                                '& .MuiOutlinedInput-root.Mui-disabled .MuiOutlinedInput-notchedOutline': { borderColor: isDark ? 'rgba(169, 212, 216,0.2)' : 'rgba(200,130,0,0.2)' },
                             }}>
                                 <Grid item xs={12} sm={6}>
                                     <TextField
@@ -1149,7 +1149,7 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                             fontSize: '0.78rem',
                                             fontWeight: 700,
                                             letterSpacing: '0.08em',
-                                            color: '#F5A800',
+                                            color: 'primary.main',
                                             textTransform: 'uppercase',
                                         }}
                                     >
@@ -1268,7 +1268,7 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                                 component="span"
                                                 sx={{
                                                     ml: 1,
-                                                    color: '#F5A800',
+                                                    color: 'primary.main',
                                                     fontWeight: 600,
                                                     textTransform: 'none',
                                                     letterSpacing: 'normal',
@@ -1344,7 +1344,7 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                                 component="span"
                                                 sx={{
                                                     ml: 1,
-                                                    color: '#F5A800',
+                                                    color: 'primary.main',
                                                     fontWeight: 600,
                                                     textTransform: 'none',
                                                     letterSpacing: 'normal',
@@ -1496,9 +1496,9 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                     fontWeight: 700,
                     textTransform: 'none',
                     py: 1.4,
-                    borderColor: 'rgba(245,168,0,0.4)',
+                    borderColor: 'rgba(169, 212, 216,0.4)',
                     color: 'text.primary',
-                    '&:hover': { borderColor: '#F5A800', bgcolor: 'rgba(245,168,0,0.08)' },
+                    '&:hover': { borderColor: '#A9D4D8', bgcolor: 'rgba(169, 212, 216,0.08)' },
                 }}
             >
                 {t('userDashboard.framePrompt.title', { defaultValue: 'Add Frame' })}
@@ -1517,7 +1517,7 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                         borderRadius: 50,
                         fontWeight: 700,
                         textTransform: 'none',
-                        borderColor: 'rgba(245,168,0,0.4)',
+                        borderColor: 'rgba(169, 212, 216,0.4)',
                         color: 'text.secondary',
                         px: 3,
                         '&:hover': { borderColor: 'error.main', color: 'error.main', bgcolor: 'rgba(200,24,10,0.06)' },
@@ -1559,7 +1559,7 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                         <Box
                             component="a"
                             href="mailto:support@prajaakeeya.org"
-                            sx={{ color: '#F5A800', fontWeight: 700, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}
+                            sx={{ color: 'primary.main', fontWeight: 700, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}
                         >
                             support@prajaakeeya.org
                         </Box>

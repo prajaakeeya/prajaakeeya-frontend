@@ -209,7 +209,7 @@ const WardVotersPage: React.FC = () => {
         <Box sx={{ p: { xs: 1.25, sm: 2.5 } }}>
             <Card sx={{ mb: 2.2, borderRadius: 2.5, background: panelBg, border: `1px solid ${border}`, boxShadow: theme.palette.mode === 'dark' ? '0 18px 40px rgba(0,0,0,0.35)' : '0 10px 24px rgba(17,24,39,0.08)' }}>
                 <Box sx={{ display: 'flex', height: 4 }}>
-                    {['#C8180A', '#253A9A', '#6B3A00'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+                    {['#165D68', '#253A9A', '#455E6A'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
                 </Box>
                 <CardContent sx={{ p: { xs: 1.5, sm: 2.2 }, '&:last-child': { pb: { xs: 1.5, sm: 2.2 } } }}>
                     <Stack spacing={1.35}>
@@ -256,7 +256,7 @@ const WardVotersPage: React.FC = () => {
                                             sx={{
                                                 borderRadius: 2,
                                                 border: `1px solid ${border}`,
-                                                borderLeft: `4px solid ${reported ? '#ef4444' : '#F5A800'}`,
+                                                borderLeft: `4px solid ${reported ? '#ef4444' : '#A9D4D8'}`,
                                                 boxShadow: theme.palette.mode === 'dark' ? '0 8px 20px rgba(0,0,0,0.3)' : '0 4px 14px rgba(17,24,39,0.06)',
                                                 ...(reported ? { backgroundColor: 'error.main', color: 'common.white' } : {})
                                             }}
@@ -378,11 +378,11 @@ const WardVotersPage: React.FC = () => {
                             py: 1.25,
                             fontSize: '0.95rem',
                             color: '#fff',
-                            background: 'linear-gradient(135deg, #C8180A 0%, #F5A800 100%)',
-                            boxShadow: '0 6px 24px rgba(200,24,10,0.4)',
+                            background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                            boxShadow: '0 6px 24px rgba(22, 93, 104,0.4)',
                             '&:hover': {
-                                background: 'linear-gradient(135deg, #df210f 0%, #ffbe1a 100%)',
-                                boxShadow: '0 8px 30px rgba(200,24,10,0.55)',
+                                background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                                boxShadow: '0 8px 30px rgba(22, 93, 104,0.55)',
                             },
                         }}
                     >
@@ -404,11 +404,11 @@ const WardVotersPage: React.FC = () => {
                             px: 2,
                             fontSize: '0.95rem',
                             color: '#fff',
-                            background: 'linear-gradient(135deg, #C8180A 0%, #F5A800 100%)',
-                            boxShadow: '0 8px 34px rgba(200,24,10,0.45)',
+                            background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                            boxShadow: '0 8px 34px rgba(22, 93, 104,0.45)',
                             '&:hover': {
-                                background: 'linear-gradient(135deg, #df210f 0%, #ffbe1a 100%)',
-                                boxShadow: '0 10px 40px rgba(200,24,10,0.6)',
+                                background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                                boxShadow: '0 10px 40px rgba(22, 93, 104,0.6)',
                                 transform: 'translateY(-2px)'
                             },
                         }}
@@ -430,11 +430,11 @@ const WardVotersPage: React.FC = () => {
                         fontFamily: FF,
                         py: 1.5,
                         fontSize: '0.95rem',
-                        borderColor: '#F5A800',
-                        color: '#F5A800',
+                        borderColor: '#A9D4D8',
+                        color: 'primary.main',
                         '&:hover': {
-                            borderColor: '#d99000',
-                            bgcolor: 'rgba(245,168,0,0.08)',
+                            borderColor: '#82C0C7',
+                            bgcolor: 'rgba(169, 212, 216,0.08)',
                         },
                     }}
                 >

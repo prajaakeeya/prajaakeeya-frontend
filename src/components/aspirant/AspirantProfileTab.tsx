@@ -44,7 +44,7 @@ const AspirantProfileTab: React.FC<AspirantProfileTabProps> = ({ aspirantProfile
     const isDark = theme.palette.mode === 'dark';
     const cardBg = theme.palette.background.paper;
     const insetBg = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(17,24,39,0.04)';
-    const goldd = 'rgba(245,168,0,0.45)';
+    const goldd = 'rgba(169, 212, 216,0.45)';
     const textPri = theme.palette.text.primary;
     const textSec = theme.palette.text.secondary;
     const textDim = isDark ? 'rgba(255,255,255,0.46)' : 'rgba(17,24,39,0.50)';
@@ -144,9 +144,9 @@ const AspirantProfileTab: React.FC<AspirantProfileTabProps> = ({ aspirantProfile
                         sx={{
                             minWidth: 170, fontWeight: 800, fontFamily: FF, borderRadius: 2.2, textTransform: 'none',
                             color: '#fff',
-                            background: `linear-gradient(135deg,${BRAND.red} 0%,${BRAND.yellow} 100%)`,
-                            boxShadow: '0 10px 28px rgba(200,24,10,0.35)',
-                            '&:hover': { background: `linear-gradient(135deg,${BRAND.red2} 0%,#ffbe1a 100%)` },
+                            background: `linear-gradient(135deg,${BRAND.deepTeal} 0%,${BRAND.teal} 100%)`,
+                            boxShadow: '0 10px 28px rgba(22, 93, 104,0.35)',
+                            '&:hover': { background: `linear-gradient(135deg,${BRAND.teal} 0%,#246C78 100%)` },
                         }}
                     >
                         {continuing ? 'Continuing…' : 'Continue Registration'}
@@ -185,7 +185,7 @@ const AspirantProfileTab: React.FC<AspirantProfileTabProps> = ({ aspirantProfile
                 <Grid item xs={12} md={4}>
                     <Card sx={{ borderRadius: 3, bgcolor: cardBg, boxShadow: cardShadow, border: `1px solid ${border}`, overflow: 'hidden' }}>
                         <Box sx={{ display: 'flex', height: '3px' }}>
-                            {[BRAND.red, BRAND.blue, BRAND.brown].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+                            {[BRAND.deepTeal, BRAND.slate, BRAND.slateDeep].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
                         </Box>
                         <CardContent sx={{ p: { xs: 2, md: 4 } }}>
                             <Typography variant="h6" sx={{ fontFamily: FF, fontWeight: 800, mb: 2.4, color: textPri }}>
@@ -325,11 +325,11 @@ const AspirantProfileTab: React.FC<AspirantProfileTabProps> = ({ aspirantProfile
                 <Grid item xs={12} md={8}>
                     <Card sx={{ borderRadius: 3, bgcolor: cardBg, boxShadow: cardShadow, border: `1px solid ${border}`, overflow: 'hidden' }}>
                         <Box sx={{ display: 'flex', height: '3px' }}>
-                            {[BRAND.red, BRAND.blue, BRAND.brown].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+                            {[BRAND.deepTeal, BRAND.slate, BRAND.slateDeep].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
                         </Box>
                         <CardContent sx={{ p: { xs: 2, md: 3 } }}>
                             <Stack direction="row" spacing={1.2} alignItems="center" sx={{ mb: 2 }}>
-                                <VerifiedIcon sx={{ color: BRAND.yellow }} />
+                                <VerifiedIcon sx={{ color: 'primary.main' }} />
                                 <Typography variant="h6" sx={{ fontFamily: FF, fontWeight: 800, color: textPri }}>
                                     {t('userDashboard.aspirant.sopAgreementTitle') || 'SOP Agreement'}
                                 </Typography>

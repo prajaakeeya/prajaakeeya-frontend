@@ -210,7 +210,7 @@ const AspirantMeetingLinksTab: React.FC<AspirantMeetingLinksTabProps> = ({
                     borderRadius: 4,
                     boxShadow: isDark ? '0 14px 34px rgba(0,0,0,0.55)' : '0 4px 20px rgba(0,0,0,0.08)',
                     border: '2px solid',
-                    borderColor: isDark ? 'rgba(245,168,0,0.20)' : 'primary.main',
+                    borderColor: isDark ? 'rgba(169, 212, 216,0.20)' : 'primary.main',
                     bgcolor: isDark ? DARK : '#FFFBF5',
                     height: '100%'
                 }}>

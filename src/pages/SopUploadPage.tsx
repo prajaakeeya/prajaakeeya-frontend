@@ -29,10 +29,10 @@ import { getAspirantById } from '../services/aspirantService';
 import apiClient from '../services/apiClient';
 import { safeUrl } from '../utils/safeUrl';
 
-const GOLD = '#F5A800';
-const GOLDD = 'rgba(245,168,0,0.45)';
+const GOLD = '#A9D4D8';
+const GOLDD = 'rgba(169, 212, 216,0.45)';
 const DARK = '#0A0808';
-const BORDER = 'rgba(245,168,0,0.18)';
+const BORDER = 'rgba(169, 212, 216,0.18)';
 const FF = "'Baloo 2', sans-serif";
 
 const SOP_EN_URL = '';
@@ -64,7 +64,7 @@ const SopUploadPage = () => {
 
   const isDark = theme.palette.mode === 'dark';
   const cardBg = isDark ? DARK : 'linear-gradient(180deg,#fffdfa 0%,#f9f4ec 100%)';
-  const cardBorder = isDark ? BORDER : 'rgba(245,168,0,0.24)';
+  const cardBorder = isDark ? BORDER : 'rgba(169, 212, 216,0.24)';
   const textPrimary = isDark ? '#fff' : 'rgba(15,23,42,0.94)';
   const surface1 = isDark ? 'rgba(255,255,255,0.02)' : 'rgba(15,23,42,0.04)';
   const surfaceBorder = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.14)';
@@ -183,8 +183,8 @@ const SopUploadPage = () => {
             <Box sx={{
               width: 52, minWidth: 52, height: 52, minHeight: 52,
               borderRadius: '12px',
-              background: 'linear-gradient(135deg,rgba(200,24,10,.24),rgba(37,58,154,.22))',
-              border: '1.5px solid rgba(245,168,0,.35)',
+              background: 'linear-gradient(135deg,rgba(22, 93, 104,.24),rgba(37,58,154,.22))',
+              border: '1.5px solid rgba(169, 212, 216,.35)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
             }}>
               <UploadFileIcon sx={{ color: GOLD, fontSize: 28 }} />
@@ -205,10 +205,10 @@ const SopUploadPage = () => {
             <Grid item xs={12}>
               <motion.div variants={itemVariants} initial="hidden" animate="visible">
                 <Box sx={{ borderRadius: '11px', background: surface1, border: `1px solid ${surfaceBorder}`, overflow: 'hidden' }}>
-                  <Box sx={{ height: '3px', bgcolor: '#C8180A' }} />
+                  <Box sx={{ height: '3px', bgcolor: '#165D68' }} />
                   <Box sx={{ p: 2 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <FileDownloadIcon sx={{ color: '#C8180A' }} />
+                      <FileDownloadIcon sx={{ color: '#165D68' }} />
                       <Typography sx={{ fontFamily: FF, fontWeight: 700, color: textPrimary, fontSize: '0.95rem' }}>
                         {t('forms.aspirant.documents.downloadSop') || 'Download SOP (English & Kannada)'}
                       </Typography>
@@ -357,7 +357,7 @@ const SopUploadPage = () => {
                   fontFamily: FF, fontWeight: 700,
                   borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.22)',
                   color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(15,23,42,0.6)',
-                  '&:hover': { borderColor: 'rgba(245,168,0,0.45)', color: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+                  '&:hover': { borderColor: 'rgba(169, 212, 216,0.45)', color: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
                 }}
               >
                 {t('common.home')}
@@ -370,7 +370,7 @@ const SopUploadPage = () => {
                   fontFamily: FF, fontWeight: 700,
                   color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(15,23,42,0.74)',
                   borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.22)',
-                  '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+                  '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
                 }}
               >
                 {t('forms.aspirant.navigation.back')}
@@ -384,10 +384,10 @@ const SopUploadPage = () => {
               sx={{
                 fontFamily: FF, fontWeight: 800,
                 px: { xs: 2.8, sm: 3.5 },
-                background: 'linear-gradient(135deg,#C8180A 0%,#F5A800 100%)',
+                background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)',
                 color: '#fff',
-                boxShadow: '0 4px 20px rgba(200,24,10,0.35)',
-                '&:hover': { background: 'linear-gradient(135deg,#e01c0c 0%,#ffb800 100%)', boxShadow: '0 6px 24px rgba(200,24,10,0.55)' },
+                boxShadow: '0 4px 20px rgba(22, 93, 104,0.35)',
+                '&:hover': { background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)', boxShadow: '0 6px 24px rgba(22, 93, 104,0.55)' },
                 '&.Mui-disabled': {
                   background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.12)',
                   color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(15,23,42,0.38)',
@@ -401,7 +401,7 @@ const SopUploadPage = () => {
         </Box>
 
         <Box sx={{ display: 'flex', height: '3px' }}>
-          {['#6B3A00', '#253A9A', '#C8180A'].map((c) => (
+          {['#455E6A', '#253A9A', '#165D68'].map((c) => (
             <Box key={c} sx={{ flex: 1, bgcolor: c }} />
           ))}
         </Box>
@@ -420,7 +420,7 @@ const SopUploadPage = () => {
             color: theme.palette.text.primary,
             borderRadius: '16px',
             overflow: 'hidden',
-            border: isDark ? '1px solid rgba(245,168,0,0.22)' : '1px solid rgba(245,168,0,0.3)',
+            border: isDark ? '1px solid rgba(169, 212, 216,0.22)' : '1px solid rgba(169, 212, 216,0.3)',
             boxShadow: isDark
               ? '0 20px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04) inset'
               : '0 20px 70px rgba(17,24,39,0.18), 0 0 0 1px rgba(15,23,42,0.04) inset',
@@ -432,21 +432,21 @@ const SopUploadPage = () => {
         }}
       >
         <Box sx={{ display: 'flex', height: '4px' }}>
-          {['#C8180A', '#253A9A', '#6B3A00'].map((c) => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+          {['#165D68', '#253A9A', '#455E6A'].map((c) => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
         </Box>
         <DialogTitle sx={{ textAlign: 'center', pt: 4 }}>
           <Box sx={{
             width: 78, height: 78, borderRadius: '50%', mx: 'auto', mb: 2,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'linear-gradient(135deg,rgba(200,24,10,0.22),rgba(245,168,0,0.16))',
-            border: '1.5px solid rgba(245,168,0,0.45)',
+            background: 'linear-gradient(135deg,rgba(22, 93, 104,0.22),rgba(169, 212, 216,0.16))',
+            border: '1.5px solid rgba(169, 212, 216,0.45)',
             '@keyframes votePulse': {
-              '0%,100%': { boxShadow: '0 0 0 0 rgba(245,168,0,0.0), 0 0 22px rgba(200,24,10,0.22)' },
-              '50%': { boxShadow: '0 0 0 8px rgba(245,168,0,0.06), 0 0 34px rgba(245,168,0,0.35)' },
+              '0%,100%': { boxShadow: '0 0 0 0 rgba(169, 212, 216,0.0), 0 0 22px rgba(22, 93, 104,0.22)' },
+              '50%': { boxShadow: '0 0 0 8px rgba(169, 212, 216,0.06), 0 0 34px rgba(169, 212, 216,0.35)' },
             },
             animation: 'votePulse 2.4s ease-in-out infinite',
           }}>
-            <HowToVoteIcon sx={{ fontSize: 42, color: '#F5A800' }} />
+            <HowToVoteIcon sx={{ fontSize: 42, color: 'primary.main' }} />
           </Box>
           <Typography variant="h5" component="div" sx={{ fontWeight: 600 }}>
             {t('forms.aspirant.successDialog.title')}
@@ -466,9 +466,9 @@ const SopUploadPage = () => {
             onClick={() => { setSuccessDialogOpen(false); navigate('/user/dashboard', { replace: true }); }}
             sx={{
               px: 4, fontWeight: 800, color: '#fff', borderRadius: '10px',
-              background: 'linear-gradient(135deg,#C8180A 0%,#F5A800 100%)',
-              boxShadow: '0 8px 28px rgba(200,24,10,0.38)',
-              '&:hover': { background: 'linear-gradient(135deg,#df210f 0%,#ffbe1a 100%)', boxShadow: '0 10px 34px rgba(200,24,10,0.52)' },
+              background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)',
+              boxShadow: '0 8px 28px rgba(22, 93, 104,0.38)',
+              '&:hover': { background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)', boxShadow: '0 10px 34px rgba(22, 93, 104,0.52)' },
             }}
           >
             {t('common.ok')}

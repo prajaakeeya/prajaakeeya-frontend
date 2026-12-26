@@ -17,7 +17,7 @@ const GuestSopPage = () => {
 
   const textPrimary = theme.palette.text.primary;
   const textSecondary = theme.palette.text.secondary;
-  const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
+  const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -45,12 +45,12 @@ const GuestSopPage = () => {
                 width: 46,
                 height: 46,
                 borderRadius: 2,
-                bgcolor: 'rgba(245,168,0,0.12)',
+                bgcolor: 'rgba(169, 212, 216,0.12)',
                 color: GOLD,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                border: '1px solid rgba(245,168,0,0.3)',
+                border: '1px solid rgba(169, 212, 216,0.3)',
                 flexShrink: 0,
               }}
             >

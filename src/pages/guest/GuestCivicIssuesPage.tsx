@@ -53,11 +53,11 @@ const filterSx = (isDark: boolean) => ({
   '& .MuiOutlinedInput-root': {
     background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
     '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-    '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-    '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+    '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+    '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
   },
-  '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-  '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+  '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.62)' },
+  '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
   '& .MuiSelect-select': { color: isDark ? '#fff' : 'rgba(15,23,42,0.9)' },
 });
 
@@ -65,7 +65,7 @@ const listboxSx = (isDark: boolean) => ({
   bgcolor: isDark ? '#1a1515' : '#fff',
   '& .MuiAutocomplete-option': {
     color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(15,23,42,0.9)',
-    '&[aria-selected="true"]': { bgcolor: isDark ? 'rgba(245,168,0,0.15)' : 'rgba(245,168,0,0.1)' },
+    '&[aria-selected="true"]': { bgcolor: isDark ? 'rgba(169, 212, 216,0.15)' : 'rgba(169, 212, 216,0.1)' },
     '&.Mui-focused': { bgcolor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(17,24,39,0.04)' },
   },
 });
@@ -76,11 +76,11 @@ const GuestCivicIssuesPage = () => {
   const isDark = theme.palette.mode === 'dark';
   const isKannada = (i18n.language || '').startsWith('kn');
 
-  const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
+  const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
   const BG = theme.palette.background.paper;
-  const borderFaint = isDark ? 'rgba(245,168,0,0.18)' : 'rgba(245,168,0,0.28)';
+  const borderFaint = isDark ? 'rgba(169, 212, 216,0.18)' : 'rgba(169, 212, 216,0.28)';
   const textPrimary = theme.palette.text.primary;
-  const textDim = isDark ? 'rgba(255,255,255,0.42)' : 'rgba(17,24,39,0.46)';
+  const textDim = isDark ? 'rgba(255,255,255,0.72)' : 'rgba(17,24,39,0.7)';
 
   // ── Elections ────────────────────────────────────────────────
   const [elections, setElections] = useState<Election[]>([]);
@@ -327,15 +327,15 @@ const GuestCivicIssuesPage = () => {
           mb: 3,
         }}>
           <Box sx={{ display: 'flex', height: '4px' }}>
-            {[BRAND.red, BRAND.blue, BRAND.brown].map(c => (
+            {[BRAND.deepTeal, BRAND.slate, BRAND.slateDeep].map(c => (
               <Box key={c} sx={{ flex: 1, bgcolor: c }} />
             ))}
           </Box>
           <Box sx={{ px: { xs: 2.5, sm: 4 }, py: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
             <Box sx={{
               width: 52, height: 52, borderRadius: '12px',
-              background: 'linear-gradient(135deg,rgba(200,24,10,.22),rgba(37,58,154,.18))',
-              border: '1.5px solid rgba(245,168,0,.35)',
+              background: 'linear-gradient(135deg,rgba(22, 93, 104,.22),rgba(37,58,154,.18))',
+              border: '1.5px solid rgba(169, 212, 216,.35)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
             }}>
               <ReportProblemIcon sx={{ color: GOLD, fontSize: 26 }} />
@@ -361,8 +361,8 @@ const GuestCivicIssuesPage = () => {
                 sx: {
                   bgcolor: isDark ? '#1a1515' : '#ffffff',
                   '& .MuiMenuItem-root': { color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(15,23,42,0.85)' },
-                  '& .MuiMenuItem-root:hover': { bgcolor: isDark ? 'rgba(245,168,0,0.08)' : 'rgba(245,168,0,0.1)' },
-                  '& .MuiMenuItem-root.Mui-selected': { bgcolor: isDark ? 'rgba(245,168,0,0.15)' : 'rgba(245,168,0,0.2)', color: BRAND.yellow },
+                  '& .MuiMenuItem-root:hover': { bgcolor: isDark ? 'rgba(169, 212, 216,0.08)' : 'rgba(169, 212, 216,0.1)' },
+                  '& .MuiMenuItem-root.Mui-selected': { bgcolor: isDark ? 'rgba(169, 212, 216,0.15)' : 'rgba(169, 212, 216,0.2)', color: 'primary.main' },
                 },
               },
             },
@@ -565,7 +565,7 @@ const GuestCivicIssuesPage = () => {
                   overflow: 'hidden',
                 }}>
                   <Box sx={{ display: 'flex' }}>
-                    <Box sx={{ width: '4px', flexShrink: 0, bgcolor: idx % 3 === 0 ? BRAND.red : idx % 3 === 1 ? BRAND.blue : BRAND.brown }} />
+                    <Box sx={{ width: '4px', flexShrink: 0, bgcolor: idx % 3 === 0 ? BRAND.deepTeal : idx % 3 === 1 ? BRAND.slate : BRAND.slateDeep }} />
                     <CardContent sx={{ flex: 1, py: 2, px: { xs: 2, sm: 2.5 }, '&:last-child': { pb: 2 } }}>
                       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
                         <Box sx={{ minWidth: 0, flex: 1, display: 'flex', alignItems: 'center', gap: 1.25, overflow: 'hidden' }}>
@@ -596,9 +596,9 @@ const GuestCivicIssuesPage = () => {
                           label={cat.count}
                           sx={{
                             fontFamily: FF, fontWeight: 800, fontSize: '0.85rem',
-                            bgcolor: cat.count > 0 ? 'rgba(245,168,0,0.12)' : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(17,24,39,0.06)'),
+                            bgcolor: cat.count > 0 ? 'rgba(169, 212, 216,0.12)' : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(17,24,39,0.06)'),
                             color: cat.count > 0 ? GOLD : textDim,
-                            border: `1px solid ${cat.count > 0 ? 'rgba(245,168,0,0.3)' : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(17,24,39,0.1)')}`,
+                            border: `1px solid ${cat.count > 0 ? 'rgba(169, 212, 216,0.3)' : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(17,24,39,0.1)')}`,
                             minWidth: 36, height: 28,
                           }}
                         />

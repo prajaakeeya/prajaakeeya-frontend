@@ -27,7 +27,7 @@ import { COOKIE_AUTH } from "../config/authMode";
 import useAuthStore from "../store/useAuthStore";
 import * as yup from "yup";
 import SplitAuthLayout from "../components/SplitAuthLayout";
-import prajakeeyaLogo from "../assets/images/prajakeeya.webp";
+import prajakeeyaLogo from "../assets/images/hand-globe.jpg";
 interface RegisterForm {
   name: string;
 }
@@ -56,10 +56,10 @@ const UserRegisterPage = () => {
   const fireworkShows = useMemo(() => {
     const palette = [
       "#ff4d4d",
-      "#F5A800",
+      "#A9D4D8",
       "#22c55e",
       "#60a5fa",
-      "#FFCB00",
+      "#B6E0E4",
       "#f472b6",
       "#fb923c",
       "#c084fc",
@@ -208,7 +208,7 @@ const UserRegisterPage = () => {
       "&:hover fieldset": {
         borderColor: isDark ? "rgba(255,255,255,0.25)" : "rgba(17,24,39,0.35)",
       },
-      "&.Mui-focused fieldset": { borderColor: "#F5A800" },
+      "&.Mui-focused fieldset": { borderColor: "#A9D4D8" },
       "&.Mui-disabled": {
         background: isDark ? "rgba(255,255,255,0.02)" : "rgba(17,24,39,0.02)",
       },
@@ -216,7 +216,7 @@ const UserRegisterPage = () => {
     "& .MuiInputLabel-root": {
       color: isDark ? "rgba(255,255,255,0.45)" : "rgba(17,24,39,0.55)",
     },
-    "& .MuiInputLabel-root.Mui-focused": { color: "#F5A800" },
+    "& .MuiInputLabel-root.Mui-focused": { color: "#A9D4D8" },
     "& .MuiInputBase-input": { color: isDark ? "#fff" : "rgba(15,23,42,0.94)" },
     "& .MuiSelect-icon": {
       color: isDark ? "rgba(255,255,255,0.45)" : "rgba(17,24,39,0.55)",
@@ -257,7 +257,7 @@ const UserRegisterPage = () => {
                 fontSize: { xs: "1.4rem", sm: "1.7rem" },
                 letterSpacing: "0.08em",
                 lineHeight: 1,
-                background: isDark ? "#FFDB00" : "#8A6500",
+                background: isDark ? "#B6E0E4" : "#155E68",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -307,12 +307,12 @@ const UserRegisterPage = () => {
 
               <Box
                 sx={{
-                  border: `1px solid ${isDark ? "rgba(245,168,0,0.25)" : "rgba(245,168,0,0.4)"}`,
+                  border: `1px solid ${isDark ? "rgba(169, 212, 216,0.25)" : "rgba(169, 212, 216,0.4)"}`,
                   borderRadius: 2,
                   p: 2,
                   background: isDark
-                    ? "rgba(245,168,0,0.04)"
-                    : "rgba(245,168,0,0.04)",
+                    ? "rgba(169, 212, 216,0.04)"
+                    : "rgba(169, 212, 216,0.04)",
                 }}
               >
 
@@ -325,7 +325,7 @@ const UserRegisterPage = () => {
                         color: isDark
                           ? "rgba(255,255,255,0.35)"
                           : "rgba(17,24,39,0.35)",
-                        "&.Mui-checked": { color: "#F5A800" },
+                        "&.Mui-checked": { color: "#A9D4D8" },
                         py: { xs: 1, sm: 0.25 },
                       }}
                     />
@@ -356,7 +356,7 @@ const UserRegisterPage = () => {
                                   navigate("/privacy-policy");
                                 }}
                                 sx={{
-                                  color: "#F5A800",
+                                  color: "#A9D4D8",
                                   textDecoration: "underline",
                                 }}
                               >
@@ -376,7 +376,7 @@ const UserRegisterPage = () => {
                                   navigate("/terms-and-conditions");
                                 }}
                                 sx={{
-                                  color: "#F5A800",
+                                  color: "#A9D4D8",
                                   textDecoration: "underline",
                                 }}
                               >
@@ -445,13 +445,13 @@ const UserRegisterPage = () => {
                     ? "0 4px 18px rgba(0,0,0,0.5)"
                     : "0 2px 10px rgba(17,24,39,0.12)",
                   "&:hover": {
-                    border: "1.5px solid #F5A800",
+                    border: "1.5px solid #A9D4D8",
                     background: isDark
                       ? "linear-gradient(135deg, #150E0E 0%, #251515 50%, #35200A 100%)"
                       : "#FFF8F0",
                     boxShadow: isDark
                       ? "0 6px 24px rgba(0,0,0,0.55)"
-                      : "0 4px 16px rgba(245,168,0,0.2)",
+                      : "0 4px 16px rgba(169, 212, 216,0.2)",
                     transform: "translateY(-1px)",
                   },
                   "&.Mui-disabled": {
@@ -495,11 +495,11 @@ const UserRegisterPage = () => {
                     backdropFilter: 'blur(4px)',
                     boxShadow: isDark ? '0 4px 18px rgba(0,0,0,0.5)' : '0 2px 10px rgba(17,24,39,0.12)',
                     '&:hover': {
-                      border: '1.5px solid #F5A800',
+                      border: '1.5px solid #A9D4D8',
                       background: isDark
                         ? 'linear-gradient(135deg, #150E0E 0%, #251515 50%, #35200A 100%)'
                         : '#FFF8F0',
-                      boxShadow: isDark ? '0 6px 24px rgba(0,0,0,0.55)' : '0 4px 16px rgba(245,168,0,0.2)',
+                      boxShadow: isDark ? '0 6px 24px rgba(0,0,0,0.55)' : '0 4px 16px rgba(169, 212, 216,0.2)',
                       transform: 'translateY(-1px)',
                     },
                     '&.Mui-disabled': {
@@ -524,11 +524,11 @@ const UserRegisterPage = () => {
                   fontWeight: 700,
                   fontSize: "0.88rem",
                   textTransform: "none",
-                  border: `1.5px solid ${isDark ? "rgba(245,168,0,0.4)" : "rgba(245,168,0,0.5)"}`,
-                  color: "#F5A800",
+                  border: `1.5px solid ${isDark ? "rgba(169, 212, 216,0.4)" : "rgba(169, 212, 216,0.5)"}`,
+                  color: "#A9D4D8",
                   "&:hover": {
-                    border: "1.5px solid #F5A800",
-                    bgcolor: "rgba(245,168,0,0.08)",
+                    border: "1.5px solid #A9D4D8",
+                    bgcolor: "rgba(169, 212, 216,0.08)",
                   },
                 }}
               >
@@ -598,11 +598,11 @@ const UserRegisterPage = () => {
                     textTransform: "none",
                     fontWeight: 700,
                     background:
-                      "linear-gradient(135deg, #C8180A 0%, #E02010 100%)",
-                    boxShadow: "0 4px 20px rgba(200,24,10,0.4)",
+                      "linear-gradient(135deg, #165D68 0%, #246C78 100%)",
+                    boxShadow: "0 4px 20px rgba(22, 93, 104,0.4)",
                     "&:hover": {
                       background:
-                        "linear-gradient(135deg, #E02010 0%, #C8180A 100%)",
+                        "linear-gradient(135deg, #246C78 0%, #165D68 100%)",
                     },
                     "&.Mui-disabled": {
                       background: isDark
@@ -824,8 +824,8 @@ const UserRegisterPage = () => {
                   maxHeight: 480,
                   borderRadius: "50%",
                   background: isDark
-                    ? "radial-gradient(circle, rgba(200,24,10,0.18) 0%, transparent 70%)"
-                    : "radial-gradient(circle, rgba(245,168,0,0.2) 0%, transparent 70%)",
+                    ? "radial-gradient(circle, rgba(22, 93, 104,0.18) 0%, transparent 70%)"
+                    : "radial-gradient(circle, rgba(169, 212, 216,0.2) 0%, transparent 70%)",
                   pointerEvents: "none",
                 }}
               />
@@ -860,7 +860,7 @@ const UserRegisterPage = () => {
                       fontSize: { xs: "1.1rem", sm: "1.3rem" },
                       letterSpacing: "0.12em",
                       textTransform: "uppercase",
-                      background: isDark ? "#FFDB00" : "#8A6500",
+                      background: isDark ? "#B6E0E4" : "#155E68",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       display: "block",
@@ -878,7 +878,7 @@ const UserRegisterPage = () => {
                       lineHeight: 1,
                       letterSpacing: "0.06em",
                       textTransform: "uppercase",
-                      background: isDark ? "#FFDB00" : "#8A6500",
+                      background: isDark ? "#B6E0E4" : "#155E68",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       display: "block",
@@ -897,7 +897,7 @@ const UserRegisterPage = () => {
                     fontSize: { xs: "1.2rem", sm: "1.35rem" },
                     fontWeight: 900,
                     fontFamily: "'Baloo 2', sans-serif",
-                    color: "#F5A800",
+                    color: "#A9D4D8",
                     lineHeight: 1.5,
                   }}
                 >
@@ -931,7 +931,7 @@ const UserRegisterPage = () => {
                       fontWeight: 900,
                       fontFamily: "'Baloo 2', sans-serif",
                       lineHeight: 1.5,
-                      color: "#F5A800",
+                      color: "#A9D4D8",
                     }}
                   >
                     {t("pages.register.welcomeHighlight", {
@@ -976,12 +976,12 @@ const UserRegisterPage = () => {
                     textTransform: "none",
                     color: "#fff",
                     background:
-                      "linear-gradient(135deg, #C8180A 0%, #E02010 100%)",
-                    boxShadow: "0 6px 32px rgba(200,24,10,0.55)",
+                      "linear-gradient(135deg, #165D68 0%, #246C78 100%)",
+                    boxShadow: "0 6px 32px rgba(22, 93, 104,0.55)",
                     "&:hover": {
                       background:
-                        "linear-gradient(135deg, #E02010 0%, #C8180A 100%)",
-                      boxShadow: "0 8px 40px rgba(200,24,10,0.7)",
+                        "linear-gradient(135deg, #246C78 0%, #165D68 100%)",
+                      boxShadow: "0 8px 40px rgba(22, 93, 104,0.7)",
                     },
                   }}
                 >

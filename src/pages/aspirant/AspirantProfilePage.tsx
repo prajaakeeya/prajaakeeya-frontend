@@ -199,7 +199,7 @@ const AspirantProfilePage: React.FC = () => {
                     <Box
                         component="a"
                         href="mailto:support@prajaakeeya.org"
-                        sx={{ color: '#F5A800', fontWeight: 700, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}
+                        sx={{ color: 'primary.main', fontWeight: 700, textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}
                     >
                         support@prajaakeeya.org
                     </Box>

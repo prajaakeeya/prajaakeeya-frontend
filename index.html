@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Favicons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-  <link rel="android-chrome" sizes="192x192" href="/images/android-chrome-192x192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/hand-globe-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/hand-globe-16.png" />
+  <link rel="apple-touch-icon" href="/images/hand-globe-180.png" />
+  <link rel="android-chrome" sizes="192x192" href="/images/hand-globe-192.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Uttama Prajaakeeya Party</title>
   <meta name="description"
@@ -21,14 +21,14 @@
   <meta property="og:title" content="Uttama Prajaakeeya Party" />
   <meta property="og:description"
     content="A democratic platform connecting voters, aspirants, and candidates across ward elections, GBA, BBMP, Lok Sabha, and Vidhan Sabha. Technology-driven transparent elections for people's voice." />
-  <meta property="og:image" content="/prajakeeya.png" />
+  <meta property="og:image" content="/hand-globe.jpg" />
   <meta property="og:type" content="website" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Uttama Prajaakeeya Party" />
   <meta name="twitter:description"
     content="A democratic platform connecting voters, aspirants, and candidates across ward elections, GBA, BBMP, Lok Sabha, and Vidhan Sabha. Technology-driven transparent elections for people's voice." />
-  <meta name="twitter:image" content="/prajakeeya.png" />
+  <meta name="twitter:image" content="/hand-globe.jpg" />
   <!-- iOS Safari full-screen PWA status bar -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -92,19 +92,19 @@
     .pl-bar-top span:nth-child(1),
     .pl-bar-bottom span:nth-child(1) {
       flex: 1;
-      background: #C8180A
+      background: #4B7F86
     }
 
     .pl-bar-top span:nth-child(2),
     .pl-bar-bottom span:nth-child(2) {
       flex: 1;
-      background: #F5A800
+      background: #79B7BC
     }
 
     .pl-bar-top span:nth-child(3),
     .pl-bar-bottom span:nth-child(3) {
       flex: 1;
-      background: #E02010
+      background: #B77D70
     }
 
     .pl-bg-glow {
@@ -112,7 +112,7 @@
       width: 560px;
       height: 560px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 168, 0, .10) 0%, rgba(200, 24, 10, .05) 45%, transparent 70%);
+      background: radial-gradient(circle, rgba(116, 187, 193, .10) 0%, rgba(75, 127, 134, .05) 45%, transparent 70%);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
@@ -159,7 +159,7 @@
       right: 0;
       height: 2px;
       top: -2px;
-      background: linear-gradient(90deg, transparent, rgba(245, 168, 0, .3), transparent);
+      background: linear-gradient(90deg, transparent, rgba(116, 187, 193, .3), transparent);
       animation: plScan 3s .5s ease-in-out infinite;
       pointer-events: none
     }
@@ -270,7 +270,7 @@
       font-weight: 900;
       letter-spacing: 3px;
       line-height: 1;
-      background: #FFDB00;
+      background: #DCF3F4;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -284,8 +284,8 @@
       top: 50%;
       width: 0%;
       height: 5px;
-      background: linear-gradient(90deg, #C8180A, #E02010);
-      box-shadow: 0 0 10px rgba(200, 24, 10, .7);
+      background: linear-gradient(90deg, #4B7F86, #B77D70);
+      box-shadow: 0 0 10px rgba(75, 127, 134, .7);
       animation: plStrike .7s 1.0s ease forwards
     }
 
@@ -302,7 +302,7 @@
     .pl-old-kannada {
       font-family: 'Tiro Kannada', serif;
       font-size: clamp(14px, 2.5vw, 22px);
-      background: #FFDB00;
+      background: #DCF3F4;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -336,7 +336,7 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #fff;
-      background: linear-gradient(90deg, #C8180A, #F5A800);
+      background: linear-gradient(90deg, #4B7F86, #79B7BC);
       padding: 3px 14px;
       border-radius: 20px;
       margin-bottom: 10px
@@ -349,7 +349,7 @@
       letter-spacing: 2px;
       line-height: 1;
       margin-bottom: 4px;
-      background: #FFDB00;
+      background: #DCF3F4;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -363,7 +363,7 @@
       letter-spacing: 3px;
       line-height: 1.3;
       padding-bottom: 8px;
-      background: #FFDB00;
+      background: #DCF3F4;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -374,11 +374,11 @@
 
       0%,
       100% {
-        filter: drop-shadow(0 0 10px rgba(245, 168, 0, .3))
+        filter: drop-shadow(0 0 10px rgba(116, 187, 193, .3))
       }
 
       50% {
-        filter: drop-shadow(0 0 24px rgba(245, 168, 0, .7)) drop-shadow(0 0 48px rgba(200, 24, 10, .3))
+        filter: drop-shadow(0 0 24px rgba(116, 187, 193, .7)) drop-shadow(0 0 48px rgba(75, 127, 134, .3))
       }
     }
 
@@ -386,7 +386,7 @@
       font-family: 'Baloo 2', 'Tiro Kannada', cursive, serif;
       font-size: clamp(16px, 3vw, 28px);
       font-weight: 800;
-      background: #FFDB00;
+      background: #DCF3F4;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -398,7 +398,7 @@
     .pl-new-kannada {
       font-family: 'Tiro Kannada', serif;
       font-size: clamp(14px, 2.5vw, 22px);
-      background: #FFDB00;
+      background: #DCF3F4;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -407,7 +407,7 @@
       animation: plFadeSlideUp .6s 3.7s ease both
     }
 
-    #pl-new-party { margin-top: -14px; }
+    #pl-new-party { margin-top: 2px; margin-bottom: 2px; }
     #pl-new-sub { text-align: center; letter-spacing: clamp(2px, 0.5vw, 4px); }
     .pl-tagline-wrap {
       position: absolute;
@@ -442,25 +442,25 @@
     .pl-div-line-l {
       width: 48px;
       height: 1.5px;
-      background: linear-gradient(90deg, transparent, #C8180A)
+      background: linear-gradient(90deg, transparent, #4B7F86)
     }
 
     .pl-div-dot {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #C8180A, #F5A800);
+      background: linear-gradient(135deg, #4B7F86, #79B7BC);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 12px;
-      box-shadow: 0 0 10px rgba(245, 168, 0, .4)
+      box-shadow: 0 0 10px rgba(116, 187, 193, .4)
     }
 
     .pl-div-line-r {
       width: 48px;
       height: 1.5px;
-      background: linear-gradient(90deg, #F5A800, transparent)
+      background: linear-gradient(90deg, #79B7BC, transparent)
     }
 
     .pl-art-row {
@@ -479,7 +479,7 @@
       font-family: 'Baloo 2', cursive;
       font-size: clamp(18px, 3vw, 26px);
       font-weight: 900;
-      background: #FFDB00;
+      background: #DCF3F4;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text
@@ -490,7 +490,7 @@
       font-size: clamp(8px, 1.2vw, 11px);
       font-weight: 600;
       letter-spacing: 1px;
-      background: #FFDB00;
+      background: #DCF3F4;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -498,7 +498,7 @@
     }
 
     .pl-art-sep {
-      color: rgba(245, 168, 0, .4);
+      color: rgba(116, 187, 193, .4);
       font-size: 20px;
       line-height: 1
     }
@@ -527,9 +527,9 @@
     .pl-progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #C8180A, #F5A800, #FFCB00);
+      background: linear-gradient(90deg, #4B7F86, #79B7BC, #A9D4D7);
       border-radius: 2px;
-      box-shadow: 0 0 10px rgba(245, 168, 0, .5);
+      box-shadow: 0 0 10px rgba(116, 187, 193, .5);
       animation: plProgressFill 4.6s .4s cubic-bezier(.4, 0, .2, 1) forwards
     }
 
@@ -607,7 +607,7 @@
     .pl-king-wrap { position: absolute; inset: 30px 0 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       animation: plKingIn .8s ease both, plKingOut .6s 2.2s ease forwards; }
-    .pl-king-img { height: min(260px, 41vh); max-width: min(186px, 90vw); flex-shrink: 0; object-fit: contain; border-radius: 4px; filter: brightness(.7) contrast(1.6); }
+    .pl-king-img { height: min(260px, 41vh); max-width: min(186px, 90vw); flex-shrink: 0; object-fit: contain; border-radius: 4px; filter: brightness(.7) contrast(1.6); mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent), linear-gradient(0deg, transparent, black 6%, black 94%, transparent); mask-composite: intersect; -webkit-mask-composite: source-in; }
     @keyframes plKingIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes plKingOut { to { opacity: 0; visibility: hidden; } }
 
@@ -624,21 +624,13 @@
     }
 
     .pl-logo-wrap::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: conic-gradient(#E02010 0deg 120deg, #FF7A00 120deg 240deg, #FFCB00 240deg 360deg);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-      animation: plLogoSpin 4.8s linear infinite;
-      box-shadow: 0 0 18px rgba(245, 168, 0, .22)
-    }
+  display: none;
+}
 
     .pl-logo-inner {
       position: relative;
-      width: 94px;
-      height: 94px;
+      width: 140px;
+      height: 140px;
       border-radius: 20px;
       background: #0A0808;
       display: flex;
@@ -648,8 +640,8 @@
     }
 
     .pl-logo-img {
-      width: 86px;
-      height: 86px;
+      width: 132px;
+      height: 132px;
       border-radius: 16px;
       object-fit: contain;
       display: block
@@ -678,6 +670,7 @@
         rotate: 360deg
       }
     }
+    .pl-bar-top, .pl-bar-bottom, .pl-tagline-divider { display: none; }
   </style>
   <!-- ═══ Path-based Preloader Toggle ═══ -->
   <style id="preloader-hide-style">
@@ -711,7 +704,7 @@
     <!-- Logo -->
     <div class="pl-logo-wrap">
       <div class="pl-logo-inner">
-        <img class="pl-logo-img" src="/prajakeeya.png" alt="Prajaakeeya" />
+        <img class="pl-logo-img" src="/hand-globe.jpg" alt="Prajaakeeya" />
       </div>
     </div>
 

@@ -96,11 +96,11 @@ const ConstituencyPickerDialog: React.FC<Props> = ({ open, onClose, onSaved }) =
     '& .MuiOutlinedInput-root': {
       background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
       '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-      '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-      '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+      '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+      '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
     },
     '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-    '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+    '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
   };
 
   // ── On open: load options + pre-fill from current user ────────────────
@@ -328,7 +328,7 @@ const ConstituencyPickerDialog: React.FC<Props> = ({ open, onClose, onSaved }) =
       PaperProps={{
         sx: {
           bgcolor: isDark ? '#0d0b0b' : '#fffdfa',
-          border: `1px solid ${isDark ? 'rgba(245,168,0,0.18)' : 'rgba(245,168,0,0.28)'}`,
+          border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.18)' : 'rgba(169, 212, 216,0.28)'}`,
           borderRadius: 3,
         },
       }}
@@ -352,7 +352,7 @@ const ConstituencyPickerDialog: React.FC<Props> = ({ open, onClose, onSaved }) =
       <DialogContent dividers sx={{ borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(17,24,39,0.08)' }}>
         <Stack spacing={2.5} sx={{ mt: 1 }}>
           <Box>
-            <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: BRAND.yellow, letterSpacing: '0.06em', textTransform: 'uppercase', mb: 0.6 }}>
+            <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: 'primary.main', letterSpacing: '0.06em', textTransform: 'uppercase', mb: 0.6 }}>
               {t('profile.lokSabhaConstituency', { defaultValue: 'Lok Sabha Constituency' })}
             </Typography>
             <Autocomplete
@@ -367,7 +367,7 @@ const ConstituencyPickerDialog: React.FC<Props> = ({ open, onClose, onSaved }) =
           </Box>
 
           <Box>
-            <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: BRAND.yellow, letterSpacing: '0.06em', textTransform: 'uppercase', mb: 0.6 }}>
+            <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: 'primary.main', letterSpacing: '0.06em', textTransform: 'uppercase', mb: 0.6 }}>
               {t('profile.stateAssemblyConstituency', { defaultValue: 'State Assembly Constituency' })}
             </Typography>
             <Autocomplete
@@ -382,7 +382,7 @@ const ConstituencyPickerDialog: React.FC<Props> = ({ open, onClose, onSaved }) =
           </Box>
 
           <Box>
-            <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: BRAND.yellow, letterSpacing: '0.06em', textTransform: 'uppercase', mb: 0.6 }}>
+            <Typography sx={{ fontSize: '0.72rem', fontWeight: 700, color: 'primary.main', letterSpacing: '0.06em', textTransform: 'uppercase', mb: 0.6 }}>
               {t('pages.constituencyOnboarding.localBodyTitle', { defaultValue: 'Local Body' })}
             </Typography>
             <TextField
@@ -518,12 +518,12 @@ const ConstituencyPickerDialog: React.FC<Props> = ({ open, onClose, onSaved }) =
           disabled={submitting}
           variant="contained"
           sx={{
-            background: 'linear-gradient(135deg, #F5A800 0%, #E02010 100%)',
+            background: 'linear-gradient(135deg, #246C78 0%, #246C78 100%)',
             color: '#fff',
             textTransform: 'none',
             fontWeight: 700,
             px: 3,
-            '&:hover': { background: 'linear-gradient(135deg, #F5A800 0%, #C0180A 100%)' },
+            '&:hover': { background: 'linear-gradient(135deg, #246C78 0%, #C0180A 100%)' },
             '&.Mui-disabled': { opacity: 0.6, color: '#fff' },
           }}
         >

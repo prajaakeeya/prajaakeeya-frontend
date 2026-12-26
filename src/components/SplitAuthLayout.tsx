@@ -9,7 +9,7 @@ import { DarkModeRounded, LightModeRounded } from "@mui/icons-material";
 import { motion } from "framer-motion";
 import { ReactNode, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import prajakeeyaLogo from "../assets/images/prajakeeya.webp";
+import prajakeeyaLogo from "../assets/images/hand-globe.jpg";
 import AuthFooter from "./AuthFooter";
 import LanguageSelector from "./LanguageSelector";
 import { BRAND, PARTICLE_COLORS } from "../theme";
@@ -62,8 +62,8 @@ export default function SplitAuthLayout({
     ? "linear-gradient(160deg, #303A48 0%, #252D39 100%)"
     : "linear-gradient(160deg, #FFFFFF 0%, #FFF8F0 100%)";
   const cardShadow = isDark
-    ? "0 24px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(200,24,10,0.25), inset 0 1px 0 rgba(255,255,255,0.06)"
-    : "0 24px 80px rgba(0,0,0,0.12), 0 0 0 1px rgba(200,24,10,0.12), inset 0 1px 0 rgba(255,255,255,0.8)";
+    ? "0 24px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(22, 93, 104,0.25), inset 0 1px 0 rgba(255,255,255,0.06)"
+    : "0 24px 80px rgba(0,0,0,0.12), 0 0 0 1px rgba(22, 93, 104,0.12), inset 0 1px 0 rgba(255,255,255,0.8)";
   const subHeadingColor = isDark
     ? "rgba(255,255,255,0.45)"
     : theme.palette.text.secondary;
@@ -140,9 +140,9 @@ export default function SplitAuthLayout({
           display: "flex",
         }}
       >
-        <Box sx={{ flex: 1, background: BRAND.red }} />
-        <Box sx={{ flex: 1, background: BRAND.yellow }} />
-        <Box sx={{ flex: 1, background: BRAND.red2 }} />
+        <Box sx={{ flex: 1, background: BRAND.deepTeal }} />
+        <Box sx={{ flex: 1, background: BRAND.lightTeal }} />
+        <Box sx={{ flex: 1, background: BRAND.teal }} />
       </Box>
 
       {/* AuthFooter is rendered inside the right panel below the card */}
@@ -160,9 +160,9 @@ export default function SplitAuthLayout({
           opacity: 0.5,
         }}
       >
-        <Box sx={{ flex: 1, background: BRAND.red }} />
-        <Box sx={{ flex: 1, background: BRAND.yellow }} />
-        <Box sx={{ flex: 1, background: BRAND.red2 }} />
+        <Box sx={{ flex: 1, background: BRAND.deepTeal }} />
+        <Box sx={{ flex: 1, background: BRAND.lightTeal }} />
+        <Box sx={{ flex: 1, background: BRAND.teal }} />
       </Box>
 
       {/* ── Diagonal split background ── */}
@@ -182,7 +182,7 @@ export default function SplitAuthLayout({
             left: "-200px",
             width: "700px",
             height: "700px",
-            background: BRAND.red,
+            background: BRAND.deepTeal,
             transform: "rotate(-35deg)",
             transformOrigin: "top left",
             opacity: 0.07,
@@ -195,7 +195,7 @@ export default function SplitAuthLayout({
             right: "-200px",
             width: "700px",
             height: "700px",
-            background: BRAND.yellow,
+            background: BRAND.lightTeal,
             transform: "rotate(-35deg)",
             transformOrigin: "bottom right",
             opacity: 0.05,
@@ -226,7 +226,7 @@ export default function SplitAuthLayout({
           height: 350,
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(245,168,0,0.14) 0%, rgba(200,24,10,0.06) 40%, transparent 70%)",
+            "radial-gradient(circle, rgba(169, 212, 216,0.14) 0%, rgba(22, 93, 104,0.06) 40%, transparent 70%)",
           top: isMobile ? "28%" : "46%",
           left: isMobile ? "50%" : "26%",
           transform: "translate(-50%, -50%)",
@@ -296,7 +296,7 @@ export default function SplitAuthLayout({
               p: 0,
               borderRadius: 50,
               bgcolor: isDark ? "rgba(255,255,255,0.08)" : "#FFFFFF",
-              color: isDark ? "#F5A800" : "#111827",
+              color: isDark ? "#A9D4D8" : "#111827",
               border: `1px solid ${isDark ? "rgba(255,255,255,0.14)" : "rgba(17,24,39,0.12)"}`,
               boxShadow: isDark
                 ? "0 2px 10px rgba(0,0,0,0.35)"
@@ -326,12 +326,12 @@ export default function SplitAuthLayout({
               fontSize: "0.82rem",
               fontWeight: 700,
               borderRadius: 50,
-              bgcolor: BRAND.yellow,
+              bgcolor: BRAND.lightTeal,
               color: BRAND.black,
               textTransform: "none",
               boxShadow: "0 2px 10px rgba(0,0,0,0.35)",
               transition: "all 0.2s ease",
-              "&:hover": { bgcolor: "#d99000" },
+              "&:hover": { bgcolor: "#82C0C7" },
             }}
           />
         </Box>
@@ -391,8 +391,8 @@ export default function SplitAuthLayout({
                 width: 7,
                 height: 7,
                 borderRadius: "50%",
-                background: BRAND.yellow,
-                boxShadow: `0 0 8px ${BRAND.yellow}`,
+                background: BRAND.lightTeal,
+                boxShadow: `0 0 8px ${BRAND.lightTeal}`,
               }}
             />
           </Box>
@@ -409,7 +409,7 @@ export default function SplitAuthLayout({
                 width: 174,
                 height: 174,
                 borderRadius: "38px",
-                background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red2} 180deg 270deg, ${BRAND.yellow2} 270deg 360deg)`,
+                background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.teal} 180deg 270deg, ${BRAND.paleTeal} 270deg 360deg)`,
                 padding: "3px",
                 display: "flex",
                 alignItems: "center",
@@ -426,7 +426,7 @@ export default function SplitAuthLayout({
                   alignItems: "center",
                   justifyContent: "center",
                   boxShadow:
-                    "0 0 40px rgba(245,168,0,0.2), inset 0 0 20px rgba(200,24,10,0.1)",
+                    "0 0 40px rgba(169, 212, 216,0.2), inset 0 0 20px rgba(22, 93, 104,0.1)",
                 }}
               >
                 <motion.img
@@ -434,9 +434,9 @@ export default function SplitAuthLayout({
                   alt="Prajaakeeya Logo"
                   animate={{
                     filter: [
-                      "drop-shadow(0 0 14px rgba(245,168,0,0.4))",
-                      "drop-shadow(0 0 28px rgba(245,168,0,0.8)) drop-shadow(0 0 50px rgba(200,24,10,0.3))",
-                      "drop-shadow(0 0 14px rgba(245,168,0,0.4))",
+                      "drop-shadow(0 0 14px rgba(169, 212, 216,0.4))",
+                      "drop-shadow(0 0 28px rgba(169, 212, 216,0.8)) drop-shadow(0 0 50px rgba(22, 93, 104,0.3))",
+                      "drop-shadow(0 0 14px rgba(169, 212, 216,0.4))",
                     ],
                   }}
                   transition={{
@@ -476,10 +476,10 @@ export default function SplitAuthLayout({
                 fontWeight: 900,
                 letterSpacing: "2px",
                 lineHeight: 1.17,
-                background: isDark ? "#FFDB00" : "#8A6500",
+                background: isDark ? "#B6E0E4" : "#155E68",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
-                filter: "drop-shadow(0 2px 12px rgba(245,168,0,0.35))",
+                filter: "drop-shadow(0 2px 12px rgba(169, 212, 216,0.35))",
               }}
             >
               ಪ್ರಜಾಕೀಯ
@@ -508,7 +508,7 @@ export default function SplitAuthLayout({
               sx={{
                 width: 60,
                 height: "1.5px",
-                background: `linear-gradient(90deg, transparent, ${BRAND.red})`,
+                background: `linear-gradient(90deg, transparent, ${BRAND.deepTeal})`,
               }}
             />
             <Box
@@ -516,12 +516,12 @@ export default function SplitAuthLayout({
                 width: 28,
                 height: 28,
                 borderRadius: "50%",
-                background: `linear-gradient(135deg, ${BRAND.red}, ${BRAND.yellow})`,
+                background: `linear-gradient(135deg, ${BRAND.deepTeal}, ${BRAND.teal})`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: "13px",
-                boxShadow: `0 0 12px rgba(245,168,0,0.4)`,
+                boxShadow: `0 0 12px rgba(169, 212, 216,0.4)`,
               }}
             >
               ✊
@@ -530,7 +530,7 @@ export default function SplitAuthLayout({
               sx={{
                 width: 60,
                 height: "1.5px",
-                background: `linear-gradient(90deg, ${BRAND.yellow}, transparent)`,
+                background: `linear-gradient(90deg, ${BRAND.teal}, transparent)`,
               }}
             />
           </Box>
@@ -569,9 +569,9 @@ export default function SplitAuthLayout({
                 transition={{ duration: 2.5, delay: 1, ease: [0.4, 0, 0.2, 1] }}
                 sx={{
                   height: "100%",
-                  background: `linear-gradient(90deg, ${BRAND.red}, ${BRAND.yellow2}, ${BRAND.red2})`,
+                  background: `linear-gradient(90deg, ${BRAND.deepTeal}, ${BRAND.paleTeal}, ${BRAND.teal})`,
                   borderRadius: 1,
-                  boxShadow: "0 0 10px rgba(245,168,0,0.5)",
+                  boxShadow: "0 0 10px rgba(169, 212, 216,0.5)",
                 }}
               />
             </Box>
@@ -651,7 +651,7 @@ export default function SplitAuthLayout({
             <Box
               sx={{
                 height: 4,
-                background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red2} 180deg 270deg, ${BRAND.yellow2} 270deg 360deg)`,
+                background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.teal} 180deg 270deg, ${BRAND.paleTeal} 270deg 360deg)`,
               }}
             />
 
@@ -662,9 +662,9 @@ export default function SplitAuthLayout({
                   textAlign: "center",
                   py: 1.5,
                   background: isDark
-                    ? "linear-gradient(135deg, rgba(200,24,10,0.25), rgba(245,168,0,0.15))"
-                    : "linear-gradient(135deg, rgba(200,24,10,0.08), rgba(245,168,0,0.06))",
-                  borderBottom: `1px solid ${isDark ? "rgba(245,168,0,0.2)" : "rgba(200,24,10,0.12)"}`,
+                    ? "linear-gradient(135deg, rgba(22, 93, 104,0.25), rgba(169, 212, 216,0.15))"
+                    : "linear-gradient(135deg, rgba(22, 93, 104,0.08), rgba(169, 212, 216,0.06))",
+                  borderBottom: `1px solid ${isDark ? "rgba(169, 212, 216,0.2)" : "rgba(22, 93, 104,0.12)"}`,
                 }}
               >
                 <Typography
@@ -672,7 +672,7 @@ export default function SplitAuthLayout({
                     fontWeight: 800,
                     fontSize: "1.05rem",
                     letterSpacing: "0.5px",
-                    color: isDark ? "#F5A800" : BRAND.red,
+                    color: isDark ? "#A9D4D8" : BRAND.deepTeal,
                   }}
                 >
                   {cardTitle}
@@ -750,7 +750,7 @@ export default function SplitAuthLayout({
                         textTransform: "none",
                         minWidth: 112,
                         transition: "all 0.25s ease",
-                        bgcolor: tab.active ? BRAND.red : "transparent",
+                        bgcolor: tab.active ? BRAND.deepTeal : "transparent",
                         color: tab.active
                           ? "#fff"
                           : isDark
@@ -758,12 +758,12 @@ export default function SplitAuthLayout({
                             : "rgba(17,24,39,0.5)",
                         "&:hover": {
                           bgcolor: tab.active
-                            ? BRAND.red2
+                            ? BRAND.teal
                             : isDark
                               ? "rgba(255,255,255,0.07)"
                               : "rgba(17,24,39,0.05)",
                         },
-                        "&.Mui-disabled": { bgcolor: BRAND.red, color: "#fff" },
+                        "&.Mui-disabled": { bgcolor: BRAND.deepTeal, color: "#fff" },
                       }}
                     >
                       {tab.label}
@@ -784,7 +784,7 @@ export default function SplitAuthLayout({
                 "&::-webkit-scrollbar": { width: "4px" },
                 "&::-webkit-scrollbar-track": { background: "transparent" },
                 "&::-webkit-scrollbar-thumb": {
-                  background: "rgba(245,168,0,0.3)",
+                  background: "rgba(169, 212, 216,0.3)",
                   borderRadius: "4px",
                 },
               }}

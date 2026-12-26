@@ -7,16 +7,16 @@ import type { PaletteMode } from "@mui/material";
 // palette (e.g. decorative gradients, logo rings, particle colours).
 // ─────────────────────────────────────────────────────────────────────────────
 export const BRAND = {
-  red: '#C8180A',   // primary brand red
-  red2: '#E02010',   // lighter brand red
-  yellow: '#F5A800',   // brand gold / yellow
-  yellowLight: 'rgb(190,133,7)',  // darker gold for light theme text/icons
-  yellow2: '#FFCB00',   // bright accent yellow
-  saffron: '#f5550b',   // MUI primary (saffron orange)
-  blue: '#253A9A',   // accent blue
-  brown: '#6B3A00',   // accent brown
-  black: '#0A0808',   // near-black (dark theme base)
-  dark: '#110E0E',   // slightly lighter near-black
+  deepTeal: '#165D68',
+  teal: '#246C78',
+  lightTeal: '#A9D4D8',
+  darkTeal: '#155E68',
+  paleTeal: '#B6E0E4',
+  mediumTeal: '#17636F',
+  slate: '#253A49',
+  slateDeep: '#455E6A',
+  black: '#0A0B0B',
+  dark: '#110E0E',
   green: '#22c55e',
 } as const;
 
@@ -28,11 +28,11 @@ export const UI_RADIUS = {
 
 // Particle / decorative colours (same brand, referenced in SplitAuthLayout)
 export const PARTICLE_COLORS = [
-  BRAND.red,
-  BRAND.yellow,
-  '#FFD740',
-  BRAND.yellow2,
-  BRAND.red2,
+  BRAND.deepTeal,
+  BRAND.lightTeal,
+  BRAND.paleTeal,
+  BRAND.paleTeal,
+  BRAND.teal,
 ] as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -47,21 +47,21 @@ export const getTheme = (mode: PaletteMode) =>
       palette: {
         mode,
 
-        /* PRIMARY — saffron / gold */
-        primary: {
-          main: BRAND.saffron,
-          light: BRAND.yellow,
-          dark: '#B45309',
-          contrastText: mode === 'dark' ? '#FFFFFF' : '#111827',
-        },
+        /* PRIMARY — teal */
+      primary: {
+        main: mode === 'dark' ? BRAND.lightTeal : BRAND.mediumTeal,
+        light: BRAND.paleTeal,
+        dark: BRAND.deepTeal,
+        contrastText: mode === 'dark' ? '#102F38' : '#FFFFFF',
+      },
 
-        /* SECONDARY */
+      /* SECONDARY */
         secondary:
           mode === 'dark'
             ? {
-              main: BRAND.yellow,
-              light: BRAND.yellow2,
-              dark: '#B45309',
+              main: BRAND.lightTeal,
+              light: BRAND.paleTeal,
+              dark: BRAND.deepTeal,
               contrastText: BRAND.black,
             }
             : {
@@ -86,7 +86,7 @@ export const getTheme = (mode: PaletteMode) =>
         /* DIVIDER */
         divider:
           mode === 'dark'
-            ? 'rgba(245,168,0,0.18)'
+            ? 'rgba(169,212,216,0.18)'
             : 'rgba(17, 24, 39, 0.10)',
 
         /* STATUS */
@@ -148,21 +148,21 @@ export const getTheme = (mode: PaletteMode) =>
               minHeight: 44,
               transition: 'all 0.25s ease',
             },
-            contained: {
-              backgroundImage: `linear-gradient(145deg, ${BRAND.red}, ${BRAND.saffron})`,
+            containedPrimary: {
+              backgroundImage: `linear-gradient(145deg, ${BRAND.deepTeal}, ${BRAND.mediumTeal})`,
               color: '#ffffff',
-              boxShadow: '0 6px 18px rgba(217, 119, 6, 0.2)',
+              boxShadow: '0 6px 18px rgba(22, 93, 104, 0.2)',
               '&:hover': {
                 transform: 'translateY(-2px)',
-                boxShadow: '0 12px 30px rgba(217, 119, 6, 0.35)',
+                boxShadow: '0 12px 30px rgba(22, 93, 104, 0.35)',
               },
             },
-            outlined: {
+            outlinedPrimary: {
               borderWidth: 1.5,
-              borderColor: BRAND.yellow,
-              color: '#B45309',
+              borderColor: mode === 'dark' ? BRAND.lightTeal : BRAND.mediumTeal,
+              color: mode === 'dark' ? BRAND.lightTeal : BRAND.mediumTeal,
               '&:hover': {
-                backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                backgroundColor: 'rgba(22, 93, 104, 0.08)',
               },
             },
           },
@@ -222,7 +222,7 @@ export const getTheme = (mode: PaletteMode) =>
                 borderRadius: 10,
                 '&.Mui-focused fieldset': {
                   borderWidth: 2,
-                  borderColor: BRAND.yellow,
+                  borderColor: BRAND.lightTeal,
                 },
               },
             },

@@ -17,15 +17,15 @@ import {
 // Brown = PR's Involvement        (dark brown, gold text)
 
 const C = {
-  red: { bg: 'linear-gradient(135deg,rgba(200,24,10,.88),rgba(224,32,16,.75))', border: 'rgba(200,24,10,.55)', text: '#fff', shadow: '0 3px 18px rgba(200,24,10,.3)' },
+  red: { bg: 'linear-gradient(135deg,rgba(22, 93, 104,.88),rgba(224,32,16,.75))', border: 'rgba(22, 93, 104,.55)', text: '#fff', shadow: '0 3px 18px rgba(22, 93, 104,.3)' },
   blue: { bg: 'linear-gradient(135deg,rgba(27,47,122,.92),rgba(37,58,154,.8))', border: 'rgba(37,58,154,.6)', text: '#fff', shadow: '0 3px 18px rgba(27,47,122,.35)' },
-  brown: { bg: 'linear-gradient(135deg,rgba(74,40,0,.95),rgba(107,58,0,.85))', border: 'rgba(245,168,0,.28)', text: '#FFCB00', shadow: '0 3px 14px rgba(245,168,0,.08)' },
+  brown: { bg: 'linear-gradient(135deg,rgba(74,40,0,.95),rgba(107,58,0,.85))', border: 'rgba(169, 212, 216,.28)', text: '#B6E0E4', shadow: '0 3px 14px rgba(169, 212, 216,.08)' },
 };
 type ColorKey = keyof typeof C;
 
-const GOLD = 'rgba(245,168,0,0.75)';
-const GOLDD = 'rgba(245,168,0,0.45)';
-const GOLDB = 'rgba(245,168,0,0.82)';
+const GOLD = 'rgba(169, 212, 216,0.75)';
+const GOLDD = 'rgba(169, 212, 216,0.45)';
+const GOLDB = 'rgba(169, 212, 216,0.82)';
 const FF = "'Baloo 2', sans-serif";
 const DARK = '#08060A';
 
@@ -97,13 +97,13 @@ const VerdictDiamond = ({ label }: { label: string }) => (
   >
     <Box sx={{
       width: { xs: 90, sm: 128, md: 148 }, height: { xs: 90, sm: 128, md: 148 },
-      background: 'linear-gradient(135deg,rgba(200,24,10,.88),rgba(200,24,10,.62))',
-      border: '2.5px solid #C8180A',
+      background: 'linear-gradient(135deg,rgba(22, 93, 104,.88),rgba(22, 93, 104,.62))',
+      border: '2.5px solid #165D68',
       transform: 'rotate(45deg)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
       '@keyframes dp': {
-        '0%,100%': { boxShadow: '0 0 20px rgba(200,24,10,.4)' },
-        '50%': { boxShadow: '0 0 48px rgba(245,168,0,.55)' },
+        '0%,100%': { boxShadow: '0 0 20px rgba(22, 93, 104,.4)' },
+        '50%': { boxShadow: '0 0 48px rgba(169, 212, 216,.55)' },
       },
       animation: 'dp 2.5s ease-in-out infinite',
     }}>
@@ -131,7 +131,7 @@ const ResultDiamondSVG = ({ positive, label, delay = 0 }: { positive: boolean; l
     <Box component="svg" viewBox="0 0 200 230" sx={{ width: { xs: 110, sm: 145 }, height: 'auto', overflow: 'visible' }}>
       <defs>
         <linearGradient id={positive ? 'gPos' : 'gNeg'} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor={positive ? 'rgba(200,24,10,.92)' : 'rgba(220,30,12,.92)'} />
+          <stop offset="0%" stopColor={positive ? 'rgba(22, 93, 104,.92)' : 'rgba(220,30,12,.92)'} />
           <stop offset="100%" stopColor="rgba(150,8,0,.72)" />
         </linearGradient>
         <filter id={positive ? 'fPos' : 'fNeg'} x="-30%" y="-30%" width="160%" height="160%">
@@ -141,7 +141,7 @@ const ResultDiamondSVG = ({ positive, label, delay = 0 }: { positive: boolean; l
       </defs>
       <polygon points="100,12 188,100 100,188 12,100"
         fill={`url(#${positive ? 'gPos' : 'gNeg'})`}
-        stroke={positive ? '#C8180A' : '#E02010'} strokeWidth="2.5"
+        stroke={positive ? '#165D68' : '#246C78'} strokeWidth="2.5"
         filter={`url(#${positive ? 'fPos' : 'fNeg'})`} />
       <text x="100" y="93" textAnchor="middle" fontFamily="'Baloo 2',cursive" fontSize="16" fontWeight="800" fill="white">
         {label.split(' ')[0]}
@@ -198,7 +198,7 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
   const legendText = isDark ? 'rgba(254,253,248,.85)' : 'rgba(15,23,42,.8)';
   const contentText = isDark ? 'rgba(255,255,255,.82)' : 'rgba(15,23,42,.84)';
   const mutedText = isDark ? 'rgba(255,255,255,.62)' : 'rgba(15,23,42,.72)';
-  const lineNoteText = isDark ? 'rgba(245,168,0,0.45)' : 'rgba(180,110,0,0.86)';
+  const lineNoteText = isDark ? 'rgba(169, 212, 216,0.45)' : 'rgba(180,110,0,0.86)';
   const cardSubtleBg = isDark ? 'rgba(255,255,255,.04)' : 'rgba(15,23,42,.04)';
   const cardSubtleBorder = isDark ? '1px solid rgba(255,255,255,.08)' : '1px solid rgba(15,23,42,.12)';
 
@@ -237,14 +237,14 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
     <Box sx={{
       bgcolor: DARK, borderRadius: 2, overflow: 'hidden', position: 'relative',
       background: canvasBg,
-      border: isDark ? '1px solid rgba(245,168,0,0.16)' : '1px solid rgba(245,168,0,0.24)',
+      border: isDark ? '1px solid rgba(169, 212, 216,0.16)' : '1px solid rgba(169, 212, 216,0.24)',
       boxShadow: isDark ? '0 8px 30px rgba(0,0,0,0.4)' : '0 8px 30px rgba(17,24,39,0.08)',
     }}>
 
       {/* Scan line */}
       <Box sx={{
         position: 'absolute', left: 0, right: 0, height: '2px', top: '-2px', zIndex: 100,
-        background: 'linear-gradient(90deg,transparent,rgba(245,168,0,.22),transparent)',
+        background: 'linear-gradient(90deg,transparent,rgba(169, 212, 216,.22),transparent)',
         pointerEvents: 'none',
         '@keyframes scanDown': {
           '0%': { top: '-2px', opacity: 0 },
@@ -257,7 +257,7 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
 
       {/* Top colour bar */}
       <Box sx={{ display: 'flex', height: '5px' }}>
-        {['#C8180A', '#F5A800', '#E02010'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+        {['#165D68', '#A9D4D8', '#246C78'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
       </Box>
 
       {/* Legend */}
@@ -267,9 +267,9 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
         borderBottom: stripBorder,
       }}>
         {[
-          { c: '#C8180A', label: t('forms.aspirant.sop.legend.people') },
+          { c: '#165D68', label: t('forms.aspirant.sop.legend.people') },
           { c: '#253A9A', label: t('forms.aspirant.sop.legend.prOthers') },
-          { c: '#6B3A00', label: t('forms.aspirant.sop.legend.pr') },
+          { c: '#455E6A', label: t('forms.aspirant.sop.legend.pr') },
         ].map(({ c, label }) => (
           <Box key={c} sx={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Box sx={{ width: 12, height: 12, bgcolor: c, borderRadius: '3px', flexShrink: 0 }} />
@@ -296,8 +296,8 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
             borderRadius: '10px', p: { xs: '12px', sm: '13px 16px' }, textAlign: 'center',
             fontSize: { xs: '11px', sm: '13px' }, fontWeight: 600, color: contentText,
             lineHeight: 1.6, fontFamily: FF,
-            bgcolor: isDark ? 'rgba(200,24,10,.07)' : 'rgba(200,24,10,.10)',
-            border: isDark ? '1.5px solid rgba(200,24,10,.4)' : '1.5px solid rgba(200,24,10,.48)',
+            bgcolor: isDark ? 'rgba(22, 93, 104,.07)' : 'rgba(22, 93, 104,.10)',
+            border: isDark ? '1.5px solid rgba(22, 93, 104,.4)' : '1.5px solid rgba(22, 93, 104,.48)',
           }}>
             {t('forms.aspirant.sop.disclaimer')}
           </Box>
@@ -344,7 +344,7 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
         {/* Fan 5→1 */}
         <FlowSvg vb="0 0 640 50" h={50}>
           {[46, 184, 320, 456, 594].map(x => <line key={x} x1={x} y1="0" x2={x} y2="34" stroke={GOLDD} strokeWidth="1.8" />)}
-          <line x1="46" y1="34" x2="594" y2="34" stroke="rgba(245,168,0,.38)" strokeWidth="1.8" />
+          <line x1="46" y1="34" x2="594" y2="34" stroke="rgba(169, 212, 216,.38)" strokeWidth="1.8" />
           <line x1="320" y1="34" x2="320" y2="50" stroke={GOLD} strokeWidth="1.8" />
           <polygon points="313,46 327,46 320,50" fill={GOLD} />
         </FlowSvg>
@@ -394,7 +394,7 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
         {/* Fan 3→2 (Ongoing / New Projects) */}
         <FlowSvg vb="0 0 640 46" h={46}>
           {[78, 239, 400].map(x => <line key={x} x1={x} y1="0" x2={x} y2="23" stroke={GOLDD} strokeWidth="1.8" />)}
-          <line x1="78" y1="23" x2="400" y2="23" stroke="rgba(245,168,0,.35)" strokeWidth="1.8" />
+          <line x1="78" y1="23" x2="400" y2="23" stroke="rgba(169, 212, 216,.35)" strokeWidth="1.8" />
           {[185, 310].map(x => <line key={x} x1={x} y1="23" x2={x} y2="46" stroke={GOLDD} strokeWidth="1.8" />)}
         </FlowSvg>
 
@@ -422,7 +422,7 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
               <line x1={bypass.pipe} y1={bypass.oy + bypass.r} x2={bypass.pipe} y2={bypass.ey - bypass.r} stroke={GOLDB} strokeWidth="2" strokeDasharray="8 4" />
               <path d={`M${bypass.pipe},${bypass.ey - bypass.r} Q${bypass.pipe},${bypass.ey} ${bypass.pipe + bypass.r},${bypass.ey}`} fill="none" stroke={GOLDB} strokeWidth="2" />
               <line x1={bypass.pipe + bypass.r} y1={bypass.ey} x2={bypass.ex - 4} y2={bypass.ey} stroke={GOLDB} strokeWidth="2" />
-              <polygon points={`${bypass.ex - 4},${bypass.ey - 7} ${bypass.ex - 4},${bypass.ey + 7} ${bypass.ex + 8},${bypass.ey}`} fill="rgba(245,168,0,0.92)" />
+              <polygon points={`${bypass.ex - 4},${bypass.ey - 7} ${bypass.ex - 4},${bypass.ey + 7} ${bypass.ex + 8},${bypass.ey}`} fill="rgba(169, 212, 216,0.92)" />
               <text x={bypass.pipe + 14} y={bypass.mid} fill={lineNoteText} fontSize="8.5" fontFamily="Mukta,sans-serif" fontWeight="700" textAnchor="middle" transform={`rotate(-90,${bypass.pipe + 14},${bypass.mid})`}>
                 {fc('projects.ongoing')}
               </text>
@@ -442,7 +442,7 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
           {/* New → Planning connector */}
           <FlowSvg vb="0 0 640 42" h={42}>
             <line x1="382" y1="0" x2="382" y2="26" stroke={GOLDD} strokeWidth="1.8" />
-            <line x1="382" y1="26" x2="320" y2="26" stroke="rgba(245,168,0,.35)" strokeWidth="1.8" />
+            <line x1="382" y1="26" x2="320" y2="26" stroke="rgba(169, 212, 216,.35)" strokeWidth="1.8" />
             <line x1="320" y1="26" x2="320" y2="42" stroke={GOLD} strokeWidth="1.8" />
             <polygon points="313,38 327,38 320,42" fill={GOLD} />
           </FlowSvg>
@@ -472,15 +472,15 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
               },
               {
                 label: fc('plans.b'),
-                bg: isDark ? 'rgba(200,24,10,.45)' : 'rgba(224,32,16,.24)',
-                border: isDark ? 'rgba(200,24,10,.7)' : 'rgba(200,24,10,.55)',
+                bg: isDark ? 'rgba(22, 93, 104,.45)' : 'rgba(224,32,16,.24)',
+                border: isDark ? 'rgba(22, 93, 104,.7)' : 'rgba(22, 93, 104,.55)',
                 color: isDark ? '#ffaa99' : '#a61b12',
               },
               {
                 label: fc('plans.c'),
                 bg: isDark ? 'rgba(74,40,0,.85)' : 'rgba(107,58,0,.22)',
-                border: isDark ? 'rgba(245,168,0,.4)' : 'rgba(180,110,0,.5)',
-                color: isDark ? '#FFCB00' : '#6b3a00',
+                border: isDark ? 'rgba(169, 212, 216,.4)' : 'rgba(180,110,0,.5)',
+                color: isDark ? '#B6E0E4' : '#455E6A',
               },
               {
                 label: fc('plans.d'),
@@ -509,7 +509,7 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
           {/* Fan 4→1 */}
           <FlowSvg vb="0 0 640 42" h={42}>
             {[85, 243, 400, 555].map(x => <line key={x} x1={x} y1="0" x2={x} y2="26" stroke={GOLDD} strokeWidth="1.8" />)}
-            <line x1="85" y1="26" x2="555" y2="26" stroke="rgba(245,168,0,.35)" strokeWidth="1.8" />
+            <line x1="85" y1="26" x2="555" y2="26" stroke="rgba(169, 212, 216,.35)" strokeWidth="1.8" />
             <line x1="320" y1="26" x2="320" y2="42" stroke={GOLD} strokeWidth="1.8" />
             <polygon points="313,38 327,38 320,42" fill={GOLD} />
           </FlowSvg>
@@ -541,17 +541,17 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
             borderRadius: '10px', p: { xs: '12px', sm: '12px 16px' }, textAlign: 'center',
             fontFamily: FF, fontWeight: 600, fontSize: { xs: '11.5px', sm: '14px' }, lineHeight: 1.45,
             background: isDark
-              ? 'linear-gradient(135deg,rgba(245,168,0,.15),rgba(255,203,0,.1))'
-              : 'linear-gradient(135deg,rgba(245,168,0,.18),rgba(255,203,0,.14))',
-            border: isDark ? '1.5px solid rgba(245,168,0,.5)' : '1.5px solid rgba(180,110,0,.4)',
-            color: isDark ? '#FFCB00' : '#8a5b00',
+              ? 'linear-gradient(135deg,rgba(169, 212, 216,.15),rgba(255,203,0,.1))'
+              : 'linear-gradient(135deg,rgba(169, 212, 216,.18),rgba(255,203,0,.14))',
+            border: isDark ? '1.5px solid rgba(169, 212, 216,.5)' : '1.5px solid rgba(180,110,0,.4)',
+            color: isDark ? '#B6E0E4' : '#8a5b00',
             '@keyframes glowPulse': {
-              '0%,100%': { boxShadow: '0 2px 18px rgba(245,168,0,.15)' },
-              '50%': { boxShadow: '0 2px 36px rgba(245,168,0,.50)' },
+              '0%,100%': { boxShadow: '0 2px 18px rgba(169, 212, 216,.15)' },
+              '50%': { boxShadow: '0 2px 36px rgba(169, 212, 216,.50)' },
             },
             animation: 'glowPulse 3s ease-in-out infinite',
           }}>
-            <Box component="span" sx={{ display: 'block', fontSize: '9px', letterSpacing: '2.5px', textTransform: 'uppercase', opacity: isDark ? 0.5 : 0.8, mb: '2px', fontWeight: 700, color: isDark ? '#FFCB00' : '#a16b00' }}>
+            <Box component="span" sx={{ display: 'block', fontSize: '9px', letterSpacing: '2.5px', textTransform: 'uppercase', opacity: isDark ? 0.5 : 0.8, mb: '2px', fontWeight: 700, color: isDark ? '#B6E0E4' : '#a16b00' }}>
               Evaluation
             </Box>
             {fc('performanceAppraisal')}
@@ -607,8 +607,8 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
                 borderRadius: '8px', p: { xs: '8px 6px', sm: '9px 10px' }, textAlign: 'center',
                 fontFamily: FF, fontWeight: 900, letterSpacing: '1.2px',
                 fontSize: { xs: '12px', sm: '15px' },
-                bgcolor: isDark ? 'rgba(200,24,10,.22)' : 'rgba(224,32,16,.18)',
-                border: isDark ? '1.5px solid rgba(200,24,10,.65)' : '1.5px solid rgba(200,24,10,.55)',
+                bgcolor: isDark ? 'rgba(22, 93, 104,.22)' : 'rgba(224,32,16,.18)',
+                border: isDark ? '1.5px solid rgba(22, 93, 104,.65)' : '1.5px solid rgba(22, 93, 104,.55)',
                 color: isDark ? '#ff8a7a' : '#a61b12',
               }}>
                 {fc('corrections')} !
@@ -638,9 +638,9 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
             borderRadius: '10px', p: { xs: '12px', sm: '13px 16px' }, textAlign: 'center',
             fontSize: { xs: '11px', sm: '13px' }, lineHeight: 1.6, fontFamily: FF, fontWeight: 600,
             background: isDark
-              ? 'linear-gradient(135deg,rgba(245,168,0,.1),rgba(200,24,10,.07))'
-              : 'linear-gradient(135deg,rgba(245,168,0,.16),rgba(200,24,10,.09))',
-            border: isDark ? '1px dashed rgba(245,168,0,.35)' : '1px dashed rgba(245,168,0,.55)',
+              ? 'linear-gradient(135deg,rgba(169, 212, 216,.1),rgba(22, 93, 104,.07))'
+              : 'linear-gradient(135deg,rgba(169, 212, 216,.16),rgba(22, 93, 104,.09))',
+            border: isDark ? '1px dashed rgba(169, 212, 216,.35)' : '1px dashed rgba(169, 212, 216,.55)',
             color: isDark ? 'rgba(255,255,255,.8)' : 'rgba(15,23,42,.86)',
           }}>
             {fc('blockchainNote')}
@@ -653,14 +653,14 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
             borderRadius: '10px', p: { xs: '12px', sm: '14px 18px' }, mt: '20px', textAlign: 'center',
             lineHeight: 1.65, fontFamily: FF,
             background: isDark
-              ? 'linear-gradient(135deg,rgba(200,24,10,.12),rgba(245,168,0,.08))'
-              : 'linear-gradient(135deg,rgba(200,24,10,.10),rgba(245,168,0,.12))',
-            border: isDark ? '1.5px solid rgba(200,24,10,.45)' : '1.5px solid rgba(200,24,10,.40)',
+              ? 'linear-gradient(135deg,rgba(22, 93, 104,.12),rgba(169, 212, 216,.08))'
+              : 'linear-gradient(135deg,rgba(22, 93, 104,.10),rgba(169, 212, 216,.12))',
+            border: isDark ? '1.5px solid rgba(22, 93, 104,.45)' : '1.5px solid rgba(22, 93, 104,.40)',
           }}>
             <Typography sx={{
               fontFamily: FF, fontWeight: 700,
               fontSize: { xs: '11.5px', sm: '13.5px' },
-              color: isDark ? '#FFCB00' : '#8a3a00',
+              color: isDark ? '#B6E0E4' : '#8a3a00',
               lineHeight: 1.65,
             }}>
               {fc('electionNote')}
@@ -679,7 +679,7 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
 
       {/* Bottom colour bar */}
       <Box sx={{ display: 'flex', height: '4px', opacity: 0.4 }}>
-        {['#C8180A', '#F5A800', '#E02010'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+        {['#165D68', '#A9D4D8', '#246C78'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
       </Box>
 
       {/* ── Agreement ── */}
@@ -688,12 +688,12 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
           <FormControlLabel
             control={
               <Checkbox checked={sopAgreed} onChange={e => setSopAgreed(e.target.checked)}
-                sx={{ color: 'rgba(245,168,0,.5)', '&.Mui-checked': { color: '#F5A800' } }} />
+                sx={{ color: 'rgba(169, 212, 216,.5)', '&.Mui-checked': { color: '#A9D4D8' } }} />
             }
             label={
               <Typography sx={{
                 fontFamily: FF, fontSize: { xs: '0.82rem', sm: '0.9rem' }, fontWeight: 600,
-                color: sopAgreed ? '#F5A800' : (isDark ? 'rgba(255,255,255,.6)' : 'rgba(15,23,42,.72)'), transition: 'color 0.3s',
+                color: sopAgreed ? '#A9D4D8' : (isDark ? 'rgba(255,255,255,.6)' : 'rgba(15,23,42,.72)'), transition: 'color 0.3s',
               }}>
                 {t('forms.aspirant.sop.agreeCheckbox')}
               </Typography>
@@ -711,8 +711,8 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
                   borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.22)',
                   color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(15,23,42,0.7)',
                   '&:hover': {
-                    borderColor: 'rgba(245,168,0,0.45)', color: GOLD,
-                    bgcolor: 'rgba(245,168,0,0.06)',
+                    borderColor: 'rgba(169, 212, 216,0.45)', color: GOLD,
+                    bgcolor: 'rgba(169, 212, 216,0.06)',
                   },
                 }}
               >
@@ -725,11 +725,11 @@ const SopFlowChart = ({ sopAgreed, setSopAgreed, onAgree, onCancel, hideAgreemen
                 sx={{
                   px: 5, py: 1.5, borderRadius: 2, fontWeight: 800, fontSize: '1rem',
                   fontFamily: FF, textTransform: 'none',
-                  background: sopAgreed ? 'linear-gradient(135deg,#C8180A,#F5A800)' : undefined,
-                  boxShadow: sopAgreed ? '0 4px 22px rgba(200,24,10,.45)' : 'none',
+                  background: sopAgreed ? 'linear-gradient(135deg,#165D68,#246C78)' : undefined,
+                  boxShadow: sopAgreed ? '0 4px 22px rgba(22, 93, 104,.45)' : 'none',
                   '&:hover': sopAgreed ? {
-                    background: 'linear-gradient(135deg,#F5A800,#C8180A)',
-                    boxShadow: '0 6px 30px rgba(245,168,0,.45)',
+                    background: 'linear-gradient(135deg,#246C78,#165D68)',
+                    boxShadow: '0 6px 30px rgba(169, 212, 216,.45)',
                     transform: 'translateY(-2px)',
                   } : {},
                   '&.Mui-disabled': {

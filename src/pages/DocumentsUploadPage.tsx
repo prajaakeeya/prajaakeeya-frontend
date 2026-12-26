@@ -458,7 +458,7 @@ const DocumentsUploadPage = () => {
             color: theme.palette.text.primary,
             borderRadius: '16px',
             overflow: 'hidden',
-            border: isDark ? '1px solid rgba(245,168,0,0.22)' : '1px solid rgba(245,168,0,0.3)',
+            border: isDark ? '1px solid rgba(169, 212, 216,0.22)' : '1px solid rgba(169, 212, 216,0.3)',
             boxShadow: isDark
               ? '0 20px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04) inset'
               : '0 20px 70px rgba(17,24,39,0.18), 0 0 0 1px rgba(15,23,42,0.04) inset',
@@ -470,21 +470,21 @@ const DocumentsUploadPage = () => {
         }}
       >
         <Box sx={{ display: 'flex', height: '4px' }}>
-          {['#C8180A', '#253A9A', '#6B3A00'].map((c) => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+          {['#165D68', '#253A9A', '#455E6A'].map((c) => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
         </Box>
         <DialogTitle sx={{ textAlign: 'center', pt: 4 }}>
           <Box sx={{
             width: 78, height: 78, borderRadius: '50%', mx: 'auto', mb: 2,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'linear-gradient(135deg,rgba(200,24,10,0.22),rgba(245,168,0,0.16))',
-            border: '1.5px solid rgba(245,168,0,0.45)',
+            background: 'linear-gradient(135deg,rgba(22, 93, 104,0.22),rgba(169, 212, 216,0.16))',
+            border: '1.5px solid rgba(169, 212, 216,0.45)',
             '@keyframes votePulse': {
-              '0%,100%': { boxShadow: '0 0 0 0 rgba(245,168,0,0.0), 0 0 22px rgba(200,24,10,0.22)' },
-              '50%': { boxShadow: '0 0 0 8px rgba(245,168,0,0.06), 0 0 34px rgba(245,168,0,0.35)' },
+              '0%,100%': { boxShadow: '0 0 0 0 rgba(169, 212, 216,0.0), 0 0 22px rgba(22, 93, 104,0.22)' },
+              '50%': { boxShadow: '0 0 0 8px rgba(169, 212, 216,0.06), 0 0 34px rgba(169, 212, 216,0.35)' },
             },
             animation: 'votePulse 2.4s ease-in-out infinite',
           }}>
-            <HowToVoteIcon sx={{ fontSize: 42, color: '#F5A800' }} />
+            <HowToVoteIcon sx={{ fontSize: 42, color: 'primary.main' }} />
           </Box>
           <Typography variant="h5" component="div" sx={{ fontWeight: 600 }}>
             {t('forms.aspirant.successDialog.title')}
@@ -504,9 +504,9 @@ const DocumentsUploadPage = () => {
             onClick={() => { setSuccessDialogOpen(false); navigate('/user/dashboard', { replace: true }); }}
             sx={{
               px: 4, fontWeight: 800, color: '#fff', borderRadius: '10px',
-              background: 'linear-gradient(135deg,#C8180A 0%,#F5A800 100%)',
-              boxShadow: '0 8px 28px rgba(200,24,10,0.38)',
-              '&:hover': { background: 'linear-gradient(135deg,#df210f 0%,#ffbe1a 100%)', boxShadow: '0 10px 34px rgba(200,24,10,0.52)' },
+              background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)',
+              boxShadow: '0 8px 28px rgba(22, 93, 104,0.38)',
+              '&:hover': { background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)', boxShadow: '0 10px 34px rgba(22, 93, 104,0.52)' },
             }}
           >
             {t('common.ok')}

@@ -63,7 +63,7 @@ export default function NotificationBell({
   }, [fetchCount]);
 
   const count = countOverride ?? liveCount;
-  const accent = isDark ? BRAND.yellow : BRAND.saffron;
+  const accent = isDark ? BRAND.lightTeal : BRAND.mediumTeal;
   const hasUnread = count > 0;
 
   return (
@@ -76,7 +76,7 @@ export default function NotificationBell({
         height: 36,
         color: accent,
         '&:hover': {
-          bgcolor: isDark ? 'rgba(245,168,0,0.10)' : 'rgba(245,168,0,0.12)',
+          bgcolor: isDark ? 'rgba(169, 212, 216,0.10)' : 'rgba(169, 212, 216,0.12)',
         },
         ...sx,
       }}
@@ -94,10 +94,10 @@ export default function NotificationBell({
             minWidth: 16,
             height: 16,
             padding: '0 4px',
-            bgcolor: BRAND.red,
+            bgcolor: BRAND.deepTeal,
             color: '#fff',
             border: `2px solid ${isDark ? '#0e0c0c' : '#fff'}`,
-            boxShadow: hasUnread ? '0 0 0 2px rgba(200,24,10,0.25)' : 'none',
+            boxShadow: hasUnread ? '0 0 0 2px rgba(22, 93, 104,0.25)' : 'none',
           },
         }}
       >

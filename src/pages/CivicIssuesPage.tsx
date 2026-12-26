@@ -168,9 +168,9 @@ const CivicIssuesPage: React.FC = () => {
   const [snack, setSnack] = useState<{ open: boolean; msg: string; severity: 'success' | 'error' | 'info' }>({ open: false, msg: '', severity: 'success' });
 
   // Colours
-  const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
+  const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
   const BG = theme.palette.background.paper;
-  const borderFaint = isDark ? 'rgba(245,168,0,0.18)' : 'rgba(245,168,0,0.28)';
+  const borderFaint = isDark ? 'rgba(169, 212, 216,0.18)' : 'rgba(169, 212, 216,0.28)';
   const textPrimary = theme.palette.text.primary;
   const textMid = isDark ? 'rgba(255,255,255,0.64)' : 'rgba(17,24,39,0.65)';
   const textDim = isDark ? 'rgba(255,255,255,0.42)' : 'rgba(17,24,39,0.46)';
@@ -537,7 +537,7 @@ const CivicIssuesPage: React.FC = () => {
         }}>
           {/* Tri-colour bar */}
           <Box sx={{ display: 'flex', height: '4px' }}>
-            {[BRAND.red, BRAND.blue, BRAND.brown].map(c => (
+            {[BRAND.deepTeal, BRAND.slate, BRAND.slateDeep].map(c => (
               <Box key={c} sx={{ flex: 1, bgcolor: c }} />
             ))}
           </Box>
@@ -553,8 +553,8 @@ const CivicIssuesPage: React.FC = () => {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flex: 1 }}>
               <Box sx={{
                 width: 52, height: 52, borderRadius: '12px',
-                background: 'linear-gradient(135deg,rgba(200,24,10,.22),rgba(37,58,154,.18))',
-                border: '1.5px solid rgba(245,168,0,.35)',
+                background: 'linear-gradient(135deg,rgba(22, 93, 104,.22),rgba(37,58,154,.18))',
+                border: '1.5px solid rgba(169, 212, 216,.35)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
               }}>
                 <ReportProblemIcon sx={{ color: GOLD, fontSize: 26 }} />
@@ -639,10 +639,10 @@ const CivicIssuesPage: React.FC = () => {
                       py: { xs: 1.4, sm: 1.6 },
                       borderRadius: 2,
                       border: isActive
-                        ? '1.5px solid rgba(245,168,0,0.55)'
+                        ? '1.5px solid rgba(169, 212, 216,0.55)'
                         : `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,24,39,0.08)'}`,
                       background: isActive
-                        ? 'linear-gradient(135deg, rgba(245,168,0,0.95) 0%, rgba(224,32,16,0.85) 100%)'
+                        ? 'linear-gradient(135deg, rgba(169, 212, 216,0.95) 0%, rgba(224,32,16,0.85) 100%)'
                         : isDark
                           ? 'rgba(255,255,255,0.03)'
                           : 'rgba(17,24,39,0.02)',
@@ -657,8 +657,8 @@ const CivicIssuesPage: React.FC = () => {
                       '&:hover': isActive
                         ? {}
                         : {
-                            borderColor: 'rgba(245,168,0,0.45)',
-                            background: isDark ? 'rgba(245,168,0,0.06)' : 'rgba(245,168,0,0.06)',
+                            borderColor: 'rgba(169, 212, 216,0.45)',
+                            background: isDark ? 'rgba(169, 212, 216,0.06)' : 'rgba(169, 212, 216,0.06)',
                           },
                     }}
                   >
@@ -677,7 +677,7 @@ const CivicIssuesPage: React.FC = () => {
                       <Icon
                         sx={{
                           fontSize: { xs: 24, sm: 26 },
-                          color: isActive ? '#fff' : BRAND.yellow,
+                          color: isActive ? '#fff' : BRAND.lightTeal,
                         }}
                       />
                     )}
@@ -708,7 +708,7 @@ const CivicIssuesPage: React.FC = () => {
                       mt: 2,
                       p: 2,
                       borderRadius: 2,
-                      border: `1px dashed ${isDark ? 'rgba(245,168,0,0.35)' : 'rgba(245,168,0,0.45)'}`,
+                      border: `1px dashed ${isDark ? 'rgba(169, 212, 216,0.35)' : 'rgba(169, 212, 216,0.45)'}`,
                       textAlign: 'center',
                     }}
                   >
@@ -722,8 +722,8 @@ const CivicIssuesPage: React.FC = () => {
                       size="small"
                       onClick={() => navigate('/user/complete-profile')}
                       sx={{
-                        borderColor: BRAND.yellow,
-                        color: BRAND.yellow,
+                        borderColor: BRAND.lightTeal,
+                        color: 'primary.main',
                         fontWeight: 700,
                         textTransform: 'none',
                       }}
@@ -749,7 +749,7 @@ const CivicIssuesPage: React.FC = () => {
                         border: `1px solid ${isDark ? 'rgba(255,255,255,0.10)' : 'rgba(17,24,39,0.10)'}`,
                       }}
                     >
-                      <Typography sx={{ fontFamily: FF, fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.10em', color: BRAND.yellow, textTransform: 'uppercase', mb: 0.3 }}>
+                      <Typography sx={{ fontFamily: FF, fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.10em', color: 'primary.main', textTransform: 'uppercase', mb: 0.3 }}>
                         {t('civicIssues.municipality', { defaultValue: 'Municipality' })}
                       </Typography>
                       <Typography sx={{ fontFamily: FF, fontSize: '0.95rem', fontWeight: 700, color: textPrimary, wordBreak: 'break-word' }}>
@@ -769,7 +769,7 @@ const CivicIssuesPage: React.FC = () => {
                     }}
                   >
                     <Box sx={{ minWidth: 0, flex: 1 }}>
-                      <Typography sx={{ fontFamily: FF, fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.10em', color: BRAND.yellow, textTransform: 'uppercase', mb: 0.3 }}>
+                      <Typography sx={{ fontFamily: FF, fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.10em', color: 'primary.main', textTransform: 'uppercase', mb: 0.3 }}>
                         {isMunicipal
                           ? t('civicIssues.ward', { defaultValue: 'Ward' })
                           : wantedType === 'gram_panchayat'
@@ -835,7 +835,7 @@ const CivicIssuesPage: React.FC = () => {
                         <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-start' }}>
                           <Box sx={{
                             width: 40, height: 40, borderRadius: '50%',
-                            bgcolor: isDark ? 'rgba(245,168,0,0.1)' : 'rgba(245,168,0,0.15)',
+                            bgcolor: isDark ? 'rgba(169, 212, 216,0.1)' : 'rgba(169, 212, 216,0.15)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             flexShrink: 0,
                           }}>
@@ -926,7 +926,7 @@ const CivicIssuesPage: React.FC = () => {
                   >
                     <Box sx={{ display: 'flex' }}>
                       {/* Left accent bar */}
-                      <Box sx={{ width: '4px', flexShrink: 0, bgcolor: idx % 3 === 0 ? BRAND.red : idx % 3 === 1 ? BRAND.blue : BRAND.brown }} />
+                      <Box sx={{ width: '4px', flexShrink: 0, bgcolor: idx % 3 === 0 ? BRAND.deepTeal : idx % 3 === 1 ? BRAND.slate : BRAND.slateDeep }} />
                       <CardContent sx={{ flex: 1, py: 2, px: { xs: 2, sm: 2.5 }, '&:last-child': { pb: 2 } }}>
                         <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
                           {/* Category name + count */}
@@ -986,9 +986,9 @@ const CivicIssuesPage: React.FC = () => {
                                 sx={{
                                   fontFamily: FF, fontWeight: 700, textTransform: 'none',
                                   borderRadius: 2, fontSize: '0.82rem',
-                                  borderColor: 'rgba(245,168,0,0.45)',
+                                  borderColor: 'rgba(169, 212, 216,0.45)',
                                   color: GOLD,
-                                  '&:hover': { bgcolor: 'rgba(245,168,0,0.08)', borderColor: GOLD },
+                                  '&:hover': { bgcolor: 'rgba(169, 212, 216,0.08)', borderColor: GOLD },
                                 }}
                                 variant="outlined"
                               >
@@ -1021,11 +1021,11 @@ const CivicIssuesPage: React.FC = () => {
             py: 1.5,
             fontSize: '0.95rem',
             color: '#fff',
-            background: 'linear-gradient(135deg, #C8180A 0%, #F5A800 100%)',
-            boxShadow: '0 6px 24px rgba(200,24,10,0.4)',
+            background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+            boxShadow: '0 6px 24px rgba(22, 93, 104,0.4)',
             '&:hover': {
-              background: 'linear-gradient(135deg, #df210f 0%, #ffbe1a 100%)',
-              boxShadow: '0 8px 30px rgba(200,24,10,0.55)',
+              background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+              boxShadow: '0 8px 30px rgba(22, 93, 104,0.55)',
             },
           }}
         >

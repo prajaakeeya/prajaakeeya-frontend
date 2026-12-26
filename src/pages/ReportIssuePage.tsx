@@ -52,10 +52,10 @@ const ReportIssuePage: React.FC = () => {
   const [done, setDone] = useState(false);
 
   // Colours
-  const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
-  const GOLDD = 'rgba(245,168,0,0.45)';
+  const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
+  const GOLDD = 'rgba(169, 212, 216,0.45)';
   const BG = theme.palette.background.paper;
-  const borderFaint = isDark ? 'rgba(245,168,0,0.18)' : 'rgba(245,168,0,0.28)';
+  const borderFaint = isDark ? 'rgba(169, 212, 216,0.18)' : 'rgba(169, 212, 216,0.28)';
   const borderSubtle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,24,39,0.10)';
   const textPrimary = theme.palette.text.primary;
   const textMid = isDark ? 'rgba(255,255,255,0.64)' : 'rgba(17,24,39,0.65)';
@@ -107,7 +107,7 @@ const ReportIssuePage: React.FC = () => {
             boxShadow: isDark ? '0 14px 32px rgba(0,0,0,0.32)' : '0 4px 14px rgba(17,24,39,0.06)',
           }}>
             <Box sx={{ display: 'flex', height: '4px' }}>
-              {[BRAND.red, BRAND.blue, BRAND.brown].map(c => (
+              {[BRAND.deepTeal, BRAND.slate, BRAND.slateDeep].map(c => (
                 <Box key={c} sx={{ flex: 1, bgcolor: c }} />
               ))}
             </Box>
@@ -128,7 +128,7 @@ const ReportIssuePage: React.FC = () => {
                   sx={{
                     fontFamily: FF, fontWeight: 700, borderRadius: 2, textTransform: 'none',
                     borderColor: GOLDD, color: GOLD,
-                    '&:hover': { bgcolor: 'rgba(245,168,0,0.06)', borderColor: GOLD },
+                    '&:hover': { bgcolor: 'rgba(169, 212, 216,0.06)', borderColor: GOLD },
                   }}
                 >
                   Report Another
@@ -138,9 +138,9 @@ const ReportIssuePage: React.FC = () => {
                   onClick={() => navigate('/user/civic-issues')}
                   sx={{
                     fontFamily: FF, fontWeight: 700, borderRadius: 2, textTransform: 'none',
-                    background: `linear-gradient(135deg,${BRAND.red} 0%,${BRAND.yellow} 100%)`,
+                    background: `linear-gradient(135deg,${BRAND.deepTeal} 0%,${BRAND.teal} 100%)`,
                     color: '#fff',
-                    '&:hover': { background: `linear-gradient(135deg,#e01c0c 0%,#ffb800 100%)` },
+                    '&:hover': { background: `linear-gradient(135deg,#165D68 0%,#246C78 100%)` },
                   }}
                 >
                   View All Issues
@@ -164,7 +164,7 @@ const ReportIssuePage: React.FC = () => {
         }}>
           {/* Tri-colour bar */}
           <Box sx={{ display: 'flex', height: '4px' }}>
-            {[BRAND.red, BRAND.blue, BRAND.brown].map(c => (
+            {[BRAND.deepTeal, BRAND.slate, BRAND.slateDeep].map(c => (
               <Box key={c} sx={{ flex: 1, bgcolor: c }} />
             ))}
           </Box>
@@ -173,8 +173,8 @@ const ReportIssuePage: React.FC = () => {
           <Box sx={{ px: { xs: 2.5, sm: 4 }, py: 3, borderBottom: `1px solid ${borderSubtle}`, display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'space-between' }}>
             <Box sx={{
               width: 50, height: 50, borderRadius: '12px',
-              background: 'linear-gradient(135deg,rgba(200,24,10,.22),rgba(37,58,154,.18))',
-              border: '1.5px solid rgba(245,168,0,.35)',
+              background: 'linear-gradient(135deg,rgba(22, 93, 104,.22),rgba(37,58,154,.18))',
+              border: '1.5px solid rgba(169, 212, 216,.35)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
             }}>
               <ReportProblemIcon sx={{ color: GOLD, fontSize: 24 }} />
@@ -216,7 +216,7 @@ const ReportIssuePage: React.FC = () => {
               {/* Issue Category */}
               <Box>
                 <Typography sx={{ fontFamily: FF, fontWeight: 700, color: textPrimary, mb: 1.2, fontSize: '0.92rem' }}>
-                  Issue Category <Box component="span" sx={{ color: BRAND.red }}>*</Box>
+                  Issue Category <Box component="span" sx={{ color: BRAND.deepTeal }}>*</Box>
                   <Box component="span" sx={{ fontWeight: 400, color: textDim, fontSize: '0.78rem', ml: 1 }}>(select all that apply)</Box>
                 </Typography>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
@@ -232,19 +232,19 @@ const ReportIssuePage: React.FC = () => {
                           fontSize: '0.83rem',
                           cursor: submitting ? 'default' : 'pointer',
                           bgcolor: active
-                            ? `linear-gradient(135deg,${BRAND.red},${BRAND.yellow})`
+                            ? `linear-gradient(135deg,${BRAND.deepTeal},${BRAND.teal})`
                             : isDark ? 'rgba(255,255,255,0.06)' : 'rgba(17,24,39,0.06)',
                           background: active
-                            ? `linear-gradient(135deg,${BRAND.red} 0%,${BRAND.yellow} 100%)`
+                            ? `linear-gradient(135deg,${BRAND.deepTeal} 0%,${BRAND.teal} 100%)`
                             : undefined,
                           color: active ? '#fff' : textMid,
                           border: `1.5px solid ${active ? 'transparent' : borderSubtle}`,
-                          boxShadow: active ? '0 2px 10px rgba(200,24,10,0.28)' : 'none',
+                          boxShadow: active ? '0 2px 10px rgba(22, 93, 104,0.28)' : 'none',
                           transition: 'all 0.18s ease',
                           '&:hover': {
                             background: active
-                              ? `linear-gradient(135deg,#e01c0c 0%,#ffb800 100%)`
-                              : isDark ? 'rgba(245,168,0,0.10)' : 'rgba(245,168,0,0.10)',
+                              ? `linear-gradient(135deg,#165D68 0%,#246C78 100%)`
+                              : isDark ? 'rgba(169, 212, 216,0.10)' : 'rgba(169, 212, 216,0.10)',
                             borderColor: active ? 'transparent' : GOLDD,
                           },
                           '& .MuiChip-label': { px: 1.4 },
@@ -263,7 +263,7 @@ const ReportIssuePage: React.FC = () => {
               {/* Description */}
               <Box>
                 <Typography sx={{ fontFamily: FF, fontWeight: 700, color: textPrimary, mb: 0.8, fontSize: '0.92rem' }}>
-                  Description <Box component="span" sx={{ color: BRAND.red }}>*</Box>
+                  Description <Box component="span" sx={{ color: BRAND.deepTeal }}>*</Box>
                 </Typography>
                 <TextField
                   fullWidth
@@ -285,7 +285,7 @@ const ReportIssuePage: React.FC = () => {
                   }}
                 />
                 <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 0.4 }}>
-                  <Typography sx={{ fontFamily: FF, fontSize: '0.72rem', color: description.length >= DESC_MAX ? BRAND.red : textDim }}>
+                  <Typography sx={{ fontFamily: FF, fontSize: '0.72rem', color: description.length >= DESC_MAX ? BRAND.deepTeal : textDim }}>
                     {description.length}/{DESC_MAX}
                   </Typography>
                 </Box>
@@ -296,7 +296,7 @@ const ReportIssuePage: React.FC = () => {
                 <LinearProgress
                   sx={{
                     borderRadius: 1, height: 3,
-                    '& .MuiLinearProgress-bar': { background: `linear-gradient(90deg,${BRAND.red},${BRAND.yellow})` },
+                    '& .MuiLinearProgress-bar': { background: `linear-gradient(90deg,${BRAND.deepTeal},${BRAND.teal})` },
                     bgcolor: borderSubtle,
                   }}
                 />
@@ -311,7 +311,7 @@ const ReportIssuePage: React.FC = () => {
                   sx={{
                     fontFamily: FF, fontWeight: 700, borderRadius: 2, textTransform: 'none',
                     borderColor: borderSubtle, color: textMid,
-                    '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(245,168,0,0.04)' },
+                    '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(169, 212, 216,0.04)' },
                   }}
                 >
                   Cancel
@@ -324,10 +324,10 @@ const ReportIssuePage: React.FC = () => {
                   sx={{
                     fontFamily: FF, fontWeight: 800, borderRadius: 2, textTransform: 'none',
                     px: 3, py: 1.1,
-                    background: `linear-gradient(135deg,${BRAND.red} 0%,${BRAND.yellow} 100%)`,
+                    background: `linear-gradient(135deg,${BRAND.deepTeal} 0%,${BRAND.teal} 100%)`,
                     color: '#fff',
-                    boxShadow: '0 4px 20px rgba(200,24,10,0.3)',
-                    '&:hover': { background: `linear-gradient(135deg,#e01c0c 0%,#ffb800 100%)`, boxShadow: '0 6px 24px rgba(200,24,10,0.5)' },
+                    boxShadow: '0 4px 20px rgba(22, 93, 104,0.3)',
+                    '&:hover': { background: `linear-gradient(135deg,#165D68 0%,#246C78 100%)`, boxShadow: '0 6px 24px rgba(22, 93, 104,0.5)' },
                     '&.Mui-disabled': {
                       background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,24,39,0.10)',
                       color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(17,24,39,0.35)',

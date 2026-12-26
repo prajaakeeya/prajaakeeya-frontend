@@ -42,7 +42,7 @@ export default function Preloader(): null {
         const container = document.getElementById('pl-particles');
         if (!container || container.childElementCount > 0) return;
 
-        const COLORS = ['#C8180A', '#F5A800', '#FFCB00', '#FFD740', '#E02010'];
+        const COLORS = ['#165D68', '#A9D4D8', '#B6E0E4', '#FFD740', '#246C78'];
 
         for (let i = 0; i < 32; i++) {
             const d = document.createElement('div');

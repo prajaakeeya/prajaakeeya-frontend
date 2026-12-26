@@ -156,7 +156,7 @@ const getPlatformIcon = (platform?: string | null, size = 18, variant: 'default'
 const getPlatformButtonStyle = (platform?: string | null) => {
   switch (platform) {
     case 'google_meet':
-      return { background: `linear-gradient(135deg, ${BRAND.red} 0%, ${BRAND.red2} 100%)`, '&:hover': { background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.red} 100%)` } };
+      return { background: `linear-gradient(135deg, ${BRAND.deepTeal} 0%, ${BRAND.teal} 100%)`, '&:hover': { background: `linear-gradient(135deg, ${BRAND.teal} 0%, ${BRAND.deepTeal} 100%)` } };
     case 'zoom':
       return { background: 'linear-gradient(135deg, #2D8CFF 0%, #0B5CFF 100%)', '&:hover': { background: 'linear-gradient(135deg, #0B5CFF 0%, #2D8CFF 100%)' } };
     case 'instagram':
@@ -164,7 +164,7 @@ const getPlatformButtonStyle = (platform?: string | null) => {
     case 'facebook':
       return { background: '#1877F2', '&:hover': { background: '#0d65d9' } };
     default:
-      return { background: `linear-gradient(135deg, ${BRAND.red} 0%, ${BRAND.red2} 100%)`, '&:hover': { background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.red} 100%)` } };
+      return { background: `linear-gradient(135deg, ${BRAND.deepTeal} 0%, ${BRAND.teal} 100%)`, '&:hover': { background: `linear-gradient(135deg, ${BRAND.teal} 0%, ${BRAND.deepTeal} 100%)` } };
   }
 };
 
@@ -208,7 +208,7 @@ interface WardCandidateListPageProps {
 const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps = {}) => {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
-  const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
+  const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
 
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const CANDIDATE_PAGE_SIZE = 12;
@@ -416,9 +416,9 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
     const stars = [];
     for (let i = 1; i <= 5; i++) {
       if (avg >= i) {
-        stars.push(<StarIcon key={i} sx={{ fontSize: size, color: BRAND.yellow }} />);
+        stars.push(<StarIcon key={i} sx={{ fontSize: size, color: 'primary.main' }} />);
       } else if (avg >= i - 0.5) {
-        stars.push(<StarHalfIcon key={i} sx={{ fontSize: size, color: BRAND.yellow }} />);
+        stars.push(<StarHalfIcon key={i} sx={{ fontSize: size, color: 'primary.main' }} />);
       } else {
         stars.push(<StarBorderIcon key={i} sx={{ fontSize: size, color: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.2)' }} />);
       }
@@ -649,7 +649,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
   const confettiItems = useMemo(() => Array.from({ length: 55 }, (_, i) => ({
     id: i,
     x: (i * 1.87 + 0.9) % 100,
-    color: ['#C8180A', '#F5A800', '#22c55e', '#3b82f6', '#FFCB00', '#ec4899', '#a78bfa', '#fff'][i % 8],
+    color: ['#165D68', '#A9D4D8', '#22c55e', '#3b82f6', '#B6E0E4', '#ec4899', '#a78bfa', '#fff'][i % 8],
     size: 5 + (i % 7) * 1.6,
     round: i % 3 === 0,
     delay: (i * 0.042) % 2.4,
@@ -666,8 +666,8 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
   const dialogBg = isDark ? 'linear-gradient(160deg, #1C1212 0%, #150E0E 100%)' : theme.palette.background.paper;
   const insetBg = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(17,24,39,0.04)';
   const insetBorder = isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(17,24,39,0.10)';
-  const cardBorder = isDark ? '1px solid rgba(245,168,0,0.1)' : '1px solid rgba(245,168,0,0.22)';
-  const panelBorder = isDark ? '1px solid rgba(245,168,0,0.2)' : '1px solid rgba(245,168,0,0.30)';
+  const cardBorder = isDark ? '1px solid rgba(169, 212, 216,0.1)' : '1px solid rgba(169, 212, 216,0.22)';
+  const panelBorder = isDark ? '1px solid rgba(169, 212, 216,0.2)' : '1px solid rgba(169, 212, 216,0.30)';
   const dividerBorder = isDark ? '1px solid rgba(255,255,255,0.07)' : '1px solid rgba(17,24,39,0.08)';
   const avatarBg = isDark ? '#1C1010' : theme.palette.background.paper;
   const outlinedBtnBorder = isDark ? 'rgba(255,255,255,0.15)' : 'rgba(17,24,39,0.22)';
@@ -677,7 +677,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
   const disabledBg = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,24,39,0.08)';
   const disabledColor = isDark ? 'rgba(255,255,255,0.25)' : 'rgba(17,24,39,0.28)';
   const votesLabelColor = isDark ? 'rgba(255,255,255,0.78)' : 'rgba(17,24,39,0.62)';
-  const votesValueColor = isDark ? '#ff6a5f' : BRAND.red;
+  const votesValueColor = isDark ? '#ff6a5f' : BRAND.deepTeal;
 
   // Detect if user has a pending (incomplete) aspirant registration
   const hasPendingRegistration = (() => {
@@ -1563,7 +1563,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
             border: `1px solid ${isDark ? 'rgba(37,58,154,0.28)' : 'rgba(37,58,154,0.18)'}`,
             display: 'flex', alignItems: 'center', gap: 1.5,
           }}>
-            <HowToVoteIcon sx={{ color: BRAND.blue, fontSize: 28 }} />
+            <HowToVoteIcon sx={{ color: BRAND.slate, fontSize: 28 }} />
             <Box>
               <Typography sx={{ fontWeight: 800, fontSize: '0.95rem', color: textPrimary }}>
                 {t('pages.wardCandidates.votingWindowTitle')}
@@ -1592,7 +1592,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                 })()}
               </Typography>
               {votingWindowActive && (
-                <Typography sx={{ fontSize: '0.76rem', color: isDark ? 'rgba(245,168,0,0.85)' : BRAND.yellowLight, fontWeight: 600, mt: 0.5 }}>
+                <Typography sx={{ fontSize: '0.76rem', color: isDark ? 'rgba(169, 212, 216,0.85)' : BRAND.darkTeal, fontWeight: 600, mt: 0.5 }}>
                   {t('pages.wardCandidates.votingEligibility')}
                 </Typography>
               )}
@@ -1624,7 +1624,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
           p: { xs: 1.5, sm: 2 },
           mb: 2.5,
           borderRadius: 3,
-          border: `1px solid ${isDark ? 'rgba(245,168,0,0.18)' : 'rgba(245,168,0,0.28)'}`,
+          border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.18)' : 'rgba(169, 212, 216,0.28)'}`,
           bgcolor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(17,24,39,0.02)',
         }}>
           <Stack direction="row" spacing={{ xs: 1, sm: 1.5 }}>
@@ -1674,8 +1674,8 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       '&:hover': isActive
                         ? {}
                         : {
-                            borderColor: 'rgba(245,168,0,0.45)',
-                            background: isDark ? 'rgba(245,168,0,0.06)' : 'rgba(245,168,0,0.06)',
+                            borderColor: 'rgba(169, 212, 216,0.45)',
+                            background: isDark ? 'rgba(169, 212, 216,0.06)' : 'rgba(169, 212, 216,0.06)',
                           },
                     }}
                   >
@@ -1694,7 +1694,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       <Icon
                         sx={{
                           fontSize: { xs: 24, sm: 26 },
-                          color: isActive ? '#fff' : BRAND.yellow,
+                          color: isActive ? '#fff' : BRAND.lightTeal,
                         }}
                       />
                     )}
@@ -1722,7 +1722,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
         <>
         {/* GP / Village not found help message - mobile: above filters */}
         {isGramPanchayat && (
-          <Typography variant="body2" sx={{ display: { xs: 'block', sm: 'none' }, color: isDark ? 'rgb(245, 168, 0)' : 'red', fontStyle: 'italic', mb: 0.5 }}>
+          <Typography variant="body2" sx={{ display: { xs: 'block', sm: 'none' }, color: isDark ? 'rgb(169, 212, 216)' : 'red', fontStyle: 'italic', mb: 0.5 }}>
             {t('civicIssues.gpVillageNotFound')}
           </Typography>
         )}
@@ -1739,11 +1739,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
               '& .MuiOutlinedInput-root': {
                 background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
                 '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-                '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-                '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+                '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+                '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
               },
               '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-              '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+              '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
               '& .MuiSelect-select': { color: isDark ? '#fff' : 'rgba(15,23,42,0.9)' },
             }}
             SelectProps={{
@@ -1752,8 +1752,8 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                   sx: {
                     bgcolor: isDark ? '#1a1515' : '#ffffff',
                     '& .MuiMenuItem-root': { color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(15,23,42,0.85)' },
-                    '& .MuiMenuItem-root:hover': { bgcolor: isDark ? 'rgba(245,168,0,0.08)' : 'rgba(245,168,0,0.1)' },
-                    '& .MuiMenuItem-root.Mui-selected': { bgcolor: isDark ? 'rgba(245,168,0,0.15)' : 'rgba(245,168,0,0.2)', color: BRAND.yellow },
+                    '& .MuiMenuItem-root:hover': { bgcolor: isDark ? 'rgba(169, 212, 216,0.08)' : 'rgba(169, 212, 216,0.1)' },
+                    '& .MuiMenuItem-root.Mui-selected': { bgcolor: isDark ? 'rgba(169, 212, 216,0.15)' : 'rgba(169, 212, 216,0.2)', color: 'primary.main' },
                   },
                 },
               },
@@ -1782,11 +1782,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       '& .MuiOutlinedInput-root': {
                         background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
                         '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-                        '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-                        '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+                        '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+                        '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
                       },
                       '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-                      '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+                      '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
                     }}
                   />
                 )}
@@ -1807,11 +1807,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       '& .MuiOutlinedInput-root': {
                         background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
                         '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-                        '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-                        '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+                        '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+                        '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
                       },
                       '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-                      '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+                      '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
                     }}
                   />
                 )}
@@ -1837,11 +1837,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       '& .MuiOutlinedInput-root': {
                         background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
                         '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-                        '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-                        '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+                        '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+                        '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
                       },
                       '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-                      '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+                      '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
                     }}
                   />
                 )}
@@ -1865,11 +1865,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       '& .MuiOutlinedInput-root': {
                         background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
                         '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-                        '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-                        '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+                        '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+                        '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
                       },
                       '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-                      '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+                      '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
                     }}
                   />
                 )}
@@ -1894,7 +1894,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                   bgcolor: isDark ? '#1a1515' : '#fff',
                   '& .MuiAutocomplete-option': {
                     color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(15,23,42,0.9)',
-                    '&[aria-selected="true"]': { bgcolor: isDark ? 'rgba(245,168,0,0.15)' : 'rgba(245,168,0,0.1)' },
+                    '&[aria-selected="true"]': { bgcolor: isDark ? 'rgba(169, 212, 216,0.15)' : 'rgba(169, 212, 216,0.1)' },
                     '&.Mui-focused': { bgcolor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(17,24,39,0.04)' },
                   },
                 },
@@ -1907,11 +1907,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                     '& .MuiOutlinedInput-root': {
                       background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
                       '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-                      '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-                      '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+                      '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+                      '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
                     },
                     '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-                    '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+                    '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
                   }}
                 />
               )}
@@ -1938,11 +1938,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                     '& .MuiOutlinedInput-root': {
                       background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
                       '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-                      '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-                      '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+                      '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+                      '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
                     },
                     '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-                    '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+                    '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
                   }}
                 />
               )}
@@ -1963,11 +1963,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                     '& .MuiOutlinedInput-root': {
                       background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
                       '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-                      '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-                      '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+                      '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+                      '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
                     },
                     '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-                    '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+                    '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
                   }}
                 />
               )}
@@ -1990,11 +1990,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                     '& .MuiOutlinedInput-root': {
                       background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.88)',
                       '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.2)' },
-                      '&:hover fieldset': { borderColor: 'rgba(245,168,0,0.45)' },
-                      '&.Mui-focused fieldset': { borderColor: BRAND.yellow, borderWidth: '1.5px' },
+                      '&:hover fieldset': { borderColor: 'rgba(169, 212, 216,0.45)' },
+                      '&.Mui-focused fieldset': { borderColor: BRAND.lightTeal, borderWidth: '1.5px' },
                     },
                     '& .MuiInputLabel-root': { color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(15,23,42,0.62)' },
-                    '& .MuiInputLabel-root.Mui-focused': { color: BRAND.yellow },
+                    '& .MuiInputLabel-root.Mui-focused': { color: 'primary.main' },
                   }}
                 />
               )}
@@ -2004,7 +2004,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
 
         {/* GP / Village not found help message - desktop: below filters */}
         {isGramPanchayat && (
-          <Typography variant="body2" sx={{ display: { xs: 'none', sm: 'block' }, color: isDark ? 'rgb(245, 168, 0)' : 'red', fontStyle: 'italic', mt: 0.5 }}>
+          <Typography variant="body2" sx={{ display: { xs: 'none', sm: 'block' }, color: isDark ? 'rgb(169, 212, 216)' : 'red', fontStyle: 'italic', mt: 0.5 }}>
             {t('civicIssues.gpVillageNotFound')}
           </Typography>
         )}
@@ -2022,10 +2022,10 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
               p: { xs: 3, sm: 4 },
               borderRadius: 3,
               textAlign: 'center',
-              border: `1px solid ${isDark ? 'rgba(245,168,0,0.28)' : 'rgba(245,168,0,0.42)'}`,
+              border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.28)' : 'rgba(169, 212, 216,0.42)'}`,
               background: isDark
-                ? 'linear-gradient(135deg, rgba(245,168,0,0.08) 0%, rgba(224,32,16,0.04) 100%)'
-                : 'linear-gradient(135deg, rgba(245,168,0,0.10) 0%, rgba(224,32,16,0.04) 100%)',
+                ? 'linear-gradient(135deg, rgba(169, 212, 216,0.08) 0%, rgba(224,32,16,0.04) 100%)'
+                : 'linear-gradient(135deg, rgba(169, 212, 216,0.10) 0%, rgba(224,32,16,0.04) 100%)',
             }}
           >
             <Typography
@@ -2073,12 +2073,12 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                 fontSize: '0.95rem',
                 color: '#fff',
                 background:
-                  'linear-gradient(135deg, #C8180A 0%, #E02010 100%)',
-                boxShadow: '0 6px 20px rgba(200,24,10,0.35)',
+                  'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                boxShadow: '0 6px 20px rgba(22, 93, 104,0.35)',
                 '&:hover': {
                   background:
-                    'linear-gradient(135deg, #E02010 0%, #C8180A 100%)',
-                  boxShadow: '0 8px 26px rgba(200,24,10,0.5)',
+                    'linear-gradient(135deg, #246C78 0%, #165D68 100%)',
+                  boxShadow: '0 8px 26px rgba(22, 93, 104,0.5)',
                 },
               }}
             >
@@ -2101,10 +2101,10 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
               px: { xs: 1.5, sm: 2 },
               py: { xs: 1, sm: 1.25 },
               borderRadius: 2,
-              border: `1px solid ${isDark ? 'rgba(245,168,0,0.25)' : 'rgba(245,168,0,0.4)'}`,
+              border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.25)' : 'rgba(169, 212, 216,0.4)'}`,
               background: isDark
-                ? 'linear-gradient(135deg, rgba(245,168,0,0.06) 0%, rgba(224,32,16,0.04) 100%)'
-                : 'linear-gradient(135deg, rgba(245,168,0,0.08) 0%, rgba(224,32,16,0.04) 100%)',
+                ? 'linear-gradient(135deg, rgba(169, 212, 216,0.06) 0%, rgba(224,32,16,0.04) 100%)'
+                : 'linear-gradient(135deg, rgba(169, 212, 216,0.08) 0%, rgba(224,32,16,0.04) 100%)',
               display: 'flex',
               flexDirection: 'column',
               gap: { xs: 0.75, sm: 1 },
@@ -2125,11 +2125,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                   fontWeight: 700,
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
-                  color: BRAND.yellow,
+                  color: 'primary.main',
                   px: 0.9,
                   py: 0.3,
                   borderRadius: 1,
-                  border: `1px solid ${BRAND.yellow}`,
+                  border: `1px solid ${BRAND.lightTeal}`,
                   lineHeight: 1.2,
                   alignSelf: 'flex-start',
                   maxWidth: '100%',
@@ -2166,7 +2166,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                   flexWrap: 'wrap',
                   gap: { xs: 0.75, sm: 1 },
                   pt: { xs: 0.5, sm: 0.25 },
-                  borderTop: `1px dashed ${isDark ? 'rgba(245,168,0,0.18)' : 'rgba(245,168,0,0.35)'}`,
+                  borderTop: `1px dashed ${isDark ? 'rgba(169, 212, 216,0.18)' : 'rgba(169, 212, 216,0.35)'}`,
                   mt: { xs: 0.25, sm: 0.25 },
                 }}
               >
@@ -2179,10 +2179,10 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                     py: 0.5,
                     borderRadius: 999,
                     background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.7)',
-                    border: `1px solid ${isDark ? 'rgba(245,168,0,0.25)' : 'rgba(245,168,0,0.3)'}`,
+                    border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.25)' : 'rgba(169, 212, 216,0.3)'}`,
                   }}
                 >
-                  <GroupsIcon sx={{ fontSize: '1rem', color: BRAND.yellow }} />
+                  <GroupsIcon sx={{ fontSize: '1rem', color: 'primary.main' }} />
                   <Typography sx={{ fontSize: '0.78rem', color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(17,24,39,0.65)', fontWeight: 600 }}>
                     {t('userDashboard.cards.voters', { defaultValue: 'Registered Citizens' })}:
                   </Typography>
@@ -2202,7 +2202,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                     border: `1px solid ${isDark ? 'rgba(224,32,16,0.3)' : 'rgba(224,32,16,0.3)'}`,
                   }}
                 >
-                  <HowToVoteIcon sx={{ fontSize: '1rem', color: '#e02010' }} />
+                  <HowToVoteIcon sx={{ fontSize: '1rem', color: '#246C78' }} />
                   <Typography sx={{ fontSize: '0.78rem', color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(17,24,39,0.65)', fontWeight: 600 }}>
                     {t('userDashboard.cards.aspirants', { defaultValue: 'Aspirants' })}:
                   </Typography>
@@ -2280,9 +2280,9 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       onClick={() => hasPendingRegistration ? handleNavigateToRegistration() : navigate(registerPath)}
                       sx={{
                         alignSelf: { xs: 'stretch', sm: 'flex-start' }, fontWeight: 700, borderRadius: '8px', textTransform: 'none',
-                        color: '#fff', background: `linear-gradient(135deg, ${BRAND.red} 0%, ${BRAND.red2} 100%)`,
-                        boxShadow: '0 4px 18px rgba(200,24,10,0.4)',
-                        '&:hover': { background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.red} 100%)` }
+                        color: '#fff', background: `linear-gradient(135deg, ${BRAND.deepTeal} 0%, ${BRAND.teal} 100%)`,
+                        boxShadow: '0 4px 18px rgba(22, 93, 104,0.4)',
+                        '&:hover': { background: `linear-gradient(135deg, ${BRAND.teal} 0%, ${BRAND.deepTeal} 100%)` }
                       }}
                     >
                       {hasPendingRegistration ? t('pages.wardCandidates.continueRegistration') : t('pages.wardCandidates.yesRegister')}
@@ -2316,22 +2316,22 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
         {candidates.length > 0 && (
           <Alert
             severity="info"
-            icon={<InfoOutlinedIcon fontSize="small" sx={{ color: isDark ? '#FFCB00' : '#dc2626' }} />}
+            icon={<InfoOutlinedIcon fontSize="small" sx={{ color: isDark ? '#B6E0E4' : '#165D68' }} />}
             sx={{
               borderRadius: '10px',
               mb: 2,
               ...(isDark
                 ? {
-                    color: '#FFCB00',
-                    backgroundColor: 'rgba(255,203,0,0.08)',
-                    border: '1px solid rgba(255,203,0,0.25)',
-                    '& .MuiAlert-icon': { color: '#FFCB00' },
+                    color: '#B6E0E4',
+                    backgroundColor: 'rgba(169,212,216,0.08)',
+                    border: '1px solid rgba(169,212,216,0.25)',
+                    '& .MuiAlert-icon': { color: '#B6E0E4' },
                   }
                 : {
-                    color: '#dc2626',
-                    backgroundColor: 'rgba(220,38,38,0.06)',
-                    border: '1px solid rgba(220,38,38,0.25)',
-                    '& .MuiAlert-icon': { color: '#dc2626' },
+                    color: '#165D68',
+                    backgroundColor: 'rgba(22,93,104,0.06)',
+                    border: '1px solid rgba(22,93,104,0.25)',
+                    '& .MuiAlert-icon': { color: '#165D68' },
                   }),
               '& .MuiAlert-message': { fontSize: '0.85rem' },
             }}
@@ -2380,7 +2380,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       {/* Avatar */}
                       <Box sx={{
                         p: '2.5px', borderRadius: '50%', flexShrink: 0,
-                        background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red2} 180deg 270deg, ${BRAND.yellow2} 270deg 360deg)`,
+                        background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.teal} 180deg 270deg, ${BRAND.paleTeal} 270deg 360deg)`,
                       }}>
                         <Avatar
                           src={candidate.selfieUrl || candidate.recentPhotoUrl || undefined}
@@ -2421,7 +2421,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                   return (
                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.3 }}>
                                       <Box sx={{ display: 'flex', alignItems: 'center' }}>{renderStars(or.averageRating, 11)}</Box>
-                                      <Typography sx={{ fontSize: '0.68rem', fontWeight: 800, color: BRAND.yellow, lineHeight: 1 }}>
+                                      <Typography sx={{ fontSize: '0.68rem', fontWeight: 800, color: 'primary.main', lineHeight: 1 }}>
                                         {or.averageRating.toFixed(1)}
                                       </Typography>
                                       <Typography sx={{ fontSize: '0.6rem', color: textFaint, lineHeight: 1 }}>
@@ -2441,11 +2441,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                   return displayAspirantParty(isIndependent ? null : candidate.party);
                                 })()}
                                 size="small"
-                                sx={{ borderRadius: '6px', bgcolor: 'rgba(245,168,0,0.12)', color: GOLD, border: '1px solid rgba(245,168,0,0.3)', fontWeight: 700, fontSize: '0.65rem', flexShrink: 0, height: 20 }}
+                                sx={{ borderRadius: '6px', bgcolor: 'rgba(169, 212, 216,0.12)', color: GOLD, border: '1px solid rgba(169, 212, 216,0.3)', fontWeight: 700, fontSize: '0.65rem', flexShrink: 0, height: 20 }}
                               />
 
                               {isDemoCandidate(candidate) && (
-                                <Chip label="DEMO" size="small" sx={{ borderRadius: '6px', bgcolor: 'rgba(200,24,10,0.15)', color: BRAND.red, border: `1px solid ${BRAND.red}`, fontWeight: 800, fontSize: '0.6rem', height: 20 }} />
+                                <Chip label="DEMO" size="small" sx={{ borderRadius: '6px', bgcolor: 'rgba(22, 93, 104,0.15)', color: BRAND.deepTeal, border: `1px solid ${BRAND.deepTeal}`, fontWeight: 800, fontSize: '0.6rem', height: 20 }} />
                               )}
                               <Button
                                 size="small"
@@ -2459,8 +2459,8 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                 sx={{
                                   px: 0.68, py: 0.68, minWidth: 82, borderRadius: 1.5, minHeight: 25,
                                   textTransform: 'none', fontWeight: 700, fontSize: '0.55rem', lineHeight: 1,
-                                  background: 'rgba(245,168,0,0.12)', color: GOLD, border: '1px solid rgb(245, 167, 0)',
-                                  '&:hover': { bgcolor: 'rgba(245,168,0,0.12)', color: GOLD, border: `1px solid ${GOLD}` }
+                                  background: 'rgba(169, 212, 216,0.12)', color: GOLD, border: '1px solid rgb(245, 167, 0)',
+                                  '&:hover': { bgcolor: 'rgba(169, 212, 216,0.12)', color: GOLD, border: `1px solid ${GOLD}` }
                                 }}
                                 variant="outlined"
                               >
@@ -2480,7 +2480,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                     </Box>
 
                     {/* Divider after profile */}
-                    <Box sx={{ height: '1px', my: 1, background: 'linear-gradient(90deg, transparent, rgba(245,168,0,0.25), transparent)' }} />
+                    <Box sx={{ height: '1px', my: 1, background: 'linear-gradient(90deg, transparent, rgba(169, 212, 216,0.25), transparent)' }} />
 
                     {/* Video Meet Section — all meetings */}
                     {(() => {
@@ -2517,7 +2517,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                             })();
                             const meetingStatus = getMeetingTimeStatus(scheduledAt ? scheduledAt.getTime() : null, meetEndMs, now, isDemo);
                             return (
-                              <Box key={meeting.id || mIdx} sx={{ mb: mIdx < visibleMeetings.length - 1 ? 1 : 0, p: 1, borderRadius: '8px', bgcolor: insetBg, border: `1px solid ${BRAND.red}` }}>
+                              <Box key={meeting.id || mIdx} sx={{ mb: mIdx < visibleMeetings.length - 1 ? 1 : 0, p: 1, borderRadius: '8px', bgcolor: insetBg, border: `1px solid ${BRAND.deepTeal}` }}>
                                 <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1 }}>
                                   <Box sx={{ minWidth: 0, flex: 1 }}>
                                     <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.8, mb: 0.2, flexWrap: 'nowrap' }}>
@@ -2575,7 +2575,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                               return `${startStr} - ${endDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true })}`;
                                             })()}
                                           </Typography>
-                                          <Typography variant="caption" sx={{ color: isDark ? 'rgba(255,255,255,0.65)' : 'rgba(17,24,39,0.65)', fontSize: '0.63rem', fontWeight: 600, px: 0.5, py: 0.2, borderRadius: '4px', bgcolor: isDark ? 'rgba(245,168,0,0.15)' : 'rgba(245,168,0,0.1)' }}>
+                                          <Typography variant="caption" sx={{ color: isDark ? 'rgba(255,255,255,0.65)' : 'rgba(17,24,39,0.65)', fontSize: '0.63rem', fontWeight: 600, px: 0.5, py: 0.2, borderRadius: '4px', bgcolor: isDark ? 'rgba(169, 212, 216,0.15)' : 'rgba(169, 212, 216,0.1)' }}>
                                             {(() => { const h = scheduledAt.getHours(); return h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening'; })()}
                                           </Typography>
                                         </Box>
@@ -2619,7 +2619,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                 {meeting.rating?.totalRatings > 0 && (
                                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.8 }}>
                                     <Box sx={{ display: 'flex', alignItems: 'center' }}>{renderStars(meeting.rating.averageRating, 13)}</Box>
-                                    <Typography sx={{ fontSize: '0.7rem', fontWeight: 800, color: BRAND.yellow, lineHeight: 1 }}>{Number(meeting.rating.averageRating).toFixed(1)}</Typography>
+                                    <Typography sx={{ fontSize: '0.7rem', fontWeight: 800, color: 'primary.main', lineHeight: 1 }}>{Number(meeting.rating.averageRating).toFixed(1)}</Typography>
                                     <Typography sx={{ fontSize: '0.63rem', color: textFaint, lineHeight: 1 }}>({meeting.rating.totalRatings} {meeting.rating.totalRatings === 1 ? 'rating' : 'ratings'})</Typography>
                                   </Box>
                                 )}
@@ -2802,7 +2802,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                           })}
                         </Box>
                         {/* Divider after video meet */}
-                        <Box sx={{ height: '1px', my: 1, background: 'linear-gradient(90deg, transparent, rgba(245,168,0,0.25), transparent)' }} />
+                        <Box sx={{ height: '1px', my: 1, background: 'linear-gradient(90deg, transparent, rgba(169, 212, 216,0.25), transparent)' }} />
                       </>
                       );
                     })()}
@@ -2842,7 +2842,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                             // C-SEC-4: googleMapsLink is aspirant-supplied — sanitize before rendering as an href.
                             const mapsLink = safeUrl(visit.googleMapsLink) ?? (/^https?:\/\//i.test(visit.location || '') ? visit.location : null);
                             return (
-                              <Box key={visit.id || idx} sx={{ mb: 1, p: 1, borderRadius: '8px', bgcolor: insetBg, border: `1px solid ${BRAND.red}`, position: 'relative' }}>
+                              <Box key={visit.id || idx} sx={{ mb: 1, p: 1, borderRadius: '8px', bgcolor: insetBg, border: `1px solid ${BRAND.deepTeal}`, position: 'relative' }}>
                                 <Button
                                   size="small"
                                   disabled={!isDemoCandidate(candidate) && (() => { const ms = endDate ? endDate.getTime() : startDate ? startDate.getTime() + 3600000 : null; return !!ms && now > ms; })()}
@@ -2900,7 +2900,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                       <Typography variant="caption" sx={{ color: isDark ? '#fff' : textPrimary, fontSize: '0.65rem', fontWeight: 600 }}>
                                         {startDate ? startDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }) : ''}{startDate && (endDate ? ` - ${endDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true })}` : ` - ${new Date((startDate).getTime() + 3600000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true })}`)}
                                       </Typography>
-                                      <Typography variant="caption" sx={{ color: isDark ? 'rgba(255,255,255,0.65)' : 'rgba(17,24,39,0.65)', fontSize: '0.63rem', fontWeight: 600, px: 0.5, py: 0.2, borderRadius: '4px', bgcolor: isDark ? 'rgba(245,168,0,0.15)' : 'rgba(245,168,0,0.1)' }}>
+                                      <Typography variant="caption" sx={{ color: isDark ? 'rgba(255,255,255,0.65)' : 'rgba(17,24,39,0.65)', fontSize: '0.63rem', fontWeight: 600, px: 0.5, py: 0.2, borderRadius: '4px', bgcolor: isDark ? 'rgba(169, 212, 216,0.15)' : 'rgba(169, 212, 216,0.1)' }}>
                                         {(() => {
                                           const hour = startDate ? startDate.getHours() : 0;
                                           if (hour < 12) return 'Morning';
@@ -2950,7 +2950,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                                 {visit.rating?.totalRatings > 0 && (
                                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.8 }}>
                                     <Box sx={{ display: 'flex', alignItems: 'center' }}>{renderStars(visit.rating.averageRating, 13)}</Box>
-                                    <Typography sx={{ fontSize: '0.7rem', fontWeight: 800, color: BRAND.yellow, lineHeight: 1 }}>
+                                    <Typography sx={{ fontSize: '0.7rem', fontWeight: 800, color: 'primary.main', lineHeight: 1 }}>
                                       {Number(visit.rating.averageRating).toFixed(1)}
                                     </Typography>
                                     <Typography sx={{ fontSize: '0.63rem', color: textFaint, lineHeight: 1 }}>
@@ -3108,7 +3108,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                           })}
                         </Box>
                         {/* Divider after direct meets */}
-                        <Box sx={{ height: '1px', my: 1, background: 'linear-gradient(90deg, transparent, rgba(245,168,0,0.25), transparent)' }} />
+                        <Box sx={{ height: '1px', my: 1, background: 'linear-gradient(90deg, transparent, rgba(169, 212, 216,0.25), transparent)' }} />
                       </>
                     )}
 
@@ -3225,7 +3225,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                             rating-window info. Window = next day after contact, 10 AM–10 PM
                             (same calculation as meeting ratings). Hidden once rated. */}
                         {(!!candidate.phone || !!candidate.whatsappNumber || (candidate.allowChat && user?.aspirantId !== candidate.id)) && (() => {
-                          const helperSx = { mt: 0.6, fontFamily: '"Baloo 2", cursive', fontSize: '0.72rem', lineHeight: 1.4, color: isDark ? '#FFCB00' : '#412323', textAlign: 'center' as const };
+                          const helperSx = { mt: 0.6, fontFamily: '"Baloo 2", cursive', fontSize: '0.72rem', lineHeight: 1.4, color: isDark ? '#B6E0E4' : '#412323', textAlign: 'center' as const };
                           const currentRating = contactRatings[candidate.id] ?? getStoredContactRating(candidate.id);
                           const rated = candidate.isContactRated || currentRating > 0;
 
@@ -3365,7 +3365,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                           );
                         })()}
                         {/* Divider after contact buttons */}
-                        <Box sx={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(245,168,0,0.25), transparent)' }} />
+                        <Box sx={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(169, 212, 216,0.25), transparent)' }} />
                       </>
                     )}
                   </CardContent>
@@ -3522,9 +3522,9 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                 sx={{
                   flexShrink: 0, fontWeight: 700, borderRadius: '8px', textTransform: 'none', whiteSpace: 'nowrap',
                   alignSelf: { xs: 'stretch', sm: 'auto' },
-                  color: '#fff', background: `linear-gradient(135deg, ${BRAND.red} 0%, ${BRAND.red2} 100%)`,
-                  boxShadow: '0 4px 18px rgba(200,24,10,0.4)',
-                  '&:hover': { background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.red} 100%)` }
+                  color: '#fff', background: `linear-gradient(135deg, ${BRAND.deepTeal} 0%, ${BRAND.teal} 100%)`,
+                  boxShadow: '0 4px 18px rgba(22, 93, 104,0.4)',
+                  '&:hover': { background: `linear-gradient(135deg, ${BRAND.teal} 0%, ${BRAND.deepTeal} 100%)` }
                 }}
               >
                 {hasPendingRegistration ? (t('pages.wardCandidates.continueRegistration') || 'Continue Registration') : (t('pages.wardCandidates.register') || 'Register as Aspirant')}
@@ -3542,14 +3542,14 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
           PaperProps={{
             sx: {
               background: dialogBg,
-              border: `1px solid rgba(245,168,0,0.18)`,
+              border: `1px solid rgba(169, 212, 216,0.18)`,
               borderRadius: '20px',
               boxShadow: isDark ? '0 24px 80px rgba(0,0,0,0.85)' : '0 24px 80px rgba(17,24,39,0.18)',
               overflow: 'hidden',
             },
           }}
         >
-          <Box sx={{ height: 4, background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red2} 180deg 270deg, ${BRAND.yellow2} 270deg 360deg)` }} />
+          <Box sx={{ height: 4, background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.teal} 180deg 270deg, ${BRAND.paleTeal} 270deg 360deg)` }} />
           <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 1 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <HowToVoteIcon sx={{ color: GOLD, fontSize: 22 }} />
@@ -3567,7 +3567,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
               return (
                 <>
                   {isEligible && !votingWindowActive ? (
-                    <Box sx={{ p: '12px 14px', mb: 2, borderRadius: '10px', background: isDark ? 'rgba(245,168,0,0.07)' : 'rgba(245,168,0,0.1)', border: '1px solid rgba(245,168,0,0.28)' }}>
+                    <Box sx={{ p: '12px 14px', mb: 2, borderRadius: '10px', background: isDark ? 'rgba(169, 212, 216,0.07)' : 'rgba(169, 212, 216,0.1)', border: '1px solid rgba(169, 212, 216,0.28)' }}>
                       <Typography sx={{ fontSize: '0.88rem', fontWeight: 700, color: GOLD, mb: 0.4 }}>
                          {t('pages.wardCandidates.votingEligibilityEnabled')}
                       </Typography>
@@ -3603,7 +3603,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
               fullWidth
               variant="contained"
               onClick={() => setEligibilityDialogOpen(false)}
-              sx={{ borderRadius: '8px', fontWeight: 700, textTransform: 'none', color: '#fff', background: `linear-gradient(135deg, ${BRAND.red} 0%, ${BRAND.red2} 100%)`, boxShadow: '0 4px 14px rgba(200,24,10,0.35)', '&:hover': { background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.red} 100%)` } }}
+              sx={{ borderRadius: '8px', fontWeight: 700, textTransform: 'none', color: '#fff', background: `linear-gradient(135deg, ${BRAND.deepTeal} 0%, ${BRAND.teal} 100%)`, boxShadow: '0 4px 14px rgba(22, 93, 104,0.35)', '&:hover': { background: `linear-gradient(135deg, ${BRAND.teal} 0%, ${BRAND.deepTeal} 100%)` } }}
             >
               {t('common.ok') || 'OK'}
             </Button>
@@ -3654,7 +3654,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
               width: 48,
               height: 4,
               borderRadius: 2,
-              background: `linear-gradient(90deg, ${BRAND.red}, ${BRAND.yellow})`,
+              background: `linear-gradient(90deg, ${BRAND.deepTeal}, ${BRAND.teal})`,
               mx: 'auto',
               mb: 2.5,
             }} />
@@ -3731,7 +3731,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
           PaperProps={{
             sx: {
               background: dialogBg,
-              border: `1px solid rgba(245,168,0,0.18)`,
+              border: `1px solid rgba(169, 212, 216,0.18)`,
               borderRadius: '20px',
               boxShadow: isDark ? '0 24px 80px rgba(0,0,0,0.85)' : '0 24px 80px rgba(17,24,39,0.18)',
               overflow: 'hidden',
@@ -3739,7 +3739,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
           }}
         >
           {/* Conic accent bar */}
-          <Box sx={{ height: 4, background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red2} 180deg 270deg, ${BRAND.yellow2} 270deg 360deg)` }} />
+          <Box sx={{ height: 4, background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.teal} 180deg 270deg, ${BRAND.paleTeal} 270deg 360deg)` }} />
 
           <DialogContent sx={{ px: 3, pt: 3, pb: 3 }}>
             <Stack spacing={2.5}>
@@ -3765,9 +3765,9 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                   }}
                   sx={{
                     py: 1.1, borderRadius: '8px', fontWeight: 700, textTransform: 'none', fontSize: '0.95rem', color: '#fff',
-                    background: `linear-gradient(135deg, ${BRAND.red} 0%, ${BRAND.red2} 100%)`,
-                    boxShadow: '0 4px 18px rgba(200,24,10,0.45)',
-                    '&:hover': { background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.red} 100%)`, boxShadow: '0 6px 24px rgba(200,24,10,0.6)' },
+                    background: `linear-gradient(135deg, ${BRAND.deepTeal} 0%, ${BRAND.teal} 100%)`,
+                    boxShadow: '0 4px 18px rgba(22, 93, 104,0.45)',
+                    '&:hover': { background: `linear-gradient(135deg, ${BRAND.teal} 0%, ${BRAND.deepTeal} 100%)`, boxShadow: '0 6px 24px rgba(22, 93, 104,0.6)' },
                   }}
                 >
                   {t('common.yes', { defaultValue: 'Yes' })}
@@ -3841,7 +3841,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                   transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
                   style={{
                     position: 'absolute', width: 600, height: 600, borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(200,24,10,0.5) 0%, transparent 70%)',
+                    background: 'radial-gradient(circle, rgba(22, 93, 104,0.5) 0%, transparent 70%)',
                     pointerEvents: 'none',
                   }}
                 />
@@ -3860,7 +3860,7 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       transition={{ repeat: Infinity, duration: 5, ease: 'linear' }}
                       style={{
                         width: 110, height: 110, borderRadius: '50%',
-                        background: 'conic-gradient(#C8180A 0deg, #F5A800 90deg, #22c55e 180deg, #3b82f6 270deg, #C8180A 360deg)',
+                        background: 'conic-gradient(#165D68 0deg, #A9D4D8 90deg, #22c55e 180deg, #3b82f6 270deg, #165D68 360deg)',
                         padding: 3, display: 'flex', alignItems: 'center', justifyContent: 'center',
                       }}
                     >
@@ -3885,12 +3885,12 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                     <Typography sx={{ fontFamily: '"Baloo 2", cursive', fontWeight: 900, fontSize: { xs: '2rem', sm: '2.7rem' }, color: '#fff', lineHeight: 1.05, mb: 2 }}>
                       {(user as any)?.name || 'Citizen'}
                     </Typography>
-                    <Box sx={{ width: 88, height: 3, mx: 'auto', mb: 3, borderRadius: 99, background: 'linear-gradient(90deg, #C8180A, #F5A800, #FFCB00, #F5A800, #C8180A)', boxShadow: '0 0 18px rgba(245,168,0,0.7)' }} />
+                    <Box sx={{ width: 88, height: 3, mx: 'auto', mb: 3, borderRadius: 99, background: 'linear-gradient(90deg, #165D68, #246C78, #B6E0E4, #246C78, #165D68)', boxShadow: '0 0 18px rgba(169, 212, 216,0.7)' }} />
                   </motion.div>
 
                   {/* Para 4 — word-by-word blur reveal */}
-                  <Box sx={{ px: { xs: 1.5, sm: 3 }, py: 2.5, mb: 2, borderRadius: '18px', background: 'rgba(245,168,0,0.07)', border: '1px solid rgba(245,168,0,0.22)', backdropFilter: 'blur(10px)' }}>
-                    <Typography component="div" sx={{ fontFamily: '"Baloo 2", cursive', fontWeight: 800, fontSize: { xs: '1.05rem', sm: '1.22rem' }, lineHeight: 1.65, color: '#F5A800' }}>
+                  <Box sx={{ px: { xs: 1.5, sm: 3 }, py: 2.5, mb: 2, borderRadius: '18px', background: 'rgba(169, 212, 216,0.07)', border: '1px solid rgba(169, 212, 216,0.22)', backdropFilter: 'blur(10px)' }}>
+                    <Typography component="div" sx={{ fontFamily: '"Baloo 2", cursive', fontWeight: 800, fontSize: { xs: '1.05rem', sm: '1.22rem' }, lineHeight: 1.65, color: 'primary.main' }}>
                       {t('pages.login.oath.para4')
                         .split(' ').map((word, i) => (
                           <motion.span
@@ -3939,9 +3939,9 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                         px: 5, py: 1.5, borderRadius: 3, fontWeight: 800,
                         fontFamily: '"Baloo 2", cursive', fontSize: '1.05rem',
                         textTransform: 'none', color: '#fff',
-                        background: 'linear-gradient(135deg, #C8180A 0%, #E02010 100%)',
-                        boxShadow: '0 6px 30px rgba(200,24,10,0.55)',
-                        '&:hover': { background: 'linear-gradient(135deg, #E02010 0%, #C8180A 100%)', boxShadow: '0 8px 38px rgba(200,24,10,0.7)', transform: 'translateY(-2px)' },
+                        background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                        boxShadow: '0 6px 30px rgba(22, 93, 104,0.55)',
+                        '&:hover': { background: 'linear-gradient(135deg, #246C78 0%, #165D68 100%)', boxShadow: '0 8px 38px rgba(22, 93, 104,0.7)', transform: 'translateY(-2px)' },
                         transition: 'all 0.2s ease',
                       }}
                     >
@@ -3979,12 +3979,12 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                 transition={{ duration: 0.4, type: 'spring', stiffness: 260, damping: 22 }}
                 style={{
                   background: isDark ? 'linear-gradient(160deg, #303A48 0%, #252D39 100%)' : '#FFFFFF',
-                  border: '1px solid rgba(245,168,0,0.18)',
+                  border: '1px solid rgba(169, 212, 216,0.18)',
                   borderRadius: '20px',
                   padding: '28px 24px 24px',
                   maxWidth: '420px',
                   width: '100%',
-                  boxShadow: '0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,24,10,0.08)',
+                  boxShadow: '0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(22, 93, 104,0.08)',
                 }}
               >
                 <Stack spacing={2}>
@@ -4042,9 +4042,9 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       sx={{
                         py: 1.2, px: 4, borderRadius: 3, fontWeight: 700, fontSize: '1rem',
                         fontFamily: "'Baloo 2', sans-serif", textTransform: 'none', color: '#fff',
-                        background: `linear-gradient(135deg, ${BRAND.red} 0%, ${BRAND.red2} 100%)`,
-                        boxShadow: '0 4px 20px rgba(200,24,10,0.45)',
-                        '&:hover': { background: `linear-gradient(135deg, ${BRAND.red2} 0%, ${BRAND.red} 100%)`, boxShadow: '0 6px 28px rgba(200,24,10,0.6)' },
+                        background: `linear-gradient(135deg, ${BRAND.deepTeal} 0%, ${BRAND.teal} 100%)`,
+                        boxShadow: '0 4px 20px rgba(22, 93, 104,0.45)',
+                        '&:hover': { background: `linear-gradient(135deg, ${BRAND.teal} 0%, ${BRAND.deepTeal} 100%)`, boxShadow: '0 6px 28px rgba(22, 93, 104,0.6)' },
                       }}
                     >
                       {t('common.proceed', { defaultValue: 'Proceed' })}

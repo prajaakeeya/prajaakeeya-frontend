@@ -31,9 +31,9 @@ const FF = "'Baloo 2', sans-serif";
 const StarRating: React.FC<{ value: number; total?: number }> = ({ value, total = 5 }) => {
     const stars = [];
     for (let i = 1; i <= total; i++) {
-        if (value >= i) stars.push(<StarIcon key={i} sx={{ fontSize: '1.1rem', color: '#F5A800' }} />);
-        else if (value >= i - 0.5) stars.push(<StarHalfIcon key={i} sx={{ fontSize: '1.1rem', color: '#F5A800' }} />);
-        else stars.push(<StarBorderIcon key={i} sx={{ fontSize: '1.1rem', color: '#F5A800' }} />);
+        if (value >= i) stars.push(<StarIcon key={i} sx={{ fontSize: '1.1rem', color: 'primary.main' }} />);
+        else if (value >= i - 0.5) stars.push(<StarHalfIcon key={i} sx={{ fontSize: '1.1rem', color: 'primary.main' }} />);
+        else stars.push(<StarBorderIcon key={i} sx={{ fontSize: '1.1rem', color: 'primary.main' }} />);
     }
     return <Stack direction="row" alignItems="center" spacing={0.2}>{stars}</Stack>;
 };
@@ -45,13 +45,13 @@ const InfoTile: React.FC<{ icon: React.ReactNode; label: string; value: string |
         <Box sx={{
             p: 1, borderRadius: 2.5,
             background: isDark
-                ? 'linear-gradient(135deg, rgba(37,58,154,0.18) 0%, rgba(245,168,0,0.1) 100%)'
-                : 'linear-gradient(135deg, rgba(37,58,154,0.05) 0%, rgba(245,168,0,0.05) 100%)',
+                ? 'linear-gradient(135deg, rgba(37,58,154,0.18) 0%, rgba(169, 212, 216,0.1) 100%)'
+                : 'linear-gradient(135deg, rgba(37,58,154,0.05) 0%, rgba(169, 212, 216,0.05) 100%)',
             border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(17,24,39,0.09)'}`,
-            borderLeft: `3px solid ${isDark ? BRAND.yellow : BRAND.saffron}`,
+            borderLeft: `3px solid ${isDark ? BRAND.lightTeal : BRAND.mediumTeal}`,
         }}>
             <Stack direction="row" spacing={1.2} alignItems="center">
-                <Box sx={{ color: isDark ? BRAND.yellow : BRAND.saffron, display: 'flex' }}>{icon}</Box>
+                <Box sx={{ color: isDark ? BRAND.lightTeal : BRAND.mediumTeal, display: 'flex' }}>{icon}</Box>
                 <Box>
                     <Typography sx={{ fontSize: '0.7rem', fontFamily: FF, fontWeight: 600, color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</Typography>
                     <Typography sx={{ fontSize: '0.95rem', fontFamily: FF, fontWeight: 700, color: 'text.primary', lineHeight: 1.2, mt: 0.2 }}>{value}</Typography>
@@ -68,8 +68,8 @@ const SectionHeader: React.FC<{ icon: React.ReactNode; title: string }> = ({ ico
         <Stack direction="row" spacing={1.2} alignItems="center" sx={{ mb: 1.8 }}>
             <Box sx={{
                 width: 36, height: 36, borderRadius: 1.8, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                background: `linear-gradient(135deg, ${BRAND.saffron} 0%, ${BRAND.yellow} 100%)`,
-                color: '#fff', boxShadow: '0 4px 12px rgba(200,24,10,0.25)'
+                background: `linear-gradient(135deg, ${BRAND.mediumTeal} 0%, ${BRAND.teal} 100%)`,
+                color: '#fff', boxShadow: '0 4px 12px rgba(22, 93, 104,0.25)'
             }}>{icon}</Box>
             <Typography variant="h6" sx={{ fontWeight: 800, fontFamily: FF, letterSpacing: '-0.01em', color: isDark ? '#FFD27A' : '#B45309' }}>
                 {title}
@@ -204,10 +204,10 @@ const DemoAspirantViewPage: React.FC = () => {
             {/* DEMO banner */}
             <Box sx={{
                 mb: 2, p: 1.5, borderRadius: 2, textAlign: 'center',
-                background: isDark ? 'rgba(200,24,10,0.15)' : 'rgba(200,24,10,0.08)',
-                border: `1px solid ${BRAND.red}`,
+                background: isDark ? 'rgba(22, 93, 104,0.15)' : 'rgba(22, 93, 104,0.08)',
+                border: `1px solid ${BRAND.deepTeal}`,
             }}>
-                <Typography sx={{ fontFamily: FF, fontWeight: 700, fontSize: '0.85rem', color: BRAND.red }}>
+                <Typography sx={{ fontFamily: FF, fontWeight: 700, fontSize: '0.85rem', color: BRAND.deepTeal }}>
                     {isKannada
                         ? 'ಇದು ಡೆಮೊ ಆಕಾಂಕ್ಷಿ ಪ್ರೊಫೈಲ್ — ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ತೋರಿಸಲು ಮಾತ್ರ'
                         : 'This is a demo aspirant profile — for demonstration purposes only'}
@@ -222,12 +222,12 @@ const DemoAspirantViewPage: React.FC = () => {
                 <Box sx={{
                     height: { xs: 50, sm: 75 },
                     background: isDark
-                        ? 'radial-gradient(130% 200% at 0% 0%, rgba(200,24,10,0.45) 0%, rgba(37,58,154,0.45) 55%, rgba(13,17,28,1) 100%)'
-                        : 'linear-gradient(135deg, rgba(200,24,10,0.85) 0%, rgba(37,58,154,0.85) 60%, rgba(107,58,0,0.8) 100%)',
+                        ? 'radial-gradient(130% 200% at 0% 0%, rgba(22, 93, 104,0.45) 0%, rgba(37,58,154,0.45) 55%, rgba(13,17,28,1) 100%)'
+                        : 'linear-gradient(135deg, rgba(22, 93, 104,0.85) 0%, rgba(37,58,154,0.85) 60%, rgba(107,58,0,0.8) 100%)',
                     position: 'relative',
                 }}>
                     <Box sx={{ position: 'absolute', bottom: 0, left: 0, right: 0, display: 'flex', height: 4 }}>
-                        {['#C8180A', '#253A9A', '#6B3A00', '#F5A800'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+                        {['#165D68', '#253A9A', '#455E6A', '#A9D4D8'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
                     </Box>
                 </Box>
 
@@ -238,8 +238,8 @@ const DemoAspirantViewPage: React.FC = () => {
                         flexDirection: 'row', alignItems: 'center', gap: '3.2px',
                         position: 'absolute', top: -7, right: 18, zIndex: 1,
                     }}>
-                        <StarIcon sx={{ fontSize: '1rem', color: '#F5A800' }} />
-                        <Typography sx={{ fontSize: '0.95rem', fontWeight: 900, fontFamily: FF, lineHeight: 1, color: '#F5A800' }}>
+                        <StarIcon sx={{ fontSize: '1rem', color: 'primary.main' }} />
+                        <Typography sx={{ fontSize: '0.95rem', fontWeight: 900, fontFamily: FF, lineHeight: 1, color: 'primary.main' }}>
                             {avgRating.toFixed(1)}
                         </Typography>
                     </Box>
@@ -252,7 +252,7 @@ const DemoAspirantViewPage: React.FC = () => {
                                 border: `3px solid ${isDark ? '#1a1f2e' : '#ffffff'}`,
                                 boxShadow: '0 6px 18px rgba(0,0,0,0.22)',
                                 fontSize: '1.6rem', fontWeight: 800,
-                                background: 'linear-gradient(135deg, #C8180A 0%, #253A9A 100%)',
+                                background: 'linear-gradient(135deg, #165D68 0%, #253A9A 100%)',
                                 color: '#fff',
                             }}
                         >
@@ -270,9 +270,9 @@ const DemoAspirantViewPage: React.FC = () => {
                                 <Chip
                                     label={aspirant.party}
                                     size="small"
-                                    sx={{ fontFamily: FF, fontWeight: 700, fontSize: '0.68rem', height: 20, bgcolor: isDark ? 'rgba(245,168,0,0.18)' : 'rgba(245,168,0,0.14)', color: isDark ? '#F5A800' : '#92400e', border: `1px solid ${isDark ? 'rgba(245,168,0,0.4)' : 'rgba(245,168,0,0.3)'}` }}
+                                    sx={{ fontFamily: FF, fontWeight: 700, fontSize: '0.68rem', height: 20, bgcolor: isDark ? 'rgba(169, 212, 216,0.18)' : 'rgba(169, 212, 216,0.14)', color: isDark ? '#A9D4D8' : '#92400e', border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.4)' : 'rgba(169, 212, 216,0.3)'}` }}
                                 />
-                                <Chip label="DEMO" size="small" sx={{ fontFamily: FF, fontWeight: 800, fontSize: '0.6rem', height: 20, bgcolor: 'rgba(200,24,10,0.15)', color: BRAND.red, border: `1px solid ${BRAND.red}` }} />
+                                <Chip label="DEMO" size="small" sx={{ fontFamily: FF, fontWeight: 800, fontSize: '0.6rem', height: 20, bgcolor: 'rgba(22, 93, 104,0.15)', color: BRAND.deepTeal, border: `1px solid ${BRAND.deepTeal}` }} />
                             </Stack>
                             <Stack direction="row" justifyContent={{ xs: 'center', sm: 'flex-start' }} sx={{ mt: { xs: 0.5, sm: 3 } }}>
                                 <Chip
@@ -294,7 +294,7 @@ const DemoAspirantViewPage: React.FC = () => {
                             flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end',
                             flexShrink: 0, minWidth: 90, alignSelf: 'flex-end', pb: 1,
                         }}>
-                            <Typography sx={{ fontSize: '2rem', fontWeight: 900, fontFamily: FF, lineHeight: 1, color: '#F5A800' }}>
+                            <Typography sx={{ fontSize: '2rem', fontWeight: 900, fontFamily: FF, lineHeight: 1, color: 'primary.main' }}>
                                 {avgRating.toFixed(1)}
                             </Typography>
                             <StarRating value={avgRating} />
@@ -322,7 +322,7 @@ const DemoAspirantViewPage: React.FC = () => {
             <Card sx={{ mb: 2.5, borderRadius: 3, border: `1px solid ${border}`, background: cardBg, boxShadow: isDark ? '0 12px 40px rgba(0,0,0,0.35)' : '0 8px 24px rgba(17,24,39,0.07)' }}>
                 <CardContent sx={{ p: { xs: 2, sm: 2.5 } }}>
                     <SectionHeader icon={<DescriptionIcon fontSize="small" />} title={isKannada ? 'ನನ್ನ ಬಗ್ಗೆ' : 'Manifesto'} />
-                    <Box sx={{ p: 2, borderRadius: 2, bgcolor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(17,24,39,0.03)', border: `1px solid ${border}`, borderLeft: `4px solid ${isDark ? BRAND.yellow : BRAND.saffron}` }}>
+                    <Box sx={{ p: 2, borderRadius: 2, bgcolor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(17,24,39,0.03)', border: `1px solid ${border}`, borderLeft: `4px solid ${isDark ? BRAND.lightTeal : BRAND.mediumTeal}` }}>
                         <Typography sx={{ fontFamily: FF, fontSize: '0.95rem', lineHeight: 1.75, color: 'text.primary', whiteSpace: 'pre-line' }}>
                             {aspirant.manifesto}
                         </Typography>
@@ -366,7 +366,7 @@ const DemoAspirantViewPage: React.FC = () => {
                     <SectionHeader icon={<StarIcon fontSize="small" />} title={isKannada ? 'ಒಟ್ಟಾರೆ ರೇಟಿಂಗ್' : 'Overall Rating'} />
                     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} alignItems={{ sm: 'center' }}>
                         <Box sx={{ textAlign: 'center' }}>
-                            <Typography sx={{ fontSize: '3.5rem', fontWeight: 900, fontFamily: FF, lineHeight: 1, color: isDark ? '#F5A800' : '#92400e' }}>
+                            <Typography sx={{ fontSize: '3.5rem', fontWeight: 900, fontFamily: FF, lineHeight: 1, color: isDark ? '#A9D4D8' : '#92400e' }}>
                                 {avgRating.toFixed(1)}
                             </Typography>
                             <Stack direction="row" alignItems="center" spacing={1} justifyContent="center">
@@ -448,13 +448,13 @@ const DemoAspirantViewPage: React.FC = () => {
                                 <Box key={v.id} sx={{
                                     p: 2, borderRadius: 2.5,
                                     border: `1px solid ${border}`,
-                                    borderLeft: `4px solid ${isDark ? BRAND.yellow : BRAND.saffron}`,
-                                    bgcolor: isDark ? 'rgba(245,168,0,0.08)' : 'rgba(245,168,0,0.04)',
+                                    borderLeft: `4px solid ${isDark ? BRAND.lightTeal : BRAND.mediumTeal}`,
+                                    bgcolor: isDark ? 'rgba(169, 212, 216,0.08)' : 'rgba(169, 212, 216,0.04)',
                                 }}>
                                     {v.title && <Typography sx={{ fontFamily: FF, fontWeight: 700, fontSize: '0.95rem', mb: 0.5 }}>{v.title}</Typography>}
                                     {v.location && (
                                         <Stack direction="row" spacing={0.6} alignItems="center" sx={{ mb: 0.4 }}>
-                                            <PlaceIcon sx={{ fontSize: '0.85rem', color: isDark ? BRAND.yellow : BRAND.saffron }} />
+                                            <PlaceIcon sx={{ fontSize: '0.85rem', color: isDark ? BRAND.lightTeal : BRAND.mediumTeal }} />
                                             <Typography variant="body2" sx={{ fontFamily: FF, fontWeight: 600 }}>{v.location}</Typography>
                                         </Stack>
                                     )}
