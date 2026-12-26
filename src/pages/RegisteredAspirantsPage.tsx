@@ -65,7 +65,7 @@ const RegisteredAspirantsPage: React.FC = () => {
             {/* Header card */}
             <Card sx={{ mb: 2.2, borderRadius: 2.5, background: panelBg, border: `1px solid ${border}`, boxShadow: theme.palette.mode === 'dark' ? '0 18px 40px rgba(0,0,0,0.35)' : '0 10px 24px rgba(17,24,39,0.08)' }}>
                 <Box sx={{ display: 'flex', height: 4 }}>
-                    {['#C8180A', '#253A9A', '#6B3A00'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+                    {['#165D68', '#253A9A', '#455E6A'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
                 </Box>
                 <CardContent sx={{ p: { xs: 1.5, sm: 2.2 }, '&:last-child': { pb: { xs: 1.5, sm: 2.2 } } }}>
                     <Stack spacing={1.35}>

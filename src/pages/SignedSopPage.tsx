@@ -13,12 +13,12 @@ const SignedSopPage: React.FC = () => {
     const { t, i18n } = useTranslation();
     const theme = useTheme();
     const isDark = theme.palette.mode === 'dark';
-    const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
+    const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
     const { user } = useAuthStore();
     const textPrimary = theme.palette.text.primary;
     const textHigh = isDark ? 'rgba(255,255,255,0.66)' : 'rgba(17,24,39,0.72)';
     const textFaint = isDark ? 'rgba(255,255,255,0.38)' : 'rgba(17,24,39,0.42)';
-    const BORDER = isDark ? 'rgba(245,168,0,0.20)' : 'rgba(245,168,0,0.35)';
+    const BORDER = isDark ? 'rgba(169, 212, 216,0.20)' : 'rgba(169, 212, 216,0.35)';
     const FF = "'Baloo 2', sans-serif";
 
     // page uses layout header; no hero background here

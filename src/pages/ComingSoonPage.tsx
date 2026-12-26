@@ -3,7 +3,7 @@ import { Box, Typography, Link as MuiLink } from "@mui/material";
 import { motion, useAnimation } from "framer-motion";
 import { Link } from "react-router-dom";
 import { BRAND } from "../theme";
-import prajakeeyaLogo from "../assets/images/prajakeeya.webp";
+import prajakeeyaLogo from "../assets/images/hand-globe.jpg";
 import "./ComingSoonPage.css"; // M-SEC-4: keyframes now live in a real stylesheet
 
 /* ── Floating text particle (Kannada / English word) ─────────────── */
@@ -114,11 +114,11 @@ const GlowRing = ({
 /* ── Main Coming Soon Page ───────────────────────────────────────── */
 const ComingSoonPage = () => {
   const wordColors = [
-    BRAND.red,
-    BRAND.yellow,
-    BRAND.yellow2,
-    BRAND.saffron,
-    BRAND.red2,
+    BRAND.deepTeal,
+    BRAND.lightTeal,
+    BRAND.paleTeal,
+    BRAND.mediumTeal,
+    BRAND.teal,
   ];
 
   const floatingWords = useMemo(
@@ -161,7 +161,7 @@ const ComingSoonPage = () => {
           width: "60vw",
           height: "60vw",
           borderRadius: "50%",
-          background: `radial-gradient(circle, ${BRAND.saffron}15, transparent 70%)`,
+          background: `radial-gradient(circle, ${BRAND.mediumTeal}15, transparent 70%)`,
           filter: "blur(80px)",
         }}
         animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.6, 0.4] }}
@@ -175,7 +175,7 @@ const ComingSoonPage = () => {
           width: "50vw",
           height: "50vw",
           borderRadius: "50%",
-          background: `radial-gradient(circle, ${BRAND.red}12, transparent 70%)`,
+          background: `radial-gradient(circle, ${BRAND.deepTeal}12, transparent 70%)`,
           filter: "blur(80px)",
         }}
         animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
@@ -202,9 +202,9 @@ const ComingSoonPage = () => {
           mb: 4,
         }}
       >
-        <GlowRing radius={220} delay={0} color={BRAND.saffron} />
-        <GlowRing radius={260} delay={1} color={BRAND.yellow} />
-        <GlowRing radius={300} delay={2} color={BRAND.red} />
+        <GlowRing radius={220} delay={0} color={BRAND.mediumTeal} />
+        <GlowRing radius={260} delay={1} color={BRAND.lightTeal} />
+        <GlowRing radius={300} delay={2} color={BRAND.deepTeal} />
 
         {/* Logo with CSS animation — guaranteed to replay on every load */}
         <Box
@@ -228,7 +228,7 @@ const ComingSoonPage = () => {
             width: 200,
             height: 200,
             borderRadius: "50%",
-            background: `radial-gradient(circle, ${BRAND.saffron}40, transparent 70%)`,
+            background: `radial-gradient(circle, ${BRAND.mediumTeal}40, transparent 70%)`,
             filter: "blur(30px)",
             zIndex: 1,
           }}
@@ -244,7 +244,7 @@ const ComingSoonPage = () => {
             fontWeight: 800,
             fontSize: { xs: "2.2rem", sm: "3rem", md: "3.8rem" },
             textAlign: "center",
-            background: '#FFDB00',
+            background: '#B6E0E4',
             backgroundClip: "text",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
@@ -262,7 +262,7 @@ const ComingSoonPage = () => {
           marginTop: "32px",
           height: 3,
           borderRadius: 2,
-          background: `linear-gradient(90deg, transparent, ${BRAND.saffron}, ${BRAND.yellow}, ${BRAND.saffron}, transparent)`,
+          background: `linear-gradient(90deg, transparent, ${BRAND.mediumTeal}, ${BRAND.teal}, ${BRAND.mediumTeal}, transparent)`,
           animation: "expandDivider 1s ease-out 1.3s both",
         }}
       />
@@ -287,7 +287,7 @@ const ComingSoonPage = () => {
           component={Link}
           to="/privacy-policy"
           sx={{
-            color: BRAND.yellow,
+            color: BRAND.lightTeal,
             fontSize: { xs: "0.68rem", sm: "0.8rem" },
             fontWeight: 600,
             textDecoration: "none",
@@ -299,7 +299,7 @@ const ComingSoonPage = () => {
         </MuiLink>
         <Box
           component="span"
-          sx={{ color: BRAND.yellow, fontSize: "0.8rem", opacity: 0.4 }}
+          sx={{ color: BRAND.lightTeal, fontSize: "0.8rem", opacity: 0.4 }}
         >
           |
         </Box>
@@ -307,7 +307,7 @@ const ComingSoonPage = () => {
           component={Link}
           to="/terms-and-conditions"
           sx={{
-            color: BRAND.yellow,
+            color: BRAND.lightTeal,
             fontSize: { xs: "0.68rem", sm: "0.8rem" },
             fontWeight: 600,
             textDecoration: "none",
@@ -319,7 +319,7 @@ const ComingSoonPage = () => {
         </MuiLink>
         <Box
           component="span"
-          sx={{ color: BRAND.yellow, fontSize: "0.8rem", opacity: 0.4 }}
+          sx={{ color: BRAND.lightTeal, fontSize: "0.8rem", opacity: 0.4 }}
         >
           |
         </Box>
@@ -327,7 +327,7 @@ const ComingSoonPage = () => {
           component={Link}
           to="/community-guidelines"
           sx={{
-            color: BRAND.yellow,
+            color: BRAND.lightTeal,
             fontSize: { xs: "0.68rem", sm: "0.8rem" },
             fontWeight: 600,
             textDecoration: "none",
@@ -339,7 +339,7 @@ const ComingSoonPage = () => {
         </MuiLink>
         <Box
           component="span"
-          sx={{ color: BRAND.yellow, fontSize: "0.8rem", opacity: 0.4 }}
+          sx={{ color: BRAND.lightTeal, fontSize: "0.8rem", opacity: 0.4 }}
         >
           |
         </Box>
@@ -347,7 +347,7 @@ const ComingSoonPage = () => {
           component={Link}
           to="/child-safety"
           sx={{
-            color: BRAND.yellow,
+            color: BRAND.lightTeal,
             fontSize: { xs: "0.68rem", sm: "0.8rem" },
             fontWeight: 600,
             textDecoration: "none",

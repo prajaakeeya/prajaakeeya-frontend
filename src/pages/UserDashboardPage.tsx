@@ -23,7 +23,7 @@ import {
   AddAPhoto as AddAPhotoIcon,
   Close as CloseIcon,
 } from '@mui/icons-material';
-import prajakeeyaLogo from '../assets/images/prajakeeya.webp';
+import prajakeeyaLogo from '../assets/images/hand-globe.jpg';
 import chatImg from '../assets/images/chat.webp';
 import videoCameraImg from '../assets/images/video.webp';
 import meetImg from '../assets/images/meet.webp';
@@ -148,9 +148,9 @@ const UserDashboardPage = () => {
 
   // ── Theme-aware colour helpers ──────────────────────────────────────────
   const DARK = theme.palette.background.paper;
-  const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
-  const GOLDD = 'rgba(245,168,0,0.45)';
-  const BORDER = isDark ? 'rgba(245,168,0,0.20)' : 'rgba(245,168,0,0.35)';
+  const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
+  const GOLDD = 'rgba(169, 212, 216,0.45)';
+  const BORDER = isDark ? 'rgba(169, 212, 216,0.20)' : 'rgba(169, 212, 216,0.35)';
 
   const textPrimary = theme.palette.text.primary;
   const textSecondary = theme.palette.text.secondary;
@@ -177,8 +177,8 @@ const UserDashboardPage = () => {
         badge: t('userDashboard.frame.brandName', { defaultValue: 'Prajaakeeya' }),
         title: t('userDashboard.frame.responsibleVoter', { defaultValue: 'I am a responsible voter' }),
         subtitle: '',
-        accent: '#F5A800',
-        accentSoft: 'rgba(245,168,0,0.18)',
+        accent: '#A9D4D8',
+        accentSoft: 'rgba(169, 212, 216,0.18)',
         gradient: isDark
           ? 'linear-gradient(145deg, rgba(34,24,8,0.98) 0%, rgba(18,12,8,0.96) 40%, rgba(35,18,8,0.94) 100%)'
           : 'linear-gradient(145deg, #fffaf0 0%, #fff6e0 46%, #fffdf4 100%)',
@@ -314,7 +314,7 @@ const UserDashboardPage = () => {
 
     // ── Tricolor top bar ──
     const barH = 18;
-    ctx.fillStyle = '#C8180A';
+    ctx.fillStyle = '#165D68';
     ctx.fillRect(0, 0, canvas.width * 0.36, barH);
     ctx.fillStyle = '#253A9A';
     ctx.fillRect(canvas.width * 0.36, 0, canvas.width * 0.28, barH);
@@ -332,8 +332,8 @@ const UserDashboardPage = () => {
     // Prajaakeeya text with gradient
     ctx.font = '900 48px Arial';
     const prajaGrad = ctx.createLinearGradient(130, headerY, 450, headerY);
-    prajaGrad.addColorStop(0, '#C8180A');
-    prajaGrad.addColorStop(1, '#F5A800');
+    prajaGrad.addColorStop(0, '#165D68');
+    prajaGrad.addColorStop(1, '#A9D4D8');
     ctx.fillStyle = prajaGrad;
     ctx.fillText(t('userDashboard.frame.brandName', { defaultValue: 'Prajaakeeya' }), 130, headerY + 26);
 
@@ -527,15 +527,15 @@ const UserDashboardPage = () => {
     <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42 }}>
       <Box sx={{
         borderRadius: '20px', overflow: 'hidden', background: mobileHeroBg,
-        border: `1px solid ${isDark ? 'rgba(245,140,0,0.45)' : 'rgba(245,168,0,0.3)'}`,
+        border: `1px solid ${isDark ? 'rgba(245,140,0,0.45)' : 'rgba(169, 212, 216,0.3)'}`,
         boxShadow: isDark
           ? '0 0 28px rgba(245,130,0,0.4), 0 0 60px rgba(200,80,0,0.2), 0 12px 40px rgba(0,0,0,0.6)'
-          : '0 0 0 1px rgba(245,168,0,0.08), 0 8px 32px rgba(17,24,39,0.07)',
+          : '0 0 0 1px rgba(169, 212, 216,0.08), 0 8px 32px rgba(17,24,39,0.07)',
         position: 'relative',
       }}>
         <Box sx={{ position: 'absolute', inset: 0, backgroundImage: gridOverlay, backgroundSize: '44px 44px', pointerEvents: 'none' }} />
         <Box sx={{ display: 'flex', height: '4px' }}>
-          {[BRAND.red, BRAND.blue, BRAND.brown].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+          {[BRAND.deepTeal, BRAND.slate, BRAND.slateDeep].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
         </Box>
         <Stack spacing={0.375} alignItems="center" sx={{ px: 2.5, py: 2, position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <Typography sx={{ fontFamily: FF, fontWeight: 800, fontSize: '1.5rem', color: GOLD, lineHeight: 1.1 }}>
@@ -587,10 +587,10 @@ const UserDashboardPage = () => {
               : 'linear-gradient(150deg, #fffdf7 0%, #fff8e8 100%)',
             border: `1.5px solid ${isDark
               ? (index % 2 === 0 ? 'rgba(245,140,0,0.65)' : 'rgba(80,110,240,0.55)')
-              : (index % 2 === 0 ? 'rgba(245,168,0,0.4)' : 'rgba(37,58,154,0.35)')}`,
+              : (index % 2 === 0 ? 'rgba(169, 212, 216,0.4)' : 'rgba(37,58,154,0.35)')}`,
             boxShadow: isDark
               ? (index % 2 === 0 ? '0 0 14px rgba(245,130,0,0.35)' : '0 0 14px rgba(60,90,240,0.35)')
-              : '0 4px 16px rgba(245,168,0,0.07)',
+              : '0 4px 16px rgba(169, 212, 216,0.07)',
             overflow: 'hidden',
             transition: 'transform 0.2s ease',
             '&:active': { transform: 'scale(0.97)' },
@@ -601,9 +601,9 @@ const UserDashboardPage = () => {
               width: 54, height: 54, borderRadius: '14px',
               background: isDark
                 ? 'linear-gradient(145deg, #1a0f04 0%, #100a02 100%)'
-                : 'radial-gradient(circle at 30% 30%, rgba(245,168,0,0.22), rgba(245,168,0,0.06))',
+                : 'radial-gradient(circle at 30% 30%, rgba(169, 212, 216,0.22), rgba(169, 212, 216,0.06))',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              border: '1.5px solid rgba(245,168,0,0.35)',
+              border: '1.5px solid rgba(169, 212, 216,0.35)',
             }}>
               {action.icon}
             </Box>
@@ -698,7 +698,7 @@ const UserDashboardPage = () => {
       >
         <DialogTitle sx={{ px: { xs: 2, md: 3 }, py: { xs: 2, md: 2.5 }, borderBottom: `1px solid ${borderSubtle}` }}>
           <Stack direction="row" spacing={1.25} alignItems="center">
-            <Box sx={{ width: 42, height: 42, borderRadius: 2, display: 'grid', placeItems: 'center', bgcolor: 'rgba(245,168,0,0.14)', border: `1px solid ${BORDER}`, color: GOLD }}>
+            <Box sx={{ width: 42, height: 42, borderRadius: 2, display: 'grid', placeItems: 'center', bgcolor: 'rgba(169, 212, 216,0.14)', border: `1px solid ${BORDER}`, color: GOLD }}>
               <AutoAwesomeIcon />
             </Box>
             <Typography sx={{ fontFamily: FF, fontWeight: 800, color: textPrimary, fontSize: { xs: '1.05rem', md: '1.25rem' }, flex: 1 }}>
@@ -741,9 +741,9 @@ const UserDashboardPage = () => {
           >
             {/* Top tricolor bar */}
             <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: 5, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr' }}>
-              <Box sx={{ bgcolor: BRAND.red }} />
-              <Box sx={{ bgcolor: BRAND.blue }} />
-              <Box sx={{ bgcolor: BRAND.brown }} />
+              <Box sx={{ bgcolor: BRAND.deepTeal }} />
+              <Box sx={{ bgcolor: BRAND.slate }} />
+              <Box sx={{ bgcolor: BRAND.slateDeep }} />
             </Box>
 
             <Stack spacing={2} sx={{ position: 'relative' }}>
@@ -753,7 +753,7 @@ const UserDashboardPage = () => {
                   <Box component="img" src={prajakeeyaLogo} alt="logo" sx={{ height: 32 }} />
                   <Typography sx={{
                     fontFamily: FF, fontWeight: 900, fontSize: '1.1rem',
-                    background: isDark ? '#FFDB00' : '#8A6500',
+                    background: isDark ? '#B6E0E4' : '#155E68',
                     backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                   }}>
                     {t('userDashboard.frame.brandName', { defaultValue: 'Prajaakeeya' })}
@@ -834,7 +834,7 @@ const UserDashboardPage = () => {
               borderRadius: 2,
               borderColor: GOLDD,
               color: textPrimary,
-              '&:hover': { borderColor: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+              '&:hover': { borderColor: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
             }}
           >
             {t('userDashboard.framePrompt.download', { defaultValue: 'Download' })}
@@ -850,9 +850,9 @@ const UserDashboardPage = () => {
               textTransform: 'none',
               borderRadius: 2,
               color: '#fff',
-              background: `linear-gradient(135deg, ${BRAND.red} 0%, ${BRAND.yellow} 100%)`,
-              boxShadow: '0 10px 24px rgba(200,24,10,0.22)',
-              '&:hover': { background: `linear-gradient(135deg, ${BRAND.red2} 0%, #ffbe1a 100%)` },
+              background: `linear-gradient(135deg, ${BRAND.deepTeal} 0%, ${BRAND.teal} 100%)`,
+              boxShadow: '0 10px 24px rgba(22, 93, 104,0.22)',
+              '&:hover': { background: `linear-gradient(135deg, ${BRAND.teal} 0%, #246C78 100%)` },
             }}
           >
             {t('userDashboard.framePrompt.share', { defaultValue: 'Share Now' })}

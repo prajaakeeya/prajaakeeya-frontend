@@ -9,7 +9,7 @@ import {
 } from '@mui/icons-material';
 import { DarkModeRounded, LightModeRounded } from '@mui/icons-material';
 import { motion } from 'framer-motion';
-import prajakeeyaLogo from '../assets/images/prajakeeya.webp';
+import prajakeeyaLogo from '../assets/images/hand-globe.jpg';
 import { BRAND } from '../theme';
 import useThemeStore from '../store/useThemeStore';
 import LanguageSelector from '../components/LanguageSelector';
@@ -136,8 +136,8 @@ export default function ChildSafetyPage() {
         ? 'linear-gradient(160deg,#303A48 0%,#252D39 100%)'
         : 'linear-gradient(160deg,#FFFFFF 0%,#FFF8F0 100%)';
     const cardShadow = isDark
-        ? '0 8px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(200,24,10,0.2)'
-        : '0 8px 40px rgba(0,0,0,0.08), 0 0 0 1px rgba(200,24,10,0.1)';
+        ? '0 8px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(22, 93, 104,0.2)'
+        : '0 8px 40px rgba(0,0,0,0.08), 0 0 0 1px rgba(22, 93, 104,0.1)';
     const headerBg = isDark
         ? 'rgba(37,45,57,0.92)'
         : 'rgba(243,240,235,0.92)';
@@ -149,16 +149,16 @@ export default function ChildSafetyPage() {
 
             {/* Top accent stripe */}
             <Box sx={{ position: 'fixed', top: 0, left: 0, right: 0, height: 4, zIndex: 500, display: 'flex' }}>
-                <Box sx={{ flex: 1, background: BRAND.red }} />
-                <Box sx={{ flex: 1, background: BRAND.yellow }} />
-                <Box sx={{ flex: 1, background: BRAND.red2 }} />
+                <Box sx={{ flex: 1, background: BRAND.deepTeal }} />
+                <Box sx={{ flex: 1, background: BRAND.lightTeal }} />
+                <Box sx={{ flex: 1, background: BRAND.teal }} />
             </Box>
 
             {/* Bottom accent stripe */}
             <Box sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, height: 3, zIndex: 500, display: 'flex', opacity: 0.5 }}>
-                <Box sx={{ flex: 1, background: BRAND.red }} />
-                <Box sx={{ flex: 1, background: BRAND.yellow }} />
-                <Box sx={{ flex: 1, background: BRAND.red2 }} />
+                <Box sx={{ flex: 1, background: BRAND.deepTeal }} />
+                <Box sx={{ flex: 1, background: BRAND.lightTeal }} />
+                <Box sx={{ flex: 1, background: BRAND.teal }} />
             </Box>
 
             {/* Sticky header */}
@@ -179,7 +179,7 @@ export default function ChildSafetyPage() {
                 >
                     <Box sx={{
                         width: isMobile ? 40 : 48, height: isMobile ? 40 : 48, borderRadius: '12px',
-                        background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red2} 180deg 270deg, ${BRAND.yellow2} 270deg 360deg)`,
+                        background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.teal} 180deg 270deg, ${BRAND.paleTeal} 270deg 360deg)`,
                         padding: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                     }}>
                         <Box sx={{
@@ -194,7 +194,7 @@ export default function ChildSafetyPage() {
                         <Typography sx={{
                             fontFamily: '"Baloo 2", cursive', fontSize: isMobile ? '1.15rem' : '1.45rem',
                             fontWeight: 900, lineHeight: 1.1,
-                            background: isDark ? "#FFDB00" : "#8A6500",
+                            background: isDark ? "#B6E0E4" : "#155E68",
                             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                         }}>
                             Prajaakeeya
@@ -209,7 +209,7 @@ export default function ChildSafetyPage() {
                         sx={{
                             minWidth: 38, width: 38, height: 38, p: 0, borderRadius: '50%',
                             bgcolor: isDark ? 'rgba(255,255,255,0.08)' : '#FFFFFF',
-                            color: isDark ? BRAND.yellow : '#111827',
+                            color: isDark ? BRAND.lightTeal : '#111827',
                             border: `1px solid ${isDark ? 'rgba(255,255,255,0.14)' : 'rgba(17,24,39,0.12)'}`,
                             boxShadow: isDark ? '0 2px 8px rgba(0,0,0,0.35)' : '0 2px 8px rgba(17,24,39,0.12)',
                             '&:hover': { bgcolor: isDark ? 'rgba(255,255,255,0.14)' : '#f5f5f5' },
@@ -222,9 +222,9 @@ export default function ChildSafetyPage() {
                         size="small"
                         sx={{
                             px: 1.75, py: 0.5, fontSize: '0.78rem', fontWeight: 700, borderRadius: 50,
-                            bgcolor: BRAND.yellow, color: BRAND.black, textTransform: 'none',
+                            bgcolor: BRAND.lightTeal, color: BRAND.black, textTransform: 'none',
                             boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
-                            '&:hover': { bgcolor: '#d99000' },
+                            '&:hover': { bgcolor: '#82C0C7' },
                         }}
                     />
                 </Box>
@@ -244,27 +244,27 @@ export default function ChildSafetyPage() {
                 }}>
                     <Box sx={{
                         height: 4,
-                        background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red2} 180deg 270deg, ${BRAND.yellow2} 270deg 360deg)`,
+                        background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.teal} 180deg 270deg, ${BRAND.paleTeal} 270deg 360deg)`,
                     }} />
 
                     <Box sx={{
                         position: 'absolute', top: -60, right: -60, width: 240, height: 240,
                         borderRadius: '50%', pointerEvents: 'none',
-                        background: `radial-gradient(circle, ${BRAND.red}22 0%, transparent 70%)`,
+                        background: `radial-gradient(circle, ${BRAND.deepTeal}22 0%, transparent 70%)`,
                     }} />
                     <Box sx={{
                         position: 'absolute', bottom: -40, left: -40, width: 180, height: 180,
                         borderRadius: '50%', pointerEvents: 'none',
-                        background: `radial-gradient(circle, ${BRAND.yellow}18 0%, transparent 70%)`,
+                        background: `radial-gradient(circle, ${BRAND.lightTeal}18 0%, transparent 70%)`,
                     }} />
 
                     <Box sx={{ px: isMobile ? 2.5 : 5, py: isMobile ? 3 : 4, position: 'relative' }}>
                         <Box sx={{
                             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                             width: 52, height: 52, borderRadius: '14px', mb: 2,
-                            background: `linear-gradient(135deg, ${BRAND.red}33, ${BRAND.yellow}22)`,
-                            border: `1px solid ${isDark ? 'rgba(245,168,0,0.25)' : 'rgba(200,24,10,0.18)'}`,
-                            color: isDark ? BRAND.yellow : BRAND.red,
+                            background: `linear-gradient(135deg, ${BRAND.deepTeal}33, ${BRAND.teal}22)`,
+                            border: `1px solid ${isDark ? 'rgba(169, 212, 216,0.25)' : 'rgba(22, 93, 104,0.18)'}`,
+                            color: isDark ? BRAND.lightTeal : BRAND.deepTeal,
                         }}>
                             <ShieldOutlined sx={{ fontSize: 26 }} />
                         </Box>
@@ -272,7 +272,7 @@ export default function ChildSafetyPage() {
                         <Typography variant="h3" sx={{
                             fontFamily: '"Baloo 2", cursive', fontWeight: 900,
                             fontSize: isMobile ? '1.85rem' : '2.4rem', lineHeight: 1.15,
-                            background: isDark ? "#FF9188" : BRAND.red2,
+                            background: isDark ? "#B6E0E4" : BRAND.teal,
                             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                             mb: 0.5,
                         }}>
@@ -289,7 +289,7 @@ export default function ChildSafetyPage() {
 
                         <Typography sx={{
                             fontSize: '0.875rem',
-                            color: isDark ? BRAND.yellow : BRAND.red,
+                            color: isDark ? BRAND.lightTeal : BRAND.deepTeal,
                             fontWeight: 600, mb: 2,
                         }}>
                             Effective Date: March 28, 2026
@@ -315,22 +315,22 @@ export default function ChildSafetyPage() {
                             display: 'flex', alignItems: 'center', gap: 1.5,
                             px: isMobile ? 2.5 : 4, py: 1.75,
                             background: isDark
-                                ? 'linear-gradient(135deg, rgba(200,24,10,0.18), rgba(245,168,0,0.1))'
-                                : 'linear-gradient(135deg, rgba(200,24,10,0.07), rgba(245,168,0,0.05))',
-                            borderBottom: `1px solid ${isDark ? 'rgba(245,168,0,0.15)' : 'rgba(200,24,10,0.1)'}`,
+                                ? 'linear-gradient(135deg, rgba(22, 93, 104,0.18), rgba(169, 212, 216,0.1))'
+                                : 'linear-gradient(135deg, rgba(22, 93, 104,0.07), rgba(169, 212, 216,0.05))',
+                            borderBottom: `1px solid ${isDark ? 'rgba(169, 212, 216,0.15)' : 'rgba(22, 93, 104,0.1)'}`,
                         }}>
                             <Box sx={{
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 width: 38, height: 38, borderRadius: '10px', flexShrink: 0,
-                                background: isDark ? 'rgba(245,168,0,0.12)' : 'rgba(200,24,10,0.08)',
-                                color: isDark ? BRAND.yellow : BRAND.red,
+                                background: isDark ? 'rgba(169, 212, 216,0.12)' : 'rgba(22, 93, 104,0.08)',
+                                color: isDark ? BRAND.lightTeal : BRAND.deepTeal,
                                 '& svg': { fontSize: '1.25rem' },
                             }}>
                                 {section.icon}
                             </Box>
                             <Typography sx={{
                                 fontWeight: 800, fontSize: isMobile ? '0.97rem' : '1.05rem',
-                                color: isDark ? BRAND.yellow : BRAND.red, letterSpacing: '0.2px',
+                                color: isDark ? BRAND.lightTeal : BRAND.deepTeal, letterSpacing: '0.2px',
                             }}>
                                 {section.title}
                             </Typography>
@@ -352,8 +352,8 @@ export default function ChildSafetyPage() {
                                                     component="span"
                                                     sx={{
                                                         mt: '7px', flexShrink: 0, width: 7, height: 7, borderRadius: '50%',
-                                                        background: `linear-gradient(135deg, ${BRAND.red}, ${BRAND.yellow})`,
-                                                        boxShadow: `0 0 6px ${BRAND.yellow}55`,
+                                                        background: `linear-gradient(135deg, ${BRAND.deepTeal}, ${BRAND.teal})`,
+                                                        boxShadow: `0 0 6px ${BRAND.lightTeal}55`,
                                                     }}
                                                 />
                                                 <Typography sx={{

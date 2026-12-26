@@ -32,7 +32,7 @@ import { DarkModeRounded, LightModeRounded } from "@mui/icons-material";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import prajakeeyaLogo from "../assets/images/prajakeeya.webp";
+import prajakeeyaLogo from "../assets/images/hand-globe.jpg";
 import { BRAND } from "../theme";
 import useThemeStore from "../store/useThemeStore";
 import LanguageSelector from "../components/LanguageSelector";
@@ -316,8 +316,8 @@ function BulletList({
                 width: 7,
                 height: 7,
                 borderRadius: "50%",
-                background: `linear-gradient(135deg, ${BRAND.red}, ${BRAND.yellow})`,
-                boxShadow: `0 0 6px ${BRAND.yellow}55`,
+                background: `linear-gradient(135deg, ${BRAND.deepTeal}, ${BRAND.teal})`,
+                boxShadow: `0 0 6px ${BRAND.lightTeal}55`,
               }}
             />
             <Typography
@@ -356,7 +356,7 @@ function BulletList({
                       width: 5,
                       height: 5,
                       borderRadius: "50%",
-                      background: isDark ? "rgba(245,168,0,0.6)" : BRAND.yellow,
+                      background: isDark ? "rgba(169, 212, 216,0.6)" : BRAND.lightTeal,
                     }}
                   />
                   <Typography
@@ -385,23 +385,23 @@ function BulletList({
 export default function PrivacyPolicyPage() {
   const theme = useTheme();
   const themeIsDark = theme.palette.mode === "dark";
-  const isDark = false; // Keep the policy readable on its white background.
+  const isDark = themeIsDark;
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const toggleTheme = useThemeStore((s) => s.toggleTheme);
   const { i18n, t } = useTranslation();
   const navigate = useNavigate();
 
   // theme-derived tokens
-  const pageBg = "#FFFFFF";
+  const pageBg = isDark ? 'linear-gradient(160deg,#303A48 0%,#203643 50%,#252D39 100%)' : '#EAF3F4';
   const cardBg = isDark
-    ? "linear-gradient(160deg,#1C1212 0%,#150E0E 100%)"
+    ? "linear-gradient(160deg,#303D49 0%,#263742 100%)"
     : "linear-gradient(160deg,#FFFFFF 0%,#FFF8F0 100%)";
   const cardShadow = isDark
-    ? "0 8px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(200,24,10,0.2)"
-    : "0 8px 40px rgba(0,0,0,0.08), 0 0 0 1px rgba(200,24,10,0.1)";
-  const headerBg = isDark ? "rgba(10,8,8,0.85)" : "rgba(243,240,235,0.92)";
+    ? "0 8px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(22, 93, 104,0.2)"
+    : "0 8px 40px rgba(0,0,0,0.08), 0 0 0 1px rgba(22, 93, 104,0.1)";
+  const headerBg = isDark ? "rgba(32,49,59,0.92)" : "rgba(243,240,235,0.92)";
   const bodyText = isDark ? "rgba(255,255,255,0.75)" : "rgba(17,24,39,0.78)";
-  const dimText = isDark ? "rgba(255,255,255,0.4)" : "rgba(17,24,39,0.5)";
+  const dimText = isDark ? "rgba(255,255,255,0.72)" : "rgba(17,24,39,0.7)";
 
   // Build sections from translations (re-computed when language changes)
   const sections = useMemo(() => buildSections(t), [t]);
@@ -427,9 +427,9 @@ export default function PrivacyPolicyPage() {
           display: "flex",
         }}
       >
-        <Box sx={{ flex: 1, background: BRAND.red }} />
-        <Box sx={{ flex: 1, background: BRAND.yellow }} />
-        <Box sx={{ flex: 1, background: BRAND.red2 }} />
+        <Box sx={{ flex: 1, background: BRAND.deepTeal }} />
+        <Box sx={{ flex: 1, background: BRAND.lightTeal }} />
+        <Box sx={{ flex: 1, background: BRAND.teal }} />
       </Box>
 
       {/* ── Bottom accent stripe ── */}
@@ -445,9 +445,9 @@ export default function PrivacyPolicyPage() {
           opacity: 0.5,
         }}
       >
-        <Box sx={{ flex: 1, background: BRAND.red }} />
-        <Box sx={{ flex: 1, background: BRAND.yellow }} />
-        <Box sx={{ flex: 1, background: BRAND.red2 }} />
+        <Box sx={{ flex: 1, background: BRAND.deepTeal }} />
+        <Box sx={{ flex: 1, background: BRAND.lightTeal }} />
+        <Box sx={{ flex: 1, background: BRAND.teal }} />
       </Box>
 
       {/* ── Sticky header ── */}
@@ -485,7 +485,7 @@ export default function PrivacyPolicyPage() {
               width: isMobile ? 40 : 48,
               height: isMobile ? 40 : 48,
               borderRadius: "12px",
-              background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red2} 180deg 270deg, ${BRAND.yellow2} 270deg 360deg)`,
+              background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.teal} 180deg 270deg, ${BRAND.paleTeal} 270deg 360deg)`,
               padding: "2px",
               display: "flex",
               alignItems: "center",
@@ -524,7 +524,7 @@ export default function PrivacyPolicyPage() {
                 fontSize: isMobile ? "1.15rem" : "1.45rem",
                 fontWeight: 900,
                 lineHeight: 1.1,
-                background: isDark ? "#FFDB00" : "#8A6500",
+                background: isDark ? "#B6E0E4" : "#155E68",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
@@ -558,7 +558,7 @@ export default function PrivacyPolicyPage() {
               p: 0,
               borderRadius: "50%",
               bgcolor: isDark ? "rgba(255,255,255,0.08)" : "#FFFFFF",
-              color: isDark ? BRAND.yellow : "#111827",
+              color: isDark ? BRAND.lightTeal : "#111827",
               border: `1px solid ${isDark ? "rgba(255,255,255,0.14)" : "rgba(17,24,39,0.12)"}`,
               boxShadow: isDark
                 ? "0 2px 8px rgba(0,0,0,0.35)"
@@ -583,11 +583,11 @@ export default function PrivacyPolicyPage() {
               fontSize: "0.78rem",
               fontWeight: 700,
               borderRadius: 50,
-              bgcolor: BRAND.yellow,
+              bgcolor: BRAND.lightTeal,
               color: BRAND.black,
               textTransform: "none",
               boxShadow: "0 2px 8px rgba(0,0,0,0.25)",
-              "&:hover": { bgcolor: "#d99000" },
+              "&:hover": { bgcolor: "#82C0C7" },
             }}
           />
         </Box>
@@ -620,7 +620,7 @@ export default function PrivacyPolicyPage() {
           <Box
             sx={{
               height: 4,
-              background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red2} 180deg 270deg, ${BRAND.yellow2} 270deg 360deg)`,
+              background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.teal} 180deg 270deg, ${BRAND.paleTeal} 270deg 360deg)`,
             }}
           />
 
@@ -634,7 +634,7 @@ export default function PrivacyPolicyPage() {
               height: 240,
               borderRadius: "50%",
               pointerEvents: "none",
-              background: `radial-gradient(circle, ${BRAND.red}22 0%, transparent 70%)`,
+              background: `radial-gradient(circle, ${BRAND.deepTeal}22 0%, transparent 70%)`,
             }}
           />
           <Box
@@ -646,7 +646,7 @@ export default function PrivacyPolicyPage() {
               height: 180,
               borderRadius: "50%",
               pointerEvents: "none",
-              background: `radial-gradient(circle, ${BRAND.yellow}18 0%, transparent 70%)`,
+              background: `radial-gradient(circle, ${BRAND.lightTeal}18 0%, transparent 70%)`,
             }}
           />
 
@@ -667,9 +667,9 @@ export default function PrivacyPolicyPage() {
                 height: 52,
                 borderRadius: "14px",
                 mb: 2,
-                background: `linear-gradient(135deg, ${BRAND.red}33, ${BRAND.yellow}22)`,
-                border: `1px solid ${isDark ? "rgba(245,168,0,0.25)" : "rgba(200,24,10,0.18)"}`,
-                color: isDark ? BRAND.yellow : BRAND.red,
+                background: `linear-gradient(135deg, ${BRAND.deepTeal}33, ${BRAND.teal}22)`,
+                border: `1px solid ${isDark ? "rgba(169, 212, 216,0.25)" : "rgba(22, 93, 104,0.18)"}`,
+                color: isDark ? BRAND.lightTeal : BRAND.deepTeal,
               }}
             >
               <LockOutlined sx={{ fontSize: 26 }} />
@@ -682,7 +682,7 @@ export default function PrivacyPolicyPage() {
                 fontWeight: 900,
                 fontSize: isMobile ? "1.85rem" : "2.4rem",
                 lineHeight: 1.15,
-                background: `${BRAND.red2}`,
+                background: isDark ? BRAND.paleTeal : BRAND.deepTeal,
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 mb: 0.5,
@@ -705,7 +705,7 @@ export default function PrivacyPolicyPage() {
             <Typography
               sx={{
                 fontSize: "0.875rem",
-                color: isDark ? BRAND.yellow : BRAND.red,
+                color: isDark ? BRAND.lightTeal : BRAND.deepTeal,
                 fontWeight: 600,
                 mb: 2,
               }}
@@ -755,9 +755,9 @@ export default function PrivacyPolicyPage() {
                 px: isMobile ? 2.5 : 4,
                 py: 1.75,
                 background: isDark
-                  ? "linear-gradient(135deg, rgba(200,24,10,0.18), rgba(245,168,0,0.1))"
-                  : "linear-gradient(135deg, rgba(200,24,10,0.07), rgba(245,168,0,0.05))",
-                borderBottom: `1px solid ${isDark ? "rgba(245,168,0,0.15)" : "rgba(200,24,10,0.1)"}`,
+                  ? "linear-gradient(135deg, rgba(22, 93, 104,0.18), rgba(169, 212, 216,0.1))"
+                  : "linear-gradient(135deg, rgba(22, 93, 104,0.07), rgba(169, 212, 216,0.05))",
+                borderBottom: `1px solid ${isDark ? "rgba(169, 212, 216,0.15)" : "rgba(22, 93, 104,0.1)"}`,
               }}
             >
               <Box
@@ -770,9 +770,9 @@ export default function PrivacyPolicyPage() {
                   borderRadius: "10px",
                   flexShrink: 0,
                   background: isDark
-                    ? "rgba(245,168,0,0.12)"
-                    : "rgba(200,24,10,0.08)",
-                  color: isDark ? BRAND.yellow : BRAND.red,
+                    ? "rgba(169, 212, 216,0.12)"
+                    : "rgba(22, 93, 104,0.08)",
+                  color: isDark ? BRAND.lightTeal : BRAND.deepTeal,
                   "& svg": { fontSize: "1.25rem" },
                 }}
               >
@@ -782,7 +782,7 @@ export default function PrivacyPolicyPage() {
                 sx={{
                   fontWeight: 800,
                   fontSize: isMobile ? "0.97rem" : "1.05rem",
-                  color: isDark ? BRAND.yellow : BRAND.red,
+                  color: isDark ? BRAND.lightTeal : BRAND.deepTeal,
                   letterSpacing: "0.2px",
                 }}
               >
@@ -835,9 +835,9 @@ export default function PrivacyPolicyPage() {
                             borderRadius: "8px",
                             flexShrink: 0,
                             background: isDark
-                              ? "rgba(245,168,0,0.1)"
-                              : "rgba(200,24,10,0.07)",
-                            color: isDark ? BRAND.yellow : BRAND.red,
+                              ? "rgba(169, 212, 216,0.1)"
+                              : "rgba(22, 93, 104,0.07)",
+                            color: isDark ? BRAND.lightTeal : BRAND.deepTeal,
                             "& svg": { fontSize: "1rem" },
                           }}
                         >

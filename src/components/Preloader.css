@@ -29,9 +29,9 @@
   height: 4px;
   display: flex;
 }
-.pl-bar-top span:nth-child(1) { flex: 1; background: #C8180A; }
-.pl-bar-top span:nth-child(2) { flex: 1; background: #F5A800; }
-.pl-bar-top span:nth-child(3) { flex: 1; background: #E02010; }
+.pl-bar-top span:nth-child(1) { flex: 1; background: #4B7F86; }
+.pl-bar-top span:nth-child(2) { flex: 1; background: #79B7BC; }
+.pl-bar-top span:nth-child(3) { flex: 1; background: #B77D70; }
 
 /* ── Ambient glow ── */
 .pl-bg-glow {
@@ -39,8 +39,8 @@
   width: 560px; height: 560px;
   border-radius: 50%;
   background: radial-gradient(circle,
-    rgba(245,168,0,0.10) 0%,
-    rgba(200,24,10,0.05) 45%,
+    rgba(116, 187, 193,0.10) 0%,
+    rgba(75, 127, 134,0.05) 45%,
     transparent 70%);
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
@@ -74,7 +74,7 @@
   left: 0; right: 0;
   height: 2px;
   top: -2px;
-  background: linear-gradient(90deg, transparent, rgba(245,168,0,0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(116, 187, 193,0.3), transparent);
   animation: plScan 3s 0.5s ease-in-out infinite;
   pointer-events: none;
 }
@@ -114,26 +114,18 @@
   animation: plLogoIn 0.9s 3.0s cubic-bezier(0.34,1.56,0.64,1) both;
 }
 .pl-logo-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(#E02010 0deg 120deg, #FF7A00 120deg 240deg, #FFCB00 240deg 360deg);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-  animation: plLogoSpin 4.8s linear infinite;
-  box-shadow: 0 0 18px rgba(245,168,0,0.22);
+  display: none;
 }
 .pl-logo-inner {
   position: relative;
-  width: 94px; height: 94px;
+  width: 140px; height: 140px;
   border-radius: 20px;
   background: #0A0808;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 10px 24px rgba(0,0,0,0.45);
 }
 .pl-logo-img {
-  width: 86px; height: 86px;
+  width: 132px; height: 132px;
   border-radius: 16px;
   object-fit: contain;
   display: block;
@@ -207,8 +199,8 @@
   position: absolute;
   left: -4%; top: 50%;
   width: 0%; height: 5px;
-  background: linear-gradient(90deg, #C8180A, #E02010);
-  box-shadow: 0 0 10px rgba(200,24,10,0.7);
+  background: linear-gradient(90deg, #4B7F86, #B77D70);
+  box-shadow: 0 0 10px rgba(75, 127, 134,0.7);
   animation: plStrike 0.7s 1.0s ease forwards;
 }
 @keyframes plStrike {
@@ -230,7 +222,7 @@
   font-size: 10px; font-weight: 700;
   letter-spacing: 2px; text-transform: uppercase;
   color: #ffffff;
-  background: linear-gradient(90deg, #C8180A, #F5A800);
+  background: linear-gradient(90deg, #4B7F86, #79B7BC);
   padding: 3px 14px; border-radius: 20px;
   margin-bottom: 10px;
 }
@@ -240,15 +232,15 @@
   font-size: clamp(42px, 9vw, 82px);
   font-weight: 900;
   letter-spacing: 3px; line-height: 1;
-  background: #FFDB00;
+  background: #DCF3F4;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   animation: plGlowPulse 3s 3.9s ease-in-out infinite;
 }
 @keyframes plGlowPulse {
-  0%,100% { filter: drop-shadow(0 0 10px rgba(245,168,0,0.3)); }
-  50%      { filter: drop-shadow(0 0 24px rgba(245,168,0,0.7)) drop-shadow(0 0 48px rgba(200,24,10,0.3)); }
+  0%,100% { filter: drop-shadow(0 0 10px rgba(116, 187, 193,0.3)); }
+  50%      { filter: drop-shadow(0 0 24px rgba(116, 187, 193,0.7)) drop-shadow(0 0 48px rgba(75, 127, 134,0.3)); }
 }
 
 .pl-new-kannada {
@@ -281,18 +273,18 @@
 }
 .pl-div-line-l {
   width: 48px; height: 1.5px;
-  background: linear-gradient(90deg, transparent, #C8180A);
+  background: linear-gradient(90deg, transparent, #4B7F86);
 }
 .pl-div-dot {
   width: 24px; height: 24px; border-radius: 50%;
-  background: linear-gradient(135deg, #C8180A, #F5A800);
+  background: linear-gradient(135deg, #4B7F86, #79B7BC);
   display: flex; align-items: center; justify-content: center;
   font-size: 12px;
-  box-shadow: 0 0 10px rgba(245,168,0,0.4);
+  box-shadow: 0 0 10px rgba(116, 187, 193,0.4);
 }
 .pl-div-line-r {
   width: 48px; height: 1.5px;
-  background: linear-gradient(90deg, #F5A800, transparent);
+  background: linear-gradient(90deg, #79B7BC, transparent);
 }
 
 .pl-art-row {
@@ -305,7 +297,7 @@
   font-family: 'Baloo 2', cursive;
   font-size: clamp(18px, 3vw, 26px);
   font-weight: 900;
-  background: #FFDB00;
+  background: #DCF3F4;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -318,7 +310,7 @@
   text-transform: uppercase;
 }
 .pl-art-sep {
-  color: rgba(245,168,0,0.4);
+  color: rgba(116, 187, 193,0.4);
   font-size: 20px; line-height: 1;
 }
 
@@ -339,9 +331,9 @@
 }
 .pl-progress-fill {
   height: 100%; width: 0%;
-  background: linear-gradient(90deg, #C8180A, #F5A800, #FFCB00);
+  background: linear-gradient(90deg, #4B7F86, #79B7BC, #A9D4D7);
   border-radius: 2px;
-  box-shadow: 0 0 10px rgba(245,168,0,0.5);
+  box-shadow: 0 0 10px rgba(116, 187, 193,0.5);
   animation: plProgressFill 4.6s 0.4s cubic-bezier(0.4,0,0.2,1) forwards;
 }
 @keyframes plProgressFill {
@@ -380,6 +372,8 @@
   bottom: 0; left: 0; right: 0;
   height: 3px; display: flex; opacity: 0.4;
 }
-.pl-bar-bottom span:nth-child(1) { flex: 1; background: #C8180A; }
-.pl-bar-bottom span:nth-child(2) { flex: 1; background: #F5A800; }
-.pl-bar-bottom span:nth-child(3) { flex: 1; background: #E02010; }
+.pl-bar-bottom span:nth-child(1) { flex: 1; background: #4B7F86; }
+.pl-bar-bottom span:nth-child(2) { flex: 1; background: #79B7BC; }
+.pl-bar-bottom span:nth-child(3) { flex: 1; background: #B77D70; }
+
+.pl-bar-top, .pl-bar-bottom, .pl-tagline-divider { display: none; }

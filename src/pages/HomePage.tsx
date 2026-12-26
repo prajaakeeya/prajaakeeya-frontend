@@ -6,16 +6,16 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@mui/material';
 import useThemeStore from '../store/useThemeStore';
 import LanguageSelector from '../components/LanguageSelector';
-import prajakeeyaLogo from '../assets/images/prajakeeya.webp';
+import prajakeeyaLogo from '../assets/images/hand-globe.jpg';
 import unlockImg from '../assets/images/unlock.png';
 
 /* ═══════════════ ICONS ═══════════════ */
 
 const LockIcon = ({ isDark: _isDark }: { isDark: boolean }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style={{ animation: 'lockBlink 1s ease-in-out infinite' }}>
-    <rect x="5" y="11" width="14" height="10" rx="2.5" stroke="rgb(255,0,0)" strokeWidth="1.8" />
-    <path d="M8 11V8a4 4 0 118 0v3" stroke="rgb(255,0,0)" strokeWidth="1.8" strokeLinecap="round" />
-    <circle cx="12" cy="16.5" r="1.5" fill="rgb(255,0,0)" />
+    <rect x="5" y="11" width="14" height="10" rx="2.5" stroke="rgb(89,170,183)" strokeWidth="1.8" />
+    <path d="M8 11V8a4 4 0 118 0v3" stroke="rgb(89,170,183)" strokeWidth="1.8" strokeLinecap="round" />
+    <circle cx="12" cy="16.5" r="1.5" fill="rgb(89,170,183)" />
   </svg>
 );
 
@@ -38,8 +38,8 @@ const ArrowIcon = () => (
 const RedLight: React.FC<{ size?: number }> = ({ size = 40 }) => (
   <div style={{
     width: size, height: size, borderRadius: '50%', flexShrink: 0,
-    background: 'linear-gradient(135deg, rgb(224, 32, 16) 0%, rgb(255, 203, 0) 45%, rgb(245, 168, 0) 100%)',
-    boxShadow: `0 0 ${size * .4}px ${size * .12}px rgba(245,168,0,.5), 0 0 ${size * .8}px ${size * .25}px rgba(245,168,0,.18), inset 0 -3px 6px rgba(0,0,0,.35), inset 0 2px 4px rgba(255,255,255,.2)`,
+    background: 'linear-gradient(135deg, rgb(68,125,141) 0%, rgb(154,209,216) 45%, rgb(80,149,165) 100%)',
+    boxShadow: `0 0 ${size * .4}px ${size * .12}px rgba(80,149,165,.5), 0 0 ${size * .8}px ${size * .25}px rgba(80,149,165,.18), inset 0 -3px 6px rgba(0,0,0,.35), inset 0 2px 4px rgba(255,255,255,.2)`,
     position: 'relative',
     animation: 'redPulse 2.5s ease-in-out infinite',
   }}>
@@ -58,20 +58,20 @@ const AnimatedCrown = () => (
     <div className="sparkle s3" /><div className="sparkle s4" />
     <div className="crown-glow" />
     <svg className="crown-svg" width="40" height="40" viewBox="0 0 48 48" fill="none">
-      <path d="M6 35L10 13l10 10L24 6l4 17 10-10 4 22H6z" fill="url(#crG)" stroke="#B8860B" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M6 35L10 13l10 10L24 6l4 17 10-10 4 22H6z" fill="url(#crG)" stroke="#315F71" strokeWidth="1.2" strokeLinejoin="round" />
       <rect x="6" y="35" width="36" height="5.5" rx="2.5" fill="url(#crBand)" />
-      <circle cx="14" cy="37.8" r="1.8" fill="#E11D48" />
+      <circle cx="14" cy="37.8" r="1.8" fill="#689AA9" />
       <circle cx="24" cy="37.8" r="2" fill="#2563EB" />
       <circle cx="34" cy="37.8" r="1.8" fill="#059669" />
-      <circle cx="24" cy="6" r="2.2" fill="#FFD700" stroke="#DAA520" strokeWidth=".8" />
-      <circle cx="10" cy="13" r="1.6" fill="#FFD700" stroke="#DAA520" strokeWidth=".6" />
-      <circle cx="38" cy="13" r="1.6" fill="#FFD700" stroke="#DAA520" strokeWidth=".6" />
+      <circle cx="24" cy="6" r="2.2" fill="#A8D6DD" stroke="#4E8794" strokeWidth=".8" />
+      <circle cx="10" cy="13" r="1.6" fill="#A8D6DD" stroke="#4E8794" strokeWidth=".6" />
+      <circle cx="38" cy="13" r="1.6" fill="#A8D6DD" stroke="#4E8794" strokeWidth=".6" />
       <defs>
         <linearGradient id="crG" x1="24" y1="6" x2="24" y2="35">
-          <stop stopColor="#FFE566" /><stop offset=".5" stopColor="#FFD700" /><stop offset="1" stopColor="#FF9500" />
+          <stop stopColor="#C4E9E9" /><stop offset=".5" stopColor="#A8D6DD" /><stop offset="1" stopColor="#4F9AA9" />
         </linearGradient>
         <linearGradient id="crBand" x1="6" y1="35" x2="42" y2="40">
-          <stop stopColor="#DAA520" /><stop offset=".5" stopColor="#FFD700" /><stop offset="1" stopColor="#B8860B" />
+          <stop stopColor="#4E8794" /><stop offset=".5" stopColor="#A8D6DD" /><stop offset="1" stopColor="#315F71" />
         </linearGradient>
       </defs>
     </svg>
@@ -95,27 +95,27 @@ const CSS = `
   .anim-fade.on{opacity:1}
 
   @keyframes redPulse{
-    0%,100%{box-shadow:0 0 15px 5px rgba(245,168,0,.45),0 0 30px 10px rgba(245,168,0,.15),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 4px rgba(255,255,255,.2)}
-    50%{box-shadow:0 0 22px 8px rgba(245,168,0,.6),0 0 50px 18px rgba(245,168,0,.2),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 4px rgba(255,255,255,.2)}
+    0%,100%{box-shadow:0 0 15px 5px rgba(80,149,165,.45),0 0 30px 10px rgba(80,149,165,.15),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 4px rgba(255,255,255,.2)}
+    50%{box-shadow:0 0 22px 8px rgba(80,149,165,.6),0 0 50px 18px rgba(80,149,165,.2),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 4px rgba(255,255,255,.2)}
   }
 
   .stripe-red{
     position:absolute;top:0;left:0;bottom:0;width:4px;
-    background:linear-gradient(180deg,#EF4444,#7F1D1D);
+    background:linear-gradient(180deg,#558EA0,#2B5E70);
     border-radius:22px 0 0 22px;
   }
 
   .crown-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px}
-  .crown-svg{position:relative;z-index:2;animation:crownFloat 3s ease-in-out infinite;filter:drop-shadow(0 4px 12px rgba(255,215,0,.35))}
+  .crown-svg{position:relative;z-index:2;animation:crownFloat 3s ease-in-out infinite;filter:drop-shadow(0 4px 12px rgba(89,170,183,.35))}
   @keyframes crownFloat{
     0%,100%{transform:translateY(0) rotate(0deg)}
     25%{transform:translateY(-6px) rotate(1.5deg)}
     50%{transform:translateY(-10px) rotate(0deg)}
     75%{transform:translateY(-6px) rotate(-1.5deg)}
   }
-  .crown-glow{position:absolute;inset:-8px;border-radius:50%;z-index:0;background:radial-gradient(circle,rgba(255,215,0,.15) 0%,transparent 70%);animation:glowP 3s ease-in-out infinite}
+  .crown-glow{position:absolute;inset:-8px;border-radius:50%;z-index:0;background:radial-gradient(circle,rgba(89,170,183,.15) 0%,transparent 70%);animation:glowP 3s ease-in-out infinite}
   @keyframes glowP{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
-  .sparkle{position:absolute;width:6px;height:6px;border-radius:50%;z-index:3;background:#FFD700;animation:sparkA 2.4s ease-in-out infinite}
+  .sparkle{position:absolute;width:6px;height:6px;border-radius:50%;z-index:3;background:#A8D6DD;animation:sparkA 2.4s ease-in-out infinite}
   .s1{top:6px;left:20px;animation-delay:0s}
   .s2{top:10px;right:14px;animation-delay:.6s;width:5px;height:5px}
   .s3{bottom:16px;left:10px;animation-delay:1.2s;width:4px;height:4px}
@@ -125,14 +125,14 @@ const CSS = `
   .shimmer{position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.035),transparent);animation:shimAnim 5s ease-in-out infinite;pointer-events:none}
   @keyframes shimAnim{0%{left:-120%}100%{left:200%}}
 
-  .leader-word{font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1.5;color:#FFD700;text-shadow:0 0 20px rgba(255,215,0,.35)}
+  .leader-word{font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1.5;color:#A8D6DD;text-shadow:0 0 20px rgba(89,170,183,.35)}
 
-  .pulse-dot{width:7px;height:7px;border-radius:50%;background:rgb(255,0,0);animation:dotP 2s ease infinite;display:inline-block}
+  .pulse-dot{width:7px;height:7px;border-radius:50%;background:rgb(89,170,183);animation:dotP 2s ease infinite;display:inline-block}
   @keyframes dotP{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
 
-  .enter-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#FFC247 0%,#F5A800 100%);border:none;border-radius:16px;padding:16px;cursor:pointer;font-size:15px;font-weight:700;color:#18202B;letter-spacing:.5px;font-family:'DM Sans',sans-serif;box-shadow:0 4px 24px rgba(200,80,10,.35);transition:transform .15s ease,box-shadow .15s ease}
-  .enter-btn:active{transform:scale(.97);box-shadow:0 2px 12px rgba(200,80,10,.2)}
-  .enter-btn:hover{background:linear-gradient(135deg,#FFD071 0%,#FFC247 100%);box-shadow:0 6px 32px rgba(200,80,10,.5)}
+  .enter-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#A0D8DC 0%,#6FB6C0 100%);border:none;border-radius:16px;padding:16px;cursor:pointer;font-size:15px;font-weight:700;color:#18202B;letter-spacing:.5px;font-family:'DM Sans',sans-serif;box-shadow:0 4px 24px rgba(44,105,121,.35);transition:transform .15s ease,box-shadow .15s ease}
+  .enter-btn:active{transform:scale(.97);box-shadow:0 2px 12px rgba(44,105,121,.2)}
+  .enter-btn:hover{background:linear-gradient(135deg,#B1E0E2 0%,#A0D8DC 100%);box-shadow:0 6px 32px rgba(44,105,121,.5)}
 `;
 
 /* ═══════════════ MAIN ═══════════════ */
@@ -164,34 +164,34 @@ const HomePage: React.FC = () => {
     position: 'relative',
     background: isDark
       ? 'linear-gradient(150deg,#303A48 0%,#2D3643 40%,#252D39 100%)'
-      : '#FFF5F5',
-    border: `1px solid ${isDark ? 'rgba(239,68,68,.18)' : 'rgba(239,68,68,.3)'}`,
+      : '#F3F8F9',
+    border: `1px solid ${isDark ? 'rgba(76,139,156,.18)' : 'rgba(76,139,156,.3)'}`,
     borderRadius: 22, padding: '20px 18px', overflow: 'hidden',
     transition: 'transform .2s ease',
   };
 
   const welcomeCardStyle: React.CSSProperties = {
     position: 'relative',
-    background: isDark ? 'linear-gradient(135deg, #303A48, #252D39)' : 'rgb(255,245,245)',
-    border: `1px solid ${isDark ? 'rgba(245,168,0,0.28)' : 'rgba(239,68,68,0.3)'}`,
+    background: isDark ? 'linear-gradient(135deg, #303A48, #252D39)' : 'rgb(245,250,251)',
+    border: `1px solid ${isDark ? 'rgba(80,149,165,0.28)' : 'rgba(76,139,156,0.3)'}`,
     borderRadius: 24, padding: '24px 22px', overflow: 'hidden',
     transition: 'transform .2s ease',
     animation: 'wGlow 3s ease-in-out infinite 2.4s',
-    boxShadow: isDark ? '0 8px 32px rgba(200,24,10,0.15), 0 0 0 0 rgba(245,168,0,0)' : 'none',
+    boxShadow: isDark ? '0 8px 32px rgba(44,105,121,0.15), 0 0 0 0 rgba(80,149,165,0)' : 'none',
   };
 
   const redTagStyle: React.CSSProperties = {
     fontSize: 9.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1,
-    color: isDark ? '#FCA5A5' : '#DC2626',
-    background: isDark ? 'rgba(239,68,68,.08)' : 'rgba(239,68,68,.06)',
-    border: `1px solid ${isDark ? 'rgba(239,68,68,.15)' : 'rgba(239,68,68,.25)'}`,
+    color: isDark ? '#BDDCE3' : '#397888',
+    background: isDark ? 'rgba(76,139,156,.08)' : 'rgba(76,139,156,.06)',
+    border: `1px solid ${isDark ? 'rgba(76,139,156,.15)' : 'rgba(76,139,156,.25)'}`,
     borderRadius: 6, padding: '3px 10px', display: 'inline-block',
   };
 
   const awakeBadgeStyle: React.CSSProperties = {
     display: 'inline-flex', alignItems: 'center', gap: 8,
     fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: 1.5,
-    color: isDark ? '#FFD700' : 'rgb(146, 24, 24)',
+    color: isDark ? '#A8D6DD' : 'rgb(40,92,108)',
     marginBottom: 18,
   };
 
@@ -203,15 +203,15 @@ const HomePage: React.FC = () => {
       padding: '72px 18px 0', maxWidth: 480, margin: '0 auto', overflowX: 'hidden',
     },
     noEntryHeader: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 0, position: 'relative' },
-    noEntryBadge: { fontSize: 22, fontWeight: 800, letterSpacing: isEn ? 3 : 0, lineHeight: 1.5, color: 'rgb(255,0,0)', textTransform: 'uppercase' },
+    noEntryBadge: { fontSize: 22, fontWeight: 800, letterSpacing: isEn ? 3 : 0, lineHeight: 1.5, color: isDark ? '#A8D6DD' : '#285C6C', textTransform: 'uppercase' },
     personRow: { display: 'flex', alignItems: 'flex-start', gap: 14, justifyContent: 'center' },
     personText: { flex: 1, minWidth: 0, textAlign: 'center' as const },
-    innerSep: { height: 1, margin: '8px 0', background: isDark ? 'linear-gradient(90deg,transparent,rgba(239,68,68,.15),transparent)' : 'linear-gradient(90deg,transparent,rgba(239,68,68,.2),transparent)' },
+    innerSep: { height: 1, margin: '8px 0', background: isDark ? 'linear-gradient(90deg,transparent,rgba(76,139,156,.15),transparent)' : 'linear-gradient(90deg,transparent,rgba(76,139,156,.2),transparent)' },
     redTitle: {
       fontFamily: "'Bebas Neue', sans-serif", fontSize: 20, letterSpacing: isEn ? 3 : 0, lineHeight: 1.5, margin: '0 0 2px',
       ...(isDark
-        ? { color: '#FFDB00' }
-        : { color: '#8A6500' }),
+        ? { color: '#B6E0E4' }
+        : { color: '#28596B' }),
     },
     quote: { fontSize: 17, color: isDark ? '#ffffff' : '#000000', lineHeight: 1.45, margin: '0 0 10px', textAlign: 'center' as const },
     tagRow: { display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' },
@@ -234,8 +234,8 @@ const HomePage: React.FC = () => {
       <style>{CSS}</style>
       <style>{`
         @keyframes wGlow{
-          0%,100%{box-shadow:0 8px 32px rgba(200,24,10,0.15),0 0 0 0 rgba(245,168,0,0)}
-          50%{box-shadow:0 8px 40px rgba(200,24,10,0.22),0 0 0 4px rgba(245,168,0,0.07)}
+          0%,100%{box-shadow:0 8px 32px rgba(44,105,121,0.15),0 0 0 0 rgba(80,149,165,0)}
+          50%{box-shadow:0 8px 40px rgba(44,105,121,0.22),0 0 0 4px rgba(80,149,165,0.07)}
         }
         @keyframes lockBlink{
           0%,100%{opacity:1}
@@ -260,7 +260,7 @@ const HomePage: React.FC = () => {
             sx={{
               minWidth: 40, width: 40, height: 40, p: 0, borderRadius: 50,
               bgcolor: isDark ? 'rgba(255,255,255,0.08)' : '#FFFFFF',
-              color: isDark ? '#F5A800' : '#111827',
+              color: isDark ? '#6FB6C0' : '#111827',
               border: `1px solid ${isDark ? 'rgba(255,255,255,0.14)' : 'rgba(17,24,39,0.12)'}`,
               boxShadow: isDark ? '0 2px 10px rgba(0,0,0,0.35)' : '0 2px 10px rgba(17,24,39,0.15)',
               '&:hover': { bgcolor: isDark ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.94)' },
@@ -273,9 +273,9 @@ const HomePage: React.FC = () => {
             size="small"
             sx={{
               px: 2, py: 0.6, fontSize: '0.82rem', fontWeight: 700, borderRadius: 50,
-              bgcolor: '#F5A800', color: '#0A0808', textTransform: 'none',
+              bgcolor: '#6FB6C0', color: '#0A0808', textTransform: 'none',
               boxShadow: '0 2px 10px rgba(0,0,0,0.35)',
-              '&:hover': { bgcolor: '#d99000' },
+              '&:hover': { bgcolor: '#599AA7' },
             }}
           />
         </Box>
@@ -290,7 +290,7 @@ const HomePage: React.FC = () => {
 
             <div style={S.noEntryHeader}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="10" fill="#DC2626" stroke="#FF6B6B" strokeWidth="1.5" />
+                <circle cx="12" cy="12" r="10" fill="#397888" stroke="#FF6B6B" strokeWidth="1.5" />
                 <rect x="5.5" y="10.5" width="13" height="3" rx="1.5" fill="#fff" />
               </svg>
               <span style={S.noEntryBadge}>{t('pages.landing.homePage.noEntryBadge')}</span>
@@ -349,16 +349,16 @@ const HomePage: React.FC = () => {
 
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 14px', position: 'relative', zIndex: 1 }}>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 4, fontSize: 17, color: isDark ? '#FFFFFF' : '#166534', lineHeight: 1.55 }}>
-                  <span style={{ color: '#F5A800', fontWeight: 900, fontSize: 18, lineHeight: 1.55 }}>•</span>
+                  <span style={{ color: isDark ? '#A8D6DD' : '#387586', fontWeight: 900, fontSize: 18, lineHeight: 1.55 }}>•</span>
                   {t('pages.landing.homePage.ownerQuote1')}
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 4, fontSize: 17, color: isDark ? '#FFFFFF' : '#166534', lineHeight: 1.55 }}>
-                  <span style={{ color: '#F5A800', fontWeight: 900, fontSize: 18, lineHeight: 1.55 }}>•</span>
+                  <span style={{ color: isDark ? '#A8D6DD' : '#387586', fontWeight: 900, fontSize: 18, lineHeight: 1.55 }}>•</span>
                   {t('pages.landing.homePage.ownerQuote2')}
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 0, fontSize: 15, color: isDark ? '#FFFFFF' : '#166534', fontWeight: 500, lineHeight: 1.6 }}>
-                  <span style={{ color: '#F5A800', fontWeight: 900, fontSize: 18, lineHeight: 1.6 }}>•</span>
-                  <span>{t('pages.landing.homePage.leaderDeclaration')} <span className="leader-word" style={{ color: isDark ? '#FFD700' : '#ff6400', letterSpacing: isEn ? 4 : 0 }}>{t('pages.landing.homePage.leader')}</span></span>
+                  <span style={{ color: isDark ? '#A8D6DD' : '#387586', fontWeight: 900, fontSize: 18, lineHeight: 1.6 }}>•</span>
+                  <span>{t('pages.landing.homePage.leaderDeclaration')} <span className="leader-word" style={{ color: isDark ? '#A8D6DD' : '#2F6A79', letterSpacing: isEn ? 4 : 0 }}>{t('pages.landing.homePage.leader')}</span></span>
                 </li>
               </ul>
 

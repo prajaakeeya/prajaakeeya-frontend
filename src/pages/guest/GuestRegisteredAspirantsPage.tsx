@@ -30,8 +30,8 @@ const GuestRegisteredAspirantsPage = () => {
     const [totalPages, setTotalPages] = useState(1);
     const [total, setTotal] = useState(0);
 
-    const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
-    const border = isDark ? 'rgba(245,168,0,0.15)' : 'rgba(17,24,39,0.12)';
+    const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
+    const border = isDark ? 'rgba(169, 212, 216,0.15)' : 'rgba(17,24,39,0.12)';
     const cardBg = isDark ? 'linear-gradient(160deg, #1C1010 0%, #130B0B 100%)' : theme.palette.background.paper;
     const textPrimary = theme.palette.text.primary;
 
@@ -111,12 +111,12 @@ const GuestRegisteredAspirantsPage = () => {
                                     position: 'relative',
                                     '&::before': {
                                         content: '""', position: 'absolute', left: 0, top: 0, bottom: 0, width: '4px',
-                                        background: `linear-gradient(180deg, ${BRAND.red} 0%, ${BRAND.yellow} 55%, ${BRAND.brown} 100%)`,
+                                        background: `linear-gradient(180deg, ${BRAND.deepTeal} 0%, ${BRAND.teal} 55%, ${BRAND.slateDeep} 100%)`,
                                     },
                                     '&:hover': {
                                         transform: 'translateY(-2px)',
                                         boxShadow: isDark ? '0 14px 36px rgba(0,0,0,0.6)' : '0 10px 28px rgba(17,24,39,0.12)',
-                                        borderColor: isDark ? 'rgba(245,168,0,0.35)' : 'rgba(245,168,0,0.4)',
+                                        borderColor: isDark ? 'rgba(169, 212, 216,0.35)' : 'rgba(169, 212, 216,0.4)',
                                     },
                                 }}
                             >
@@ -124,7 +124,7 @@ const GuestRegisteredAspirantsPage = () => {
                                     <Stack direction="row" spacing={1.5} alignItems="center">
                                         <Box sx={{
                                             p: '2px', borderRadius: '50%', flexShrink: 0,
-                                            background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red} 180deg 270deg, ${BRAND.yellow} 270deg 360deg)`,
+                                            background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.deepTeal} 180deg 270deg, ${BRAND.lightTeal} 270deg 360deg)`,
                                         }}>
                                             <Avatar
                                                 src={a.selfieUrl || undefined}
@@ -139,7 +139,7 @@ const GuestRegisteredAspirantsPage = () => {
                                                 {a.name || ''}
                                             </Typography>
                                             <Stack direction="row" spacing={0.6} flexWrap="wrap" sx={{ mt: 0.4 }}>
-                                                <Chip label={displayParty(a.party)} size="small" sx={{ fontSize: '0.68rem', height: 18, fontFamily: FF, bgcolor: 'rgba(245,168,0,0.12)', color: GOLD, border: '1px solid rgba(245,168,0,0.25)' }} />
+                                                <Chip label={displayParty(a.party)} size="small" sx={{ fontSize: '0.68rem', height: 18, fontFamily: FF, bgcolor: 'rgba(169, 212, 216,0.12)', color: GOLD, border: '1px solid rgba(169, 212, 216,0.25)' }} />
                                             </Stack>
                                             <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FF, display: 'block', mt: 0.3, lineHeight: 1.3 }}>
                                                 {a.electionName || ''}{a.constituencyName ? ` · ${a.constituencyName}` : ''}
@@ -157,7 +157,7 @@ const GuestRegisteredAspirantsPage = () => {
                 <Card sx={{ borderRadius: '14px', border: `1px solid ${border}`, background: cardBg, overflow: 'hidden', boxShadow: isDark ? '0 12px 40px rgba(0,0,0,0.45)' : '0 8px 24px rgba(17,24,39,0.07)' }}>
                     <Table>
                         <TableHead>
-                            <TableRow sx={{ bgcolor: isDark ? 'rgba(245,168,0,0.06)' : 'rgba(245,168,0,0.04)' }}>
+                            <TableRow sx={{ bgcolor: isDark ? 'rgba(169, 212, 216,0.06)' : 'rgba(169, 212, 216,0.04)' }}>
                                 <TableCell sx={{ fontWeight: 800, fontFamily: FF, fontSize: '0.85rem', color: GOLD, borderBottom: `1px solid ${border}` }}>#</TableCell>
                                 <TableCell sx={{ fontWeight: 800, fontFamily: FF, fontSize: '0.85rem', color: GOLD, borderBottom: `1px solid ${border}` }}>{isKannada ? 'ಹೆಸರು' : 'Name'}</TableCell>
                                 <TableCell sx={{ fontWeight: 800, fontFamily: FF, fontSize: '0.85rem', color: GOLD, borderBottom: `1px solid ${border}` }}>{isKannada ? 'ಪಕ್ಷ' : 'Party'}</TableCell>
@@ -174,7 +174,7 @@ const GuestRegisteredAspirantsPage = () => {
                                     sx={{
                                         cursor: 'pointer',
                                         borderBottom: `1px solid ${border}`,
-                                        '&:hover': { bgcolor: isDark ? 'rgba(245,168,0,0.05)' : 'rgba(245,168,0,0.03)' },
+                                        '&:hover': { bgcolor: isDark ? 'rgba(169, 212, 216,0.05)' : 'rgba(169, 212, 216,0.03)' },
                                         '&:last-child td': { border: 0 },
                                     }}
                                 >
@@ -185,7 +185,7 @@ const GuestRegisteredAspirantsPage = () => {
                                         <Stack direction="row" alignItems="center" spacing={1.5}>
                                             <Box sx={{
                                                 p: '2px', borderRadius: '50%',
-                                                background: `conic-gradient(${BRAND.red} 0deg 90deg, ${BRAND.yellow} 90deg 180deg, ${BRAND.red} 180deg 270deg, ${BRAND.yellow} 270deg 360deg)`,
+                                                background: `conic-gradient(${BRAND.deepTeal} 0deg 90deg, ${BRAND.lightTeal} 90deg 180deg, ${BRAND.deepTeal} 180deg 270deg, ${BRAND.lightTeal} 270deg 360deg)`,
                                             }}>
                                                 <Avatar
                                                     src={a.selfieUrl || undefined}
@@ -199,7 +199,7 @@ const GuestRegisteredAspirantsPage = () => {
                                         </Stack>
                                     </TableCell>
                                     <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem' }}>
-                                        <Chip label={displayParty(a.party)} size="small" sx={{ fontSize: '0.68rem', height: 20, fontFamily: FF, bgcolor: 'rgba(245,168,0,0.1)', color: GOLD, border: '1px solid rgba(245,168,0,0.22)' }} />
+                                        <Chip label={displayParty(a.party)} size="small" sx={{ fontSize: '0.68rem', height: 20, fontFamily: FF, bgcolor: 'rgba(169, 212, 216,0.1)', color: GOLD, border: '1px solid rgba(169, 212, 216,0.22)' }} />
                                     </TableCell>
                                     <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem', color: 'text.secondary' }}>{a.electionName || ''}</TableCell>
                                     <TableCell sx={{ fontFamily: FF, fontSize: '0.88rem', color: 'text.secondary' }}>{a.constituencyName || ''}</TableCell>

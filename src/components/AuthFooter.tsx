@@ -36,7 +36,7 @@ const AuthFooter: React.FC = () => {
           to="/privacy-policy"
           underline="hover"
           sx={{
-            color: isDark ? BRAND.yellow2 : BRAND.red,
+            color: isDark ? BRAND.paleTeal : BRAND.deepTeal,
             fontSize: "0.88rem",
             fontWeight: 600,
           }}
@@ -45,7 +45,7 @@ const AuthFooter: React.FC = () => {
         </Link>
         <Box
           component="span"
-          sx={{ color: BRAND.red, fontSize: "1.1rem", lineHeight: 1 }}
+          sx={{ color: BRAND.deepTeal, fontSize: "1.1rem", lineHeight: 1 }}
         >
           ·
         </Box>
@@ -54,7 +54,7 @@ const AuthFooter: React.FC = () => {
           to="/terms-and-conditions"
           underline="none"
           sx={{
-            color: isDark ? BRAND.yellow2 : BRAND.red,
+            color: isDark ? BRAND.paleTeal : BRAND.deepTeal,
             fontSize: "0.88rem",
             fontWeight: 600,
           }}
@@ -63,7 +63,7 @@ const AuthFooter: React.FC = () => {
         </Link>
         <Box
           component="span"
-          sx={{ color: BRAND.red, fontSize: "1.1rem", lineHeight: 1 }}
+          sx={{ color: BRAND.deepTeal, fontSize: "1.1rem", lineHeight: 1 }}
         >
           ·
         </Box>
@@ -72,7 +72,7 @@ const AuthFooter: React.FC = () => {
           to="/community-guidelines"
           underline="none"
           sx={{
-            color: isDark ? BRAND.yellow2 : BRAND.red,
+            color: isDark ? BRAND.paleTeal : BRAND.deepTeal,
             fontSize: "0.88rem",
             fontWeight: 600,
           }}

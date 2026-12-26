@@ -19,10 +19,10 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import PhotoLibraryIcon from '@mui/icons-material/PhotoLibrary';
 
-const GOLD = '#F5A800';
-const GOLDD = 'rgba(245,168,0,0.45)';
+const GOLD = '#A9D4D8';
+const GOLDD = 'rgba(169, 212, 216,0.45)';
 const DARK = '#0A0808';
-const BORDER = 'rgba(245,168,0,0.18)';
+const BORDER = 'rgba(169, 212, 216,0.18)';
 const FF = "'Baloo 2', sans-serif";
 
 interface Props {
@@ -71,7 +71,7 @@ const LivePhotoCaptureStep = ({
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
   const cardBg = isDark ? DARK : 'linear-gradient(180deg,#fffdfa 0%,#f9f4ec 100%)';
-  const cardBorder = isDark ? BORDER : 'rgba(245,168,0,0.24)';
+  const cardBorder = isDark ? BORDER : 'rgba(169, 212, 216,0.24)';
   const textPrimary = isDark ? '#fff' : 'rgba(15,23,42,0.94)';
   const textSecondary = isDark ? 'rgba(255,255,255,0.56)' : 'rgba(15,23,42,0.62)';
   const [showLiveness, setShowLiveness] = useState(false);
@@ -236,7 +236,7 @@ const LivePhotoCaptureStep = ({
       boxShadow: isDark ? '0 8px 30px rgba(0,0,0,0.4)' : '0 8px 30px rgba(17,24,39,0.08)',
     }}>
       <Box sx={{ display: 'flex', height: '5px' }}>
-        {['#C8180A', '#253A9A', '#6B3A00'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+        {['#165D68', '#253A9A', '#455E6A'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
       </Box>
 
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42 }}>
@@ -253,8 +253,8 @@ const LivePhotoCaptureStep = ({
             width: 52,
             height: 52,
             borderRadius: '12px',
-            background: 'linear-gradient(135deg,rgba(200,24,10,.24),rgba(37,58,154,.22))',
-            border: '1.5px solid rgba(245,168,0,.35)',
+            background: 'linear-gradient(135deg,rgba(22, 93, 104,.24),rgba(37,58,154,.22))',
+            border: '1.5px solid rgba(169, 212, 216,.35)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -303,12 +303,12 @@ const LivePhotoCaptureStep = ({
                         py: 1.35,
                         fontFamily: FF,
                         fontWeight: 700,
-                        background: 'linear-gradient(135deg,#C8180A 0%,#F5A800 100%)',
+                        background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)',
                         color: '#fff',
-                        boxShadow: '0 4px 20px rgba(200,24,10,0.35)',
+                        boxShadow: '0 4px 20px rgba(22, 93, 104,0.35)',
                         '&:hover': {
-                          background: 'linear-gradient(135deg,#e01c0c 0%,#ffb800 100%)',
-                          boxShadow: '0 6px 24px rgba(200,24,10,0.55)',
+                          background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)',
+                          boxShadow: '0 6px 24px rgba(22, 93, 104,0.55)',
                         },
                       }}
                     >
@@ -327,7 +327,7 @@ const LivePhotoCaptureStep = ({
                       fontWeight: 700,
                       color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.8)',
                       borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.2)',
-                      '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+                      '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
                     }}
                   >
                     {t('forms.aspirant.livePhoto.uploadFromFile', { defaultValue: 'Upload From File' })}
@@ -364,7 +364,7 @@ const LivePhotoCaptureStep = ({
                       letterSpacing: '0.3px',
                       color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.8)',
                       borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.2)',
-                      '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+                      '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
                     }}
                   >
                     {t('forms.aspirant.navigation.back', { defaultValue: 'Back' })}
@@ -389,7 +389,7 @@ const LivePhotoCaptureStep = ({
                   overflow: 'hidden',
                   bgcolor: '#000',
                   mx: 'auto',
-                  boxShadow: '0 0 0 2px rgba(245,168,0,0.18), 0 10px 30px rgba(0,0,0,0.35)',
+                  boxShadow: '0 0 0 2px rgba(169, 212, 216,0.18), 0 10px 30px rgba(0,0,0,0.35)',
                 }}
               >
                 <video
@@ -442,7 +442,7 @@ const LivePhotoCaptureStep = ({
                         px: 1.2,
                         color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.78)',
                         borderColor: isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.2)',
-                        '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+                        '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
                       }}
                     >
                       <CameraswitchIcon fontSize="small" />
@@ -455,9 +455,9 @@ const LivePhotoCaptureStep = ({
                       sx={{
                         fontFamily: FF,
                         fontWeight: 700,
-                        background: 'linear-gradient(135deg,#C8180A 0%,#F5A800 100%)',
+                        background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)',
                         color: '#fff',
-                        '&:hover': { background: 'linear-gradient(135deg,#e01c0c 0%,#ffb800 100%)' },
+                        '&:hover': { background: 'linear-gradient(135deg,#165D68 0%,#246C78 100%)' },
                       }}
                     >
                       {t('forms.aspirant.livePhoto.capture')}
@@ -506,7 +506,7 @@ const LivePhotoCaptureStep = ({
                       fontFamily: FF, fontWeight: 700,
                       color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.8)',
                       borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(15,23,42,0.2)',
-                      '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+                      '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
                     }}
                   >
                     {t('forms.aspirant.livePhoto.retake')}
@@ -525,7 +525,7 @@ const LivePhotoCaptureStep = ({
                       aspectRatio: '1',
                       borderRadius: '50%',
                       overflow: 'hidden',
-                      boxShadow: '0 0 0 2px rgba(245,168,0,0.2), 0 10px 30px rgba(0,0,0,0.35)',
+                      boxShadow: '0 0 0 2px rgba(169, 212, 216,0.2), 0 10px 30px rgba(0,0,0,0.35)',
                     }}
                   >
                     <img
@@ -575,7 +575,7 @@ const LivePhotoCaptureStep = ({
                           fontFamily: FF,
                           color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.8)',
                           borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(15,23,42,0.2)',
-                          '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+                          '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
                         }}
                       >
                         {t('forms.aspirant.livePhoto.retake')}
@@ -593,7 +593,7 @@ const LivePhotoCaptureStep = ({
                           fontFamily: FF,
                           color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.8)',
                           borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(15,23,42,0.2)',
-                          '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+                          '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
                         }}
                       >
                         {t('forms.aspirant.livePhoto.uploadFromFile', { defaultValue: 'Upload' })}
@@ -631,7 +631,7 @@ const LivePhotoCaptureStep = ({
             fontWeight: 700,
             color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(15,23,42,0.74)',
             borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.22)',
-            '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(245,168,0,0.06)' },
+            '&:hover': { borderColor: GOLDD, color: GOLD, bgcolor: 'rgba(169, 212, 216,0.06)' },
           }}
         >
           {t('forms.aspirant.navigation.back')}
@@ -639,7 +639,7 @@ const LivePhotoCaptureStep = ({
       </Box>
 
       <Box sx={{ display: 'flex', height: '3px' }}>
-        {['#6B3A00', '#253A9A', '#C8180A'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
+        {['#455E6A', '#253A9A', '#165D68'].map(c => <Box key={c} sx={{ flex: 1, bgcolor: c }} />)}
       </Box> */}
     </Box>
   );

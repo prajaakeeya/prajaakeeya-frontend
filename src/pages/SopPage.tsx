@@ -55,7 +55,7 @@ const SopPage = () => {
     const textPrimary = theme.palette.text.primary;
     const textSecondary = theme.palette.text.secondary;
     const borderFaint = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,24,39,0.10)';
-    const GOLD = isDark ? BRAND.yellow : BRAND.yellowLight;
+    const GOLD = isDark ? BRAND.lightTeal : BRAND.darkTeal;
 
     return (
         <Stack spacing={3} sx={{ pb: { xs: 3, md: 5 } }}>
@@ -80,12 +80,12 @@ const SopPage = () => {
                                 width: 46,
                                 height: 46,
                                 borderRadius: 2,
-                                bgcolor: 'rgba(245,168,0,0.12)',
+                                bgcolor: 'rgba(169, 212, 216,0.12)',
                                 color: GOLD,
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                border: '1px solid rgba(245,168,0,0.3)',
+                                border: '1px solid rgba(169, 212, 216,0.3)',
                                 flexShrink: 0,
                             }}
                         >
@@ -140,11 +140,11 @@ const SopPage = () => {
                             py: 1.5,
                             fontSize: '0.95rem',
                             color: '#fff',
-                            background: 'linear-gradient(135deg, #C8180A 0%, #F5A800 100%)',
-                            boxShadow: '0 6px 24px rgba(200,24,10,0.4)',
+                            background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                            boxShadow: '0 6px 24px rgba(22, 93, 104,0.4)',
                             '&:hover': {
-                                background: 'linear-gradient(135deg, #df210f 0%, #ffbe1a 100%)',
-                                boxShadow: '0 8px 30px rgba(200,24,10,0.55)',
+                                background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                                boxShadow: '0 8px 30px rgba(22, 93, 104,0.55)',
                             },
                         }}
                     >
@@ -169,11 +169,11 @@ const SopPage = () => {
                         py: 1.5,
                         fontSize: '0.95rem',
                         color: '#fff',
-                        background: 'linear-gradient(135deg, #C8180A 0%, #F5A800 100%)',
-                        boxShadow: '0 6px 24px rgba(200,24,10,0.4)',
+                        background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                        boxShadow: '0 6px 24px rgba(22, 93, 104,0.4)',
                         '&:hover': {
-                            background: 'linear-gradient(135deg, #df210f 0%, #ffbe1a 100%)',
-                            boxShadow: '0 8px 30px rgba(200,24,10,0.55)',
+                            background: 'linear-gradient(135deg, #165D68 0%, #246C78 100%)',
+                            boxShadow: '0 8px 30px rgba(22, 93, 104,0.55)',
                         },
                     }}
                 >
@@ -191,11 +191,11 @@ const SopPage = () => {
                             fontFamily: FF,
                             py: 1.5,
                             fontSize: '0.95rem',
-                            borderColor: '#F5A800',
-                            color: '#F5A800',
+                            borderColor: '#A9D4D8',
+                            color: 'primary.main',
                             '&:hover': {
-                                borderColor: '#d99000',
-                                bgcolor: 'rgba(245,168,0,0.08)',
+                                borderColor: '#82C0C7',
+                                bgcolor: 'rgba(169, 212, 216,0.08)',
                             },
                         }}
                     >
