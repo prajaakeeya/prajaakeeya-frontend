@@ -21,7 +21,6 @@ import {
   Divider,
   Snackbar,
   Alert,
-  CircularProgress,
   Autocomplete,
   MenuItem,
   useTheme,
@@ -2228,10 +2227,10 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
         )}
 
         {/* Inline loader — keeps the tabs / constituency header visible above
-            while only the list area below shows a spinner during a tab switch. */}
+            while only the list area below shows a loading status during a tab switch. */}
         {loading && (
           <Box display="flex" justifyContent="center" alignItems="center" minHeight="320px">
-            <CircularProgress sx={{ color: BRAND.red }} />
+            <Typography role="status" color="text.secondary">{t('common.loading')}</Typography>
           </Box>
         )}
 
@@ -2374,20 +2373,6 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                     boxShadow: isDark ? '0 8px 32px rgba(0,0,0,0.5)' : '0 8px 32px rgba(17,24,39,0.08)',
                     overflow: 'hidden',
                     transition: 'transform 0.24s cubic-bezier(.2,.8,.2,1), box-shadow 0.24s ease, border-color 0.24s ease',
-                    '&::before': {
-                      content: '""',
-                      position: 'absolute',
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: '4px',
-                      background: `linear-gradient(180deg, ${BRAND.red} 0%, ${BRAND.yellow} 55%, ${BRAND.brown} 100%)`,
-                    },
-                    '&:hover': {
-                      transform: 'translateY(-4px)',
-                      boxShadow: isDark ? '0 20px 50px rgba(0,0,0,0.7)' : '0 20px 50px rgba(17,24,39,0.14)',
-                      borderColor: 'rgba(245,168,0,0.28)',
-                    }
                   }}
                 >
                   <CardContent sx={{ flexGrow: 1, p: { xs: '14px', md: '16px' }, pb: '8px !important' }}>
@@ -2408,9 +2393,9 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
 
                       <Box sx={{ flex: 1, minWidth: 0 }}>
                         <Box>
-                          <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1 }}>
+                          <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'flex-start', justifyContent: 'space-between', gap: 1 }}>
                             <Box sx={{ minWidth: 0, pr: 1 }}>
-                              <Typography sx={{ fontWeight: 800, fontSize: '0.98rem', lineHeight: 1.25, color: textPrimary, fontFamily: '"Baloo 2", cursive' }}>
+                              <Typography sx={{ fontWeight: 800, fontSize: '0.98rem', lineHeight: 1.25, overflowWrap: 'anywhere', color: textPrimary, fontFamily: '"Baloo 2", cursive' }}>
                                 {candidate.name}
                               </Typography>
 
