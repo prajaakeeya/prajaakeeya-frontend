@@ -11,7 +11,7 @@ vi.mock('../services/electionService', () => {
   const assembly = [{ id: 11, name: 'Udupi', state: 'Karnataka' }];
   const parliament = [{ id: 12, name: 'Udupi Chikmagalur', state: 'Karnataka' }];
   const wards = [
-    { id: 1, number: 'UD001', name: 'Ward One', assembly: 'Udupi', parliamentary: 'Udupi Chikmagalur' },
+    { id: 1, number: 'UD001', name: 'Ward One', assembly: 'Udupi', parliamentary: 'Udupi Chikmagalur', category: 'General (Women)' },
     { id: 2, number: 'UD002', name: 'Ward Two', assembly: 'TBD', parliamentary: 'TBD' },
   ];
   const empty = () => Promise.resolve({ data: [] });
@@ -43,10 +43,12 @@ describe('profile ward autofill', () => {
     fireEvent.blur(ward);
     await waitFor(() => expect(screen.getByLabelText('State Assembly Constituency')).toHaveValue('Udupi'));
     expect(screen.getByLabelText('Lok Sabha Constituency')).toHaveValue('Udupi Chikmagalur');
+    expect(screen.getByText('Ward reservation (as recorded): General (Women)')).toBeInTheDocument();
     expect(ward).toHaveValue('UD001 - Ward One');
     fireEvent.change(ward, { target: { value: 'UD002' } });
     fireEvent.blur(ward);
     await waitFor(() => expect(screen.getByText(/Mapping unavailable/)).toBeInTheDocument());
+    expect(screen.queryByText(/Ward reservation \(as recorded\)/)).not.toBeInTheDocument();
     expect(screen.getByLabelText('State Assembly Constituency')).toHaveValue('');
     expect(screen.getByLabelText('Lok Sabha Constituency')).toHaveValue('');
   });
