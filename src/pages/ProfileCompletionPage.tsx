@@ -157,6 +157,9 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
     const [cityWards, setCityWards] = useState<Constituency[]>([]);
     const [loadingCityWards, setLoadingCityWards] = useState(false);
     const [selectedCityWard, setSelectedCityWard] = useState<Constituency | null>(null);
+  const selectedWardCategory = selectedCityWard
+    ? (cityWards.find((ward) => ward.id === selectedCityWard.id)?.category ?? selectedCityWard.category)?.trim()
+    : undefined;
     const [wardForAutofill, setWardForAutofill] = useState<Constituency | null>(null);
     const [wardMappingNote, setWardMappingNote] = useState('');
     const wardInputRef = useRef('');
@@ -1442,6 +1445,11 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                             />
                                         )}
                                     />
+                                    {selectedWardCategory && (
+                                      <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                                        {t('pages.constituencyOnboarding.wardReservation', { defaultValue: 'Ward reservation (as recorded)' })}: {selectedWardCategory}
+                                      </Typography>
+                                    )}
                                     <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{t('pages.constituencyOnboarding.wardGuidance')}</Typography>
                                 </Grid>
                                 </>)}
