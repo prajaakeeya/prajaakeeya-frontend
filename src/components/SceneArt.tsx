@@ -1,7 +1,7 @@
 type Labels = Record<string, string>;
-type LabelProps = { x: number; y: number; width: number; height: number; text: string; fill: string; size: number };
-function Label({ x, y, width, height, text, fill, size }: LabelProps) {
-  return <><rect x={x} y={y} width={width} height={height} fill={fill} />
+type LabelProps = { x: number; y: number; width: number; height: number; text: string; fill: string; size: number; maskPath?: string };
+function Label({ x, y, width, height, text, fill, size, maskPath }: LabelProps) {
+  return <>{maskPath ? <path d={maskPath} fill={fill} /> : <rect x={x} y={y} width={width} height={height} fill={fill} />}
     <foreignObject x={x + 3} y={y + 2} width={width - 6} height={height - 4}>
       <div style={{ height: '100%', colorScheme: 'only light', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', font: `700 ${size}px/1.1 sans-serif`, color: '#192b30', overflow: 'hidden' }}>{text}</div>
     </foreignObject></>;
@@ -55,8 +55,8 @@ export default function SceneArt({ index, frame, art }: { index: number; frame: 
       <g transform="rotate(-12 1045 827)"><Label x={1005} y={814} width={80} height={26} text={art.live} fill="#f6f7f1" size={10} /></g>
     </>}
     {index === 5 && frame === 2 && <>
-      <Label x={1438} y={422} width={340} height={75} text={art.reportBanner} fill="#fdf9e9" size={22} />
-      <Label x={1575} y={551} width={126} height={157} text={art.report} fill="#faf8ee" size={9} />
+      <Label x={1442} y={430} width={330} height={49} text={art.reportBanner} fill="#fdf9e9" size={22} maskPath="M 1440 416 Q 1607 442 1774 416 L 1774 483 Q 1607 503 1440 483 Z" />
+      <Label x={1586} y={555} width={114} height={150} text={art.report} fill="#faf8ee" size={10} maskPath="M 1585 553 L 1710 553 L 1700 708 L 1575 708 Z" />
     </>}
 
     {index === 7 && frame === 0 && <>
