@@ -108,9 +108,18 @@ export default defineConfig(({ command, mode }) => {
           'index.html',
           'manifest.webmanifest',
           'favicon.ico',
+          // Cold-start visuals used before an online visit can cache them.
+          'rajakeeya-politician-generated.png',
+          'intro-slides-20261227/Prajaakeeya intro slides.001.jpeg',
+        'registerSW.js',
           'assets/index-*.js',
           'assets/vendor-*.js',
           'assets/i18n-vendor-*.js',
+        // Boot-time imports used before the first page is controlled by the SW.
+        'assets/framer-*.js',
+        'assets/HomePage-*.js',
+        'assets/pushNotifications-*.js',
+        'assets/hand-globe-*.jpg',
           'assets/*.css',
         ],
         globIgnores: [
@@ -122,6 +131,16 @@ export default defineConfig(({ command, mode }) => {
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
+          {
+            // Cache viewed intro frames on demand instead of precaching the full set.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/intro-slides-20261227/') && url.pathname.endsWith('.jpeg'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'intro-slides',
+              expiration: { maxEntries: 9, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           {
             // Route / language / page chunks that aren't precached: cache them
             // on first visit so subsequent loads (and offline) work, without

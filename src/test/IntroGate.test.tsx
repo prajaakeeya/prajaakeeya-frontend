@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import IntroGate, { introMode } from '../components/IntroGate';
 
@@ -33,5 +33,20 @@ describe('intro gate', () => {
     expect(screen.getByText('Slide 9 of 9')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'pages.constituencyOnboarding.finish' }));
     expect(screen.queryByRole('region', { name: 'Prajaakeeya introduction' })).toBeNull();
+  });
+  it('shows one offline notice during and after the intro', () => {
+    Object.defineProperty(navigator, 'onLine', { value: false, configurable: true });
+    try {
+      window.history.replaceState({}, '', '/');
+      render(<MemoryRouter><IntroGate /></MemoryRouter>);
+      const region = screen.getByRole('region', { name: 'Prajaakeeya introduction' });
+      expect(within(region).getByText(/offline/i)).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'pages.constituencyOnboarding.skip' }));
+      expect(screen.queryByRole('region', { name: 'Prajaakeeya introduction' })).toBeNull();
+      expect(screen.getAllByText(/offline/i)).toHaveLength(1);
+      expect(screen.getByText(/offline/i).closest('.MuiCollapse-root')).not.toHaveClass('MuiCollapse-hidden');
+    } finally {
+      Object.defineProperty(navigator, 'onLine', { value: true, configurable: true });
+    }
   });
 });

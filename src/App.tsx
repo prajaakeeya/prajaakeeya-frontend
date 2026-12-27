@@ -22,7 +22,6 @@ import { COOKIE_AUTH } from "./config/authMode";
 // inside the effects below moves Firebase into its own chunk, off the critical path.
 const loadPush = () => import("./services/pushNotifications");
 import Preloader, { dismissPreloader } from "./components/Preloader";
-import OfflineBanner from "./components/OfflineBanner";
 
 // Coming Soon branch renders these BEFORE the <Suspense> boundary, so keep
 // them static (the legal pages are tiny and also reused in normal routes).
@@ -270,7 +269,6 @@ const App = () => {
         location.pathname === "/index.html" ||
         location.pathname === "/loading") && <Preloader />}
       <IntroGate />
-      <OfflineBanner />
       <Suspense
         fallback={
           <Box
