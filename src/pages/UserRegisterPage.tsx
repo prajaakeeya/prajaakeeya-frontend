@@ -28,6 +28,21 @@ import useAuthStore from "../store/useAuthStore";
 import * as yup from "yup";
 import SplitAuthLayout from "../components/SplitAuthLayout";
 import prajakeeyaLogo from "../assets/images/hand-globe.jpg";
+const welcomePartyName: Record<string, [string, string]> = {
+  en: ["Uttama", "Prajaakeeya Paksha"],
+  kn: ["ಉತ್ತಮ", "ಪ್ರಜಾಕೀಯ ಪಕ್ಷ"],
+  hi: ["उत्तम", "प्रजाकीय पक्ष"],
+  bn: ["উত্তম", "প্রজাকীয় পক্ষ"],
+  te: ["ఉత్తమ", "ప్రజాకీయ పక్ష"],
+  ta: ["உத்தம", "பிரஜாகீய பக்ஷ"],
+  mr: ["उत्तम", "प्रजाकीय पक्ष"],
+  gj: ["ઉત્તમ", "પ્રજાકીય પક્ષ"],
+  ma: ["ഉത്തമ", "പ്രജാകീയ പക്ഷ"],
+  od: ["ଉତ୍ତମ", "ପ୍ରଜାକୀୟ ପକ୍ଷ"],
+  rj: ["उत्तम", "प्रजाकीय पक्ष"],
+  br: ["उत्तम", "प्रजाकीय पक्ष"],
+};
+
 interface RegisterForm {
   name: string;
 }
@@ -35,6 +50,7 @@ interface RegisterForm {
 const UserRegisterPage = () => {
   const { t, i18n } = useTranslation();
   const isKannada = (i18n.language || "").startsWith("kn");
+  const [partyPrefix, partyName] = welcomePartyName[(i18n.language || "en").split("-")[0]] || welcomePartyName.en;
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
   const { setAuth, clearSession } = useAuthStore();
@@ -867,7 +883,7 @@ const UserRegisterPage = () => {
                       mb: 0.3,
                     }}
                   >
-                    {isKannada ? "ದಿ ರಿಯಲ್" : "THE REAL"}
+                    {partyPrefix}
                   </Typography>
                   <Typography
                     component="span"
@@ -884,7 +900,7 @@ const UserRegisterPage = () => {
                       display: "block",
                     }}
                   >
-                    {isKannada ? "ಪ್ರಜಾಕೀಯ" : "PRAJAAKEEYA"}
+                    {partyName}
                   </Typography>
                 </Box>
               </motion.div>
