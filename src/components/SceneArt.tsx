@@ -3,7 +3,7 @@ type LabelProps = { x: number; y: number; width: number; height: number; text: s
 function Label({ x, y, width, height, text, fill, size }: LabelProps) {
   return <><rect x={x} y={y} width={width} height={height} fill={fill} />
     <foreignObject x={x + 3} y={y + 2} width={width - 6} height={height - 4}>
-      <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', font: `700 ${size}px/1.1 sans-serif`, color: '#192b30', overflow: 'hidden' }}>{text}</div>
+      <div style={{ height: '100%', colorScheme: 'only light', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', font: `700 ${size}px/1.1 sans-serif`, color: '#192b30', overflow: 'hidden' }}>{text}</div>
     </foreignObject></>;
 }
 export default function SceneArt({ index, frame, art }: { index: number; frame: number; art?: Labels }) {
@@ -14,7 +14,7 @@ export default function SceneArt({ index, frame, art }: { index: number; frame: 
   const height = width * (panorama ? 560 / 640 : pair ? 500 / 640 : 720 / 640);
   const x = (1920 - width) * (panorama ? frame : (3 + frame * (pair ? 94 : 47)) / 100);
   const y = (1080 - height) * (panorama ? 1 : pair ? 0.95 : index === 1 ? 0.94 : 0.82);
-  return <svg aria-hidden="true" viewBox={`${x} ${y} ${width} ${height}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
+  return <svg aria-hidden="true" viewBox={`${x} ${y} ${width} ${height}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', colorScheme: 'only light', pointerEvents: 'none' }}>
     {index === 1 && frame === 0 && <Label x={470} y={676} width={114} height={47} text={art.candidate} fill="#f5f4e6" size={16} />}
     {index === 1 && frame === 1 && <Label x={1023} y={741} width={88} height={53} text={art.ballot} fill="#f4f2dd" size={16} />}
     {index === 1 && frame === 2 && <Label x={1598} y={686} width={53} height={37} text={art.rep} fill="#f5d777" size={10} />}
@@ -55,10 +55,8 @@ export default function SceneArt({ index, frame, art }: { index: number; frame: 
       <g transform="rotate(-12 1045 827)"><Label x={1005} y={814} width={80} height={26} text={art.live} fill="#f6f7f1" size={10} /></g>
     </>}
     {index === 5 && frame === 2 && <>
-      <rect x={1573} y={555} width={17} height={55} fill="#faf8ee" />
-      <rect x={1573} y={642} width={17} height={66} fill="#faf8ee" />
       <Label x={1438} y={422} width={340} height={75} text={art.reportBanner} fill="#fdf9e9" size={22} />
-      <Label x={1590} y={551} width={119} height={157} text={art.report} fill="#faf8ee" size={9} />
+      <Label x={1575} y={551} width={126} height={157} text={art.report} fill="#faf8ee" size={9} />
     </>}
 
     {index === 7 && frame === 0 && <>
