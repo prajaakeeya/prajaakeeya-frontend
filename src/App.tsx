@@ -1,3 +1,4 @@
+import SopIntro from './components/SopIntro';
 import IntroGate from './components/IntroGate';
 import { Suspense, useEffect, lazy } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
@@ -444,7 +445,7 @@ const App = () => {
               element={<WardVotersPage />}
             />
             <Route path="chat/:aspirantId" element={<UserChatPage />} />
-            <Route path="sop" element={<SopPage />} />
+            <Route path="sop" element={<SopIntro><SopPage /></SopIntro>} />
             <Route path="notifications" element={<NotificationsPage />} />
           </Route>
 
@@ -454,7 +455,7 @@ const App = () => {
             <Route path="dashboard" element={<GuestDashboardPage />} />
             <Route path="aspirants" element={<GuestAspirantsPage />} />
             <Route path="civic-issues" element={<GuestCivicIssuesPage />} />
-            <Route path="sop" element={<GuestSopPage />} />
+            <Route path="sop" element={<SopIntro><GuestSopPage /></SopIntro>} />
             <Route
               path="registered-aspirants"
               element={<GuestRegisteredAspirantsPage />}

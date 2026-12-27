@@ -1,8 +1,26 @@
+import wardSigns from './wardSigns.json';
+import sceneArt4 from './sceneArt4.json';
+import sceneArt3 from './sceneArt3.json';
+import sceneArt2 from './sceneArt2.json';
+import sceneArt1 from './sceneArt1.json';
+import evaluationArtTranslations from "./evaluationArtTranslations.json";
+import tr1 from './introTranslations1.json';
+import tr2 from './introTranslations2.json';
+import tr3 from './introTranslations3.json';
+import tr4 from './introTranslations4.json';
+import EvaluationPortrait from './EvaluationPortrait';
+import PanoramaPortrait, { hasPanoramaPortrait } from './PanoramaPortrait';
+import SequencePortrait, { hasSequencePortrait } from './SequencePortrait';
+import CandidatePortrait from './CandidatePortrait';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from './LanguageSelector';
 import { wardTranslations } from './wardTranslations';
-import { useState } from 'react';
-import { Box, Button, Typography } from '@mui/material';
+import { useEffect, useRef, useState } from 'react';
+import { Box, Button, Typography, useMediaQuery } from '@mui/material';
+
+type IntroTranslation = { titles: string[]; descriptions: string[]; frames: string[][]; slide: string; frame: string };
+const translations: Record<string, IntroTranslation> = { ...tr1, ...tr2, ...tr3, ...tr4 };
+const formatCounter = (template: string, current: number, total: number) => template.replace('{{current}}', String(current)).replace('{{total}}', String(total));
 
 const slides = [
   { title: 'Candidate selection', alt: 'Young people unite, interview a candidate and send him for election.' },
@@ -18,11 +36,22 @@ const slides = [
 
 export default function IntroSlides({ onDone }: { onDone: () => void }) {
   const [index, setIndex] = useState(0);
+  const [step, setStep] = useState(0);
   const { i18n, t } = useTranslation();
   const lang = LANGUAGES.find((item) => i18n.language?.startsWith(item.code))?.code ?? 'en';
-  const slide = index === 7 ? (wardTranslations[lang] ?? wardTranslations.en) : slides[index];
+  const localized = translations[lang];
+  const mobile = useMediaQuery('(max-width:599.95px)') || !!localized;
+  const counts = [3, 3, 2, 2, 2, 3, 4, 2, 1];
+  const next = () => { if (mobile && step < counts[index] - 1) setStep(step + 1); else if (index === slides.length - 1) onDone(); else { setIndex(index + 1); setStep(0); } };
+  const back = () => { if (mobile && step > 0) setStep(step - 1); else if (index > 0) { setIndex(index - 1); setStep(mobile ? counts[index - 1] - 1 : 0); } };
+  useEffect(() => { setStep(0); }, [mobile]);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (viewportRef.current) viewportRef.current.scrollTop = 0;
+  }, [index, step]);
+  const slide = index === 7 ? (wardTranslations[lang] ?? wardTranslations.en) : localized ? { title: localized.titles[index], alt: localized.descriptions[index] } : slides[index];
   return (
-    <Box role="region" aria-label="Prajaakeeya introduction" sx={{ position: 'fixed', inset: 0, zIndex: 9000, overflowY: 'auto', bgcolor: '#0e2d34', color: '#f4f8f6', display: 'flex', flexDirection: 'column' }}>
+    <Box ref={viewportRef} role="region" aria-label="Prajaakeeya introduction" sx={{ position: 'fixed', inset: 0, zIndex: 9000, overflowY: 'auto', bgcolor: '#0e2d34', color: '#f4f8f6', display: 'flex', flexDirection: 'column' }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 3, pt: 2 }}>
         <Typography sx={{ fontWeight: 800, letterSpacing: '.12em', fontSize: 14 }}>PRAJAAKEEYA</Typography>
         <select aria-label="Language" value={lang} onChange={(event) => { void i18n.changeLanguage(event.target.value); }} style={{ color: '#f4f8f6', background: '#0e2d34', border: '1px solid #8dcfc8', borderRadius: 6, minHeight: 44, maxWidth: 105 }}>
@@ -30,21 +59,25 @@ export default function IntroSlides({ onDone }: { onDone: () => void }) {
         </select>
         <Button onClick={onDone} sx={{ color: '#d7eeeb', minHeight: 44 }}>{t('pages.constituencyOnboarding.skip')}</Button>
       </Box>
-      <Box component="main" sx={{ width: '100%', maxWidth: 900, mx: 'auto', px: { xs: 2, sm: 4 }, pb: 4, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'center' }}>
+      <Box component="main" sx={{ width: '100%', maxWidth: 900, mx: 'auto', px: { xs: 2, sm: 4 }, pb: { xs: 1, sm: 4 }, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'center' }}>
         <Typography sx={{ color: '#8dcfc8', fontWeight: 700, letterSpacing: '.14em', fontSize: 12, mb: 1 }}>PRAJAAKEEYA SOP</Typography>
-        <Typography component="h1" sx={{ fontWeight: 800, fontSize: { xs: 24, sm: 32 }, lineHeight: 1.2, mb: 2 }}>{slide.title}</Typography>
+        <Typography component="h1" sx={{ fontWeight: 800, fontSize: { xs: localized ? 20 : 24, sm: 32 }, lineHeight: 1.2, mb: { xs: 1, sm: 2 } }}>{slide.title}</Typography>
         <Box sx={{ borderRadius: 2, overflow: 'hidden', bgcolor: '#f8f4e9', boxShadow: '0 12px 35px #0004' }}>
-          <Box sx={{ position: 'relative' }}>
-          <img src={`/intro-slides/Prajaakeeya%20intro%20slides.00${index + 1}.jpeg`} alt={slide.alt} style={{ display: 'block', width: '100%', height: 'auto' }} />
+          {index === 0 && <CandidatePortrait alt={slide.alt} step={step} labels={localized?.frames[0]} force={!!localized} />}
+        {hasSequencePortrait(index) && <SequencePortrait index={index} alt={slide.alt} step={step} labels={localized?.frames[index]} force={!!localized} art={({...sceneArt1, ...sceneArt2, ...sceneArt3, ...sceneArt4} as Record<string, Record<string, string>>)[lang]} />}
+        {hasPanoramaPortrait(index) && <PanoramaPortrait index={index} alt={slide.alt} step={step} force={!!localized} art={localized ? { ...({...sceneArt1, ...sceneArt2, ...sceneArt3, ...sceneArt4} as Record<string, Record<string, string>>)[lang], ...(wardSigns as Record<string, Record<string, string>>)[lang] } : undefined} />}
+        {index === 6 && <EvaluationPortrait alt={slide.alt} step={step} captions={localized?.frames[6]} force={!!localized} art={(evaluationArtTranslations as Record<string, typeof evaluationArtTranslations.kn>)[lang]} />}
+        <Box sx={{ position: 'relative', display: mobile && (index === 6 || index === 0 || hasSequencePortrait(index) || hasPanoramaPortrait(index)) ? 'none' : 'block' }}>
+          {index === 8 && localized ? <Box sx={{ minHeight: 180, display: 'grid', placeContent: 'center', textAlign: 'center', color: '#0e2d34', p: 3 }}><Typography variant="h4" sx={{ fontWeight: 800 }}>{slide.title}</Typography><Typography sx={{ mt: 1 }}>prajaakeeya.org</Typography></Box> : <img src={`/intro-slides-20261227/Prajaakeeya%20intro%20slides.00${index + 1}.jpeg`} alt={slide.alt} style={{ display: 'block', width: '100%', height: 'auto' }} />}
             {index === 7 && lang !== 'en' && <Box aria-hidden="true" sx={{ position: 'absolute', top: '7%', left: '20%', width: '60%', height: '8%', bgcolor: '#f8f4e9' }} />}
           </Box>
 
         </Box>
-        <Typography sx={{ mt: 2, fontSize: 16, lineHeight: 1.5, color: '#e1f1ef' }}>{slide.alt}</Typography>
-        <Typography aria-live="polite" sx={{ color: '#b4d6d3', mt: 2, mb: 1, fontSize: 14 }}>Slide {index + 1} of {slides.length}</Typography>
+        <Typography sx={{ mt: { xs: 1, sm: 2 }, fontSize: { xs: localized ? 13 : 14, sm: 16 }, lineHeight: { xs: localized ? 1.25 : 1.35, sm: 1.5 }, color: '#e1f1ef' }}>{slide.alt}</Typography>
+        <Typography aria-live="polite" sx={{ color: '#b4d6d3', mt: { xs: 1, sm: 2 }, mb: 1, fontSize: 14 }}>{localized ? formatCounter(localized.slide, index + 1, slides.length) : `Slide ${index + 1} of ${slides.length}`}{mobile && counts[index] > 1 ? ` · ${localized ? formatCounter(localized.frame, step + 1, counts[index]) : `Frame ${step + 1} of ${counts[index]}`}` : ''}</Typography>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
-          <Button disabled={index === 0} onClick={() => setIndex(index - 1)} sx={{ color: '#e1f1ef', minHeight: 48, '&.Mui-disabled': { color: '#799a98' } }}>{t('pages.constituencyOnboarding.back')}</Button>
-          <Button variant="contained" onClick={() => index === slides.length - 1 ? onDone() : setIndex(index + 1)} sx={{ backgroundImage: 'none', bgcolor: '#83cfc4', color: '#092b30', fontWeight: 800, minWidth: 120, minHeight: 48, '&:hover': { bgcolor: '#a7e0d9' } }}>{index === slides.length - 1 ? t('pages.constituencyOnboarding.finish') : t('pages.constituencyOnboarding.next')}</Button>
+          <Button disabled={index === 0 && (!mobile || step === 0)} onClick={back} sx={{ color: '#e1f1ef', minHeight: 48, '&.Mui-disabled': { color: '#799a98' } }}>{t('pages.constituencyOnboarding.back')}</Button>
+          <Button variant="contained" onClick={next} sx={{ backgroundImage: 'none', bgcolor: '#83cfc4', color: '#092b30', fontWeight: 800, minWidth: 120, minHeight: 48, '&:hover': { bgcolor: '#a7e0d9' } }}>{index === slides.length - 1 ? t('pages.constituencyOnboarding.finish') : t('pages.constituencyOnboarding.next')}</Button>
         </Box>
       </Box>
     </Box>
