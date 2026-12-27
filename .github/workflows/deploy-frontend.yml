@@ -111,8 +111,8 @@ jobs:
       # Hashed assets → cache hard for a year (filenames change every build).
       - name: Sync immutable assets
         run: |
+          # Keep prior release assets for clients still using an older service worker.
           aws s3 sync dist/ s3://${{ steps.env.outputs.bucket }}/ \
-            --delete \
             --exclude "index.html" \
             --exclude "sw.js" \
             --exclude "registerSW.js" \
