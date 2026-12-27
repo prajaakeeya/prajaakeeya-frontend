@@ -71,6 +71,7 @@ import {
     type Constituency,
     type GPVillage,
 } from '../services/electionService';
+import { findUniqueConstituency, findUniqueWardByNumber } from '../utils/wardAutofill';
 
 type Municipality = { id: number; name: string; state: string };
 import { BRAND } from '../theme';
@@ -156,6 +157,29 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
     const [cityWards, setCityWards] = useState<Constituency[]>([]);
     const [loadingCityWards, setLoadingCityWards] = useState(false);
     const [selectedCityWard, setSelectedCityWard] = useState<Constituency | null>(null);
+    const [wardForAutofill, setWardForAutofill] = useState<Constituency | null>(null);
+    const [wardMappingNote, setWardMappingNote] = useState('');
+    const wardInputRef = useRef('');
+    const wardNumberInvalidRef = useRef(false);
+  const wardAutofillPendingRef = useRef(false);
+    const municipalityEditedRef = useRef(false);
+    const chosenCityWardRef = useRef<Constituency | null>(null);
+    const autoWardMunicipalityRef = useRef<number | null>(null);
+
+    const chooseCityWard = (ward: Constituency | null) => {
+      municipalityEditedRef.current = true;
+      chosenCityWardRef.current = ward;
+    wardAutofillPendingRef.current = !!ward;
+      wardInputRef.current = '';
+      wardNumberInvalidRef.current = false;
+      lokSabhaResolvedRef.current = true;
+      stateAssemblyResolvedRef.current = true;
+      setLokSabhaConstituency(null);
+      setStateAssemblyConstituency(null);
+      setSelectedCityWard(ward);
+      setWardForAutofill(ward);
+      setWardMappingNote('');
+    };
 
     // Gram Panchayat cascade
     const [gpStates, setGpStates] = useState<string[]>([]);
@@ -411,7 +435,12 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
         fetchConstituenciesByScope(selectedMunicipality.name)
             .then((resp) => {
                 if (cancelled) return;
-                setCityWards(Array.isArray(resp.data) ? resp.data : []);
+                const wards = Array.isArray(resp.data) ? resp.data : [];
+                setCityWards(wards);
+                if (autoWardMunicipalityRef.current === selectedMunicipality.id) {
+                  autoWardMunicipalityRef.current = null;
+                  if (wards.length === 1) chooseCityWard(wards[0]);
+                }
             })
             .catch(() => {
                 if (!cancelled) setCityWards([]);
@@ -423,6 +452,23 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
             cancelled = true;
         };
     }, [selectedMunicipality]);
+
+    // Resolve only an explicit, user-selected ward; saved profile hydration is left intact.
+    useEffect(() => {
+      if (!wardForAutofill || loadingConstituencies) return;
+      const ward = wardForAutofill as Constituency & {
+        assembly?: string | null;
+        parliamentary?: string | null;
+      };
+      const state = selectedMunicipality?.state;
+      const assembly = findUniqueConstituency(stateAssemblyOptions, ward.assembly, state);
+      const parliament = findUniqueConstituency(lokSabhaOptions, ward.parliamentary, state);
+      setStateAssemblyConstituency(assembly);
+      setLokSabhaConstituency(parliament);
+      setWardMappingNote(assembly && parliament ? '' : 'Mapping unavailable. Select any missing Assembly and Lok Sabha constituencies.');
+      wardAutofillPendingRef.current = false;
+      setWardForAutofill(null);
+    }, [wardForAutofill, loadingConstituencies, stateAssemblyOptions, lokSabhaOptions, selectedMunicipality]);
 
     // Pre-fill the Municipal Corporation cascade from the saved nested object
     // on /auth/me — it already carries `municipality`, `name`, `number`, etc.,
@@ -586,7 +632,9 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
             return {
                 ...base,
                 municipalCorporationConstituencyId:
-                    selectedCityWard?.id ?? initialIdsRef.current.municipal ?? null,
+                    municipalityEditedRef.current
+                      ? chosenCityWardRef.current?.id ?? null
+                      : selectedCityWard?.id ?? initialIdsRef.current.municipal ?? null,
                 gramPanchayatConstituencyId: null,
             };
         }
@@ -609,6 +657,18 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
 
     // Form submission
     const onSubmit = async (data: ProfileForm) => {
+    if (localBody === 'municipality' && wardAutofillPendingRef.current) {
+      setError('Please wait for the ward mapping to finish.');
+      return;
+    }
+    if (localBody === 'municipality' && municipalityEditedRef.current && chosenCityWardRef.current && (!lokSabhaConstituency || !stateAssemblyConstituency)) {
+      setError('Select the missing Assembly and Lok Sabha constituencies before saving.');
+      return;
+    }
+      if (localBody === 'municipality' && (wardNumberInvalidRef.current || (municipalityEditedRef.current && !chosenCityWardRef.current))) {
+        setError('Choose a ward from the selected municipality before saving.');
+        return;
+      }
 
         setLoading(true);
         setError('');
@@ -1166,7 +1226,12 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                         }
                                         isOptionEqualToValue={(a, b) => a.id === b.id}
                                         value={lokSabhaConstituency}
-                                        onChange={(_, v) => setLokSabhaConstituency(v)}
+                                        onChange={(_, v) => {
+                                          wardAutofillPendingRef.current = false;
+                                          setWardForAutofill(null);
+                                          lokSabhaResolvedRef.current = true;
+                                          setLokSabhaConstituency(v);
+                                        }}
                                         loading={loadingConstituencies}
                                         renderInput={(params) => (
                                             <TextField
@@ -1186,7 +1251,12 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                         }
                                         isOptionEqualToValue={(a, b) => a.id === b.id}
                                         value={stateAssemblyConstituency}
-                                        onChange={(_, v) => setStateAssemblyConstituency(v)}
+                                        onChange={(_, v) => {
+                                          wardAutofillPendingRef.current = false;
+                                          setWardForAutofill(null);
+                                          stateAssemblyResolvedRef.current = true;
+                                          setStateAssemblyConstituency(v);
+                                        }}
                                         loading={loadingConstituencies}
                                         renderInput={(params) => (
                                             <TextField
@@ -1225,6 +1295,18 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                             const v = e.target.value as 'municipality' | 'gram_panchayat' | '';
                                             const next = v === '' ? null : v;
                                             setLocalBody(next);
+                                            if (next !== 'municipality') {
+                                              municipalityEditedRef.current = true;
+                                              chosenCityWardRef.current = null;
+                                              autoWardMunicipalityRef.current = null;
+                                              wardInputRef.current = '';
+                                              wardNumberInvalidRef.current = false;
+                                              wardAutofillPendingRef.current = false;
+                                              setWardForAutofill(null);
+                                              setWardMappingNote('');
+                                              setSelectedMunicipality(null);
+                                              setSelectedCityWard(null);
+                                            }
                                             // Clear the *other* side's selection so it can't accidentally save.
                                             if (next === 'municipality') {
                                                 setSelectedGpState(null);
@@ -1288,6 +1370,19 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                         isOptionEqualToValue={(a, b) => a.id === b.id}
                                         value={selectedMunicipality}
                                         onChange={(_, v) => {
+                                            municipalityEditedRef.current = true;
+                                            chosenCityWardRef.current = null;
+                                            autoWardMunicipalityRef.current = v?.id ?? null;
+                                            lokSabhaResolvedRef.current = true;
+                                            stateAssemblyResolvedRef.current = true;
+                                            setLokSabhaConstituency(null);
+                                            setStateAssemblyConstituency(null);
+                                            wardInputRef.current = '';
+                                            wardNumberInvalidRef.current = false;
+                                            wardAutofillPendingRef.current = false;
+                                            setWardForAutofill(null);
+                                            setWardMappingNote('');
+                                            setCityWards([]);
                                             setSelectedMunicipality(v);
                                             setSelectedCityWard(null);
                                         }}
@@ -1310,16 +1405,44 @@ const ProfileCompletionPage = ({ hideLogout }: { hideLogout?: boolean } = {}) =>
                                         }
                                         isOptionEqualToValue={(a, b) => a.id === b.id}
                                         value={selectedCityWard}
-                                        onChange={(_, v) => setSelectedCityWard(v)}
+                                        onChange={(_, v) => chooseCityWard(v)}
+                                        onInputChange={(_, input, reason) => {
+                                          if (reason === 'input') {
+                                            wardInputRef.current = input;
+                                            wardNumberInvalidRef.current = true;
+                                            setWardMappingNote('');
+                                          }
+                                        }}
+                                        onKeyDown={(event) => {
+                                          if (event.key !== 'Enter') return;
+                                          const ward = findUniqueWardByNumber(cityWards, wardInputRef.current);
+                                          if (ward) {
+                                            (event as typeof event & { defaultMuiPrevented: boolean }).defaultMuiPrevented = true;
+                                            event.preventDefault();
+                                            chooseCityWard(ward);
+                                          }
+                                        }}
+                                        onBlur={() => {
+                                          const input = wardInputRef.current.trim();
+                                          if (!input) return;
+                                          const ward = findUniqueWardByNumber(cityWards, input);
+                                          if (ward) chooseCityWard(ward);
+                                          else {
+                                            wardNumberInvalidRef.current = true;
+                                            setWardMappingNote('Enter the full ward number or choose a ward.');
+                                          }
+                                        }}
                                         loading={loadingCityWards}
-                                        disabled={!selectedMunicipality}
+                                        disabled={!selectedMunicipality || loadingCityWards}
                                         renderInput={(params) => (
                                             <TextField
                                                 {...params}
                                                 label={t('pages.constituencyOnboarding.wardLabel') || 'City Corporation Ward'}
+                                                helperText={wardMappingNote || (selectedMunicipality && !loadingCityWards && cityWards.length === 0 ? 'No wards returned. Try again or verify the municipality.' : 'Enter the full ward number or choose a ward.')}
                                             />
                                         )}
                                     />
+                                    <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{t('pages.constituencyOnboarding.wardGuidance')}</Typography>
                                 </Grid>
                                 </>)}
 

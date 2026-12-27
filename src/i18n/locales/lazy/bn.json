@@ -1733,6 +1733,7 @@
       "localBodySkipLabel": "বাদ দিন — আমি কোনটির অন্তর্ভুক্ত নই",
       "corporationLabel": "পৌর কর্পোরেশন / পৌরসভা",
       "wardLabel": "পৌর কর্পোরেশন ওয়ার্ড",
+      "wardGuidance": "আপনার ওয়ার্ড নম্বর জেনে আপনার বিবরণ লিখুন।",
       "stateLabel": "রাজ্য",
       "districtLabel": "জেলা",
       "talukLabel": "তালুক",
