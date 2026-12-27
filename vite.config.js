@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 
+import { protectHtmlPrecache } from "./scripts/pwa-precache-integrity.mjs";
+
 export default defineConfig(({ command, mode }) => {
   // Load ALL env vars (empty prefix) so we can read the build-only, un-prefixed
   // SENTRY_* secrets here in the Node config. These are used solely to upload
@@ -87,6 +89,7 @@ export default defineConfig(({ command, mode }) => {
         ],
       },
       workbox: {
+        manifestTransforms: [protectHtmlPrecache],
         // Don't emit source maps for the generated service worker. When the
         // app build enables source maps (for Sentry upload), Workbox would
         // otherwise also emit sw.js.map / workbox-*.js.map into dist — and
