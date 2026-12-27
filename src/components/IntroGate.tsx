@@ -1,3 +1,4 @@
+import OfflineBanner from './OfflineBanner';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import IntroSlides from './IntroSlides';
@@ -14,7 +15,7 @@ export default function IntroGate() {
   const [mode] = useState(() => introMode(window.location.pathname, window.location.search, window.location.hash, import.meta.env.DEV));
   const [open, setOpen] = useState(mode !== null);
 
-  if (!open) return null;
+  if (!open) return <OfflineBanner />;
   return <IntroSlides onDone={() => {
     setOpen(false);
     if (mode === 'preview') {

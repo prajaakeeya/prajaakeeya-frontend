@@ -42,8 +42,9 @@ vi.mock('../services/electionService', () => ({
 }));
 
 // Mock the auth service — updateUserConstituencies returns the saved user.
-import { updateUserConstituencies } from '../services/authService';
+import { updateUserConstituencies, fetchProfile } from '../services/authService';
 vi.mock('../services/authService', () => ({
+  fetchProfile: vi.fn(() => Promise.resolve({ data: { id: 1, role: 'voter' } })),
   updateUserConstituencies: vi.fn(() =>
     Promise.resolve({ data: { id: 1, role: 'voter' } }),
   ),
@@ -117,6 +118,7 @@ describe('ConstituencyPickerDialog', () => {
 
     // handleSave awaits the service then calls onSaved() and onClose().
     await waitFor(() => expect(updateUserConstituencies).toHaveBeenCalled());
+    await waitFor(() => expect(fetchProfile).toHaveBeenCalled());
     await waitFor(() => expect(onSaved).toHaveBeenCalled());
     expect(onClose).toHaveBeenCalled();
   });

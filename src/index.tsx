@@ -108,7 +108,7 @@ const ThemedApp = () => {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Sentry.ErrorBoundary fallback={<ErrorFallback />}>
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <BrowserRouter>
           <App />
         </BrowserRouter>
       </Sentry.ErrorBoundary>

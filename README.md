@@ -57,7 +57,7 @@
 
 ## Prerequisites
 
-- **Node.js 20.x** (the CI/build pipeline uses Node 20)
+- **Node.js 24.12+** (tested on 24.14.0; GitHub Actions uses Node 24). Configure Amplify to use Node 24.12 or later before deploying; Firebase dependencies require it.
 - **npm** (local development) — the project also commits a **`yarn.lock`** because the Amplify deploy pipeline uses **yarn**. Use whichever you prefer locally, but keep lockfiles in sync.
 
 ---
@@ -191,7 +191,12 @@ npm run test:coverage   # run once + coverage report
 
 ## PWA / offline support
 
-The app is a Progressive Web App via `vite-plugin-pwa` (Workbox). It precaches the build, caches fonts and API responses, shows an **offline banner** when the network drops, and can be installed to the home screen. PWA behavior is **disabled in dev** and active in production builds — see the `VitePWA(...)` config in [`vite.config.js`](vite.config.js).
+The app is a Progressive Web App via `vite-plugin-pwa` (Workbox). It precaches the core shell and selected boot-time assets, caches fonts and API responses, shows an **offline banner** when the network drops, and can be installed to the home screen. PWA behavior is **disabled in dev** and active in production builds — see the `VitePWA(...)` config in [`vite.config.js`](vite.config.js).
+
+The postbuild check verifies selected cold-start assets in the generated service-worker precache. It is not a substitute for an offline browser test. The splash image and first intro slide are precached. Later intro images can be cached on demand when viewed online under an active service worker (up to nine entries for 30 days). Unvisited images and lazy routes are not guaranteed offline. The offline banner is shown during and after the intro.
+
+Workbox's glob dependency is temporarily overridden to 14.0.9 in npm and Yarn to address audit findings. This is outside Workbox's declared range; retest PWA generation and offline behavior when updating or removing the override.
+
 
 ---
 

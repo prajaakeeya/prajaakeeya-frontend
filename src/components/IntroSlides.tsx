@@ -1,3 +1,4 @@
+import OfflineBanner from './OfflineBanner';
 import wardSigns from './wardSigns.json';
 import sceneArt4 from './sceneArt4.json';
 import sceneArt3 from './sceneArt3.json';
@@ -52,6 +53,7 @@ export default function IntroSlides({ onDone }: { onDone: () => void }) {
   const slide = index === 7 ? (wardTranslations[lang] ?? wardTranslations.en) : localized ? { title: localized.titles[index], alt: localized.descriptions[index] } : slides[index];
   return (
     <Box ref={viewportRef} role="region" aria-label="Prajaakeeya introduction" sx={{ position: 'fixed', inset: 0, zIndex: 9000, overflowY: 'auto', bgcolor: '#0e2d34', color: '#f4f8f6', display: 'flex', flexDirection: 'column' }}>
+      <OfflineBanner />
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 3, pt: 2 }}>
         <Typography sx={{ fontWeight: 800, letterSpacing: '.12em', fontSize: 14 }}>PRAJAAKEEYA</Typography>
         <select aria-label="Language" value={lang} onChange={(event) => { void i18n.changeLanguage(event.target.value); }} style={{ color: '#f4f8f6', background: '#0e2d34', border: '1px solid #8dcfc8', borderRadius: 6, minHeight: 44, maxWidth: 105 }}>
