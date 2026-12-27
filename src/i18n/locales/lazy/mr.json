@@ -1733,6 +1733,7 @@
       "localBodySkipLabel": "वगळा — मी कोणत्याहीशी संबंधित नाही",
       "corporationLabel": "महानगरपालिका / नगरपालिका",
       "wardLabel": "महानगरपालिका प्रभाग",
+      "wardGuidance": "तुमचा प्रभाग क्रमांक शोधा आणि तुमचा तपशील भरा.",
       "stateLabel": "राज्य",
       "districtLabel": "जिल्हा",
       "talukLabel": "तालुका",

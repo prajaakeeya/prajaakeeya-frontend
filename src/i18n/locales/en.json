@@ -1740,6 +1740,7 @@
       "localBodySkipLabel": "Skip — I don't belong to either",
       "corporationLabel": "Corporation / Municipality",
       "wardLabel": "City Corporation Ward",
+      "wardGuidance": "Find out your ward number and enter your details.",
       "stateLabel": "State",
       "districtLabel": "District",
       "talukLabel": "Taluk",

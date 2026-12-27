@@ -1733,6 +1733,7 @@
       "localBodySkipLabel": "छोड़ें — मैं किसी के भी अंतर्गत नहीं हूँ",
       "corporationLabel": "नगर निगम / नगरपालिका",
       "wardLabel": "नगर निगम वार्ड",
+      "wardGuidance": "अपना वार्ड नंबर पता करें और अपने विवरण दर्ज करें।",
       "stateLabel": "राज्य",
       "districtLabel": "जिला",
       "talukLabel": "तालुक",
