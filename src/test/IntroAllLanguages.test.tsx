@@ -8,6 +8,7 @@ import one from '../components/introTranslations1.json';
 import two from '../components/introTranslations2.json';
 import three from '../components/introTranslations3.json';
 import four from '../components/introTranslations4.json';
+import partyNominationTranslations from '../components/partyNominationTranslations';
 import art1 from '../components/sceneArt1.json';
 import art2 from '../components/sceneArt2.json';
 import art3 from '../components/sceneArt3.json';
@@ -35,6 +36,7 @@ describe('all intro languages', () => {
   it('covers every supported non-English language and follows the selector through the slides', async () => {
     const codes = LANGUAGES.map(({ code }) => code).filter(code => code !== 'en');
     expect(Object.keys(translations).sort()).toEqual([...codes].sort());
+    expect(Object.keys(partyNominationTranslations).sort()).toEqual([...codes, 'en'].sort());
     for (const set of [artwork, wardArtwork, evaluationArtwork]) expect(Object.keys(set).sort()).toEqual([...codes].sort());
     for (const code of codes) {
       const data = translations[code];
@@ -63,6 +65,11 @@ describe('all intro languages', () => {
           const caption = data.frames[slide][step];
           if (caption) expect(screen.getAllByText(caption).length).toBeGreaterThan(0);
           if (slide < counts.length - 1) fireEvent.click(screen.getByRole('button', { name: i18n.t('pages.constituencyOnboarding.next') }));
+        }
+        if (slide === 0) {
+          expect(screen.getByRole('heading', { name: partyNominationTranslations[code].title })).toBeInTheDocument();
+          expect(screen.getByRole('img', { name: partyNominationTranslations[code].alt })).toHaveAttribute('src', '/intro-slides-20261227/upp-party-nomination.png');
+          fireEvent.click(screen.getByRole('button', { name: i18n.t('pages.constituencyOnboarding.next') }));
         }
       }
       unmount();

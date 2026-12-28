@@ -1,4 +1,5 @@
 import OfflineBanner from './OfflineBanner';
+import partyNominationTranslations from './partyNominationTranslations';
 import wardSigns from './wardSigns.json';
 import sceneArt4 from './sceneArt4.json';
 import sceneArt3 from './sceneArt3.json';
@@ -35,22 +36,25 @@ const slides = [
   { title: 'Join the change', alt: 'Join the change at prajaakeeya.org.' },
 ];
 
-export default function IntroSlides({ onDone }: { onDone: () => void }) {
-  const [index, setIndex] = useState(0);
+export default function IntroSlides({ onDone, includePartyNomination = true }: { onDone: () => void; includePartyNomination?: boolean }) {
+  const [pageIndex, setPageIndex] = useState(0);
+  const isPartyNomination = includePartyNomination && pageIndex === 1;
+  const index = includePartyNomination ? (pageIndex > 1 ? pageIndex - 1 : 0) : pageIndex;
+  const total = slides.length + (includePartyNomination ? 1 : 0);
   const [step, setStep] = useState(0);
   const { i18n, t } = useTranslation();
   const lang = LANGUAGES.find((item) => i18n.language?.startsWith(item.code))?.code ?? 'en';
   const localized = translations[lang];
   const mobile = useMediaQuery('(max-width:599.95px)') || !!localized;
   const counts = [3, 3, 2, 2, 2, 3, 4, 2, 1];
-  const next = () => { if (mobile && step < counts[index] - 1) setStep(step + 1); else if (index === slides.length - 1) onDone(); else { setIndex(index + 1); setStep(0); } };
-  const back = () => { if (mobile && step > 0) setStep(step - 1); else if (index > 0) { setIndex(index - 1); setStep(mobile ? counts[index - 1] - 1 : 0); } };
+  const next = () => { if (mobile && step < (isPartyNomination ? 1 : counts[index]) - 1) setStep(step + 1); else if (pageIndex === total - 1) onDone(); else { setPageIndex(pageIndex + 1); setStep(0); } };
+  const back = () => { if (mobile && step > 0) setStep(step - 1); else if (pageIndex > 0) { const previousCount = includePartyNomination && pageIndex === 2 ? 1 : counts[includePartyNomination ? Math.max(0, pageIndex - 2) : pageIndex - 1]; setPageIndex(pageIndex - 1); setStep(mobile ? previousCount - 1 : 0); } };
   useEffect(() => { setStep(0); }, [mobile]);
   const viewportRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (viewportRef.current) viewportRef.current.scrollTop = 0;
-  }, [index, step]);
-  const slide = index === 7 ? (wardTranslations[lang] ?? wardTranslations.en) : localized ? { title: localized.titles[index], alt: localized.descriptions[index] } : slides[index];
+  }, [pageIndex, step]);
+  const slide = isPartyNomination ? (partyNominationTranslations[lang] ?? partyNominationTranslations.en) : index === 7 ? (wardTranslations[lang] ?? wardTranslations.en) : localized ? { title: localized.titles[index], alt: localized.descriptions[index] } : slides[index];
   return (
     <Box ref={viewportRef} role="region" aria-label="Prajaakeeya introduction" sx={{ position: 'fixed', inset: 0, zIndex: 9000, overflowY: 'auto', bgcolor: '#0e2d34', color: '#f4f8f6', display: 'flex', flexDirection: 'column' }}>
       <OfflineBanner />
@@ -62,9 +66,10 @@ export default function IntroSlides({ onDone }: { onDone: () => void }) {
         <Button onClick={onDone} sx={{ color: '#d7eeeb', minHeight: 44 }}>{t('pages.constituencyOnboarding.skip')}</Button>
       </Box>
       <Box component="main" sx={{ width: '100%', maxWidth: 900, mx: 'auto', px: { xs: 2, sm: 4 }, pb: { xs: 1, sm: 4 }, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'center' }}>
-        <Typography sx={{ color: '#8dcfc8', fontWeight: 700, letterSpacing: '.14em', fontSize: 12, mb: 1 }}>PRAJAAKEEYA SOP</Typography>
+        <Typography sx={{ color: '#8dcfc8', fontWeight: 700, letterSpacing: '.14em', fontSize: 12, mb: 1 }}>{isPartyNomination ? 'PRAJAAKEEYA' : 'PRAJAAKEEYA SOP'}</Typography>
         <Typography component="h1" sx={{ fontWeight: 800, fontSize: { xs: localized ? 20 : 24, sm: 32 }, lineHeight: 1.2, mb: { xs: 1, sm: 2 } }}>{slide.title}</Typography>
-        <Box sx={{ borderRadius: 2, overflow: 'hidden', bgcolor: '#f8f4e9', boxShadow: '0 12px 35px #0004' }}>
+        <Box sx={{ borderRadius: 2, overflow: 'hidden', width: isPartyNomination ? 'fit-content' : undefined, maxWidth: '100%', mx: isPartyNomination ? 'auto' : undefined, bgcolor: '#f8f4e9', boxShadow: '0 12px 35px #0004' }}>
+          {isPartyNomination ? <Box component="img" src="/intro-slides-20261227/upp-party-nomination.png" alt={slide.alt} sx={{ display: "block", maxWidth: "100%", maxHeight: { xs: "58vh", sm: "65vh" }, width: "auto", height: "auto", mx: "auto" }} /> : <>
           {index === 0 && <CandidatePortrait alt={slide.alt} step={step} labels={localized?.frames[0]} force={!!localized} />}
         {hasSequencePortrait(index) && <SequencePortrait index={index} alt={slide.alt} step={step} labels={localized?.frames[index]} force={!!localized} art={({...sceneArt1, ...sceneArt2, ...sceneArt3, ...sceneArt4} as Record<string, Record<string, string>>)[lang]} />}
         {hasPanoramaPortrait(index) && <PanoramaPortrait index={index} alt={slide.alt} step={step} force={!!localized} art={localized ? { ...({...sceneArt1, ...sceneArt2, ...sceneArt3, ...sceneArt4} as Record<string, Record<string, string>>)[lang], ...(wardSigns as Record<string, Record<string, string>>)[lang] } : undefined} />}
@@ -74,12 +79,13 @@ export default function IntroSlides({ onDone }: { onDone: () => void }) {
             {index === 7 && lang !== 'en' && <Box aria-hidden="true" sx={{ position: 'absolute', top: '7%', left: '20%', width: '60%', height: '8%', bgcolor: '#f8f4e9' }} />}
           </Box>
 
+          </>}
         </Box>
         <Typography sx={{ mt: { xs: 1, sm: 2 }, fontSize: { xs: localized ? 13 : 14, sm: 16 }, lineHeight: { xs: localized ? 1.25 : 1.35, sm: 1.5 }, color: '#e1f1ef' }}>{slide.alt}</Typography>
-        <Typography aria-live="polite" sx={{ color: '#b4d6d3', mt: { xs: 1, sm: 2 }, mb: 1, fontSize: 14 }}>{localized ? formatCounter(localized.slide, index + 1, slides.length) : `Slide ${index + 1} of ${slides.length}`}{mobile && counts[index] > 1 ? ` · ${localized ? formatCounter(localized.frame, step + 1, counts[index]) : `Frame ${step + 1} of ${counts[index]}`}` : ''}</Typography>
+        <Typography aria-live="polite" sx={{ color: '#b4d6d3', mt: { xs: 1, sm: 2 }, mb: 1, fontSize: 14 }}>{localized ? formatCounter(localized.slide, pageIndex + 1, total) : `Slide ${pageIndex + 1} of ${total}`}{!isPartyNomination && mobile && counts[index] > 1 ? ` · ${localized ? formatCounter(localized.frame, step + 1, counts[index]) : `Frame ${step + 1} of ${counts[index]}`}` : ''}</Typography>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
-          <Button disabled={index === 0 && (!mobile || step === 0)} onClick={back} sx={{ color: '#e1f1ef', minHeight: 48, '&.Mui-disabled': { color: '#799a98' } }}>{t('pages.constituencyOnboarding.back')}</Button>
-          <Button variant="contained" onClick={next} sx={{ backgroundImage: 'none', bgcolor: '#83cfc4', color: '#092b30', fontWeight: 800, minWidth: 120, minHeight: 48, '&:hover': { bgcolor: '#a7e0d9' } }}>{index === slides.length - 1 ? t('pages.constituencyOnboarding.finish') : t('pages.constituencyOnboarding.next')}</Button>
+          <Button disabled={pageIndex === 0 && (!mobile || step === 0)} onClick={back} sx={{ color: '#e1f1ef', minHeight: 48, '&.Mui-disabled': { color: '#799a98' } }}>{t('pages.constituencyOnboarding.back')}</Button>
+          <Button variant="contained" onClick={next} sx={{ backgroundImage: 'none', bgcolor: '#83cfc4', color: '#092b30', fontWeight: 800, minWidth: 120, minHeight: 48, '&:hover': { bgcolor: '#a7e0d9' } }}>{pageIndex === total - 1 ? t('pages.constituencyOnboarding.finish') : t('pages.constituencyOnboarding.next')}</Button>
         </Box>
       </Box>
     </Box>
