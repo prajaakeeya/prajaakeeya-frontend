@@ -22,3 +22,9 @@ describe('SOP introduction', () => {
     expect(screen.getByText('SOP content')).toBeInTheDocument();
   });
 });
+it('keeps Party nomination out of the SOP intro', () => {
+  render(<SopIntro><div>SOP content</div></SopIntro>);
+  fireEvent.click(screen.getByRole('button', { name: 'pages.constituencyOnboarding.next' }));
+  expect(screen.getByRole('heading', { name: 'Regular election' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Party nomination' })).not.toBeInTheDocument();
+});

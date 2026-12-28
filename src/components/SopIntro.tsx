@@ -3,5 +3,5 @@ import IntroSlides from './IntroSlides';
 
 export default function SopIntro({ children }: { children: ReactNode }) {
     const [open, setOpen] = useState(true);
-    return open ? <IntroSlides onDone={() => setOpen(false)} /> : <>{children}</>;
+    return open ? <IntroSlides includePartyNomination={false} onDone={() => setOpen(false)} /> : <>{children}</>;
 }
