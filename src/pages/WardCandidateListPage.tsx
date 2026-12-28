@@ -540,6 +540,12 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
   // True only when we have both the type AND the user's stored ID — i.e. we can
   // skip the filter UI and load aspirants directly.
   const autoFilterMode = Boolean(autoElectionType && autoUserConstituencyId);
+  // Use the current ward record, not a restored filter object that may be stale.
+  const wardReservation = isMunicipalElection && selectedConstituency
+    ? (autoFilterMode
+      ? (selectedConstituency.id === autoUserConstituencyId ? user?.municipalCorporationConstituency?.category : undefined)
+      : cityConstituencies.find((ward) => ward.id === selectedConstituency.id)?.category)?.trim()
+    : undefined;
   // True when ?type= is present but the user hasn't saved that constituency.
   const missingConstituencyForType = isAutoTypeMode && !autoUserConstituencyId;
 
@@ -2159,6 +2165,11 @@ const WardCandidateListPage = ({ embedded = false }: WardCandidateListPageProps 
                       : ''}
               </Typography>
             </Box>
+            {wardReservation && (
+              <Typography variant="body2" sx={{ color: isDark ? 'rgba(255,255,255,0.8)' : 'text.secondary', fontWeight: 600 }}>
+                {t('pages.constituencyOnboarding.wardReservation', { defaultValue: 'Ward reservation (as recorded)' })}: {wardReservation}
+              </Typography>
+            )}
             {constituencyStats && (
               <Box
                 sx={{

@@ -21,6 +21,7 @@
 //   - Auth store seeded with a voter that has saved constituencies.
 
 import { renderWithProviders, screen, fireEvent } from './test-utils';
+import { act } from '@testing-library/react';
 import WardCandidateListPage from '../pages/WardCandidateListPage';
 import useAuthStore from '../store/useAuthStore';
 
@@ -128,6 +129,50 @@ describe('WardCandidateListPage', () => {
       } as any,
       isAuthenticated: true,
     } as any);
+  });
+
+  it('shows the recorded ward reservation in the voter municipal aspirants view', async () => {
+    useAuthStore.setState((state) => ({
+      user: { ...state.user!, municipalCorporationConstituency: { id: 30, number: 'N-40', name: 'Ward One', category: 'Backward Class "A" (Women)' } },
+    }));
+    renderWithProviders(<WardCandidateListPage />, { route: '/?type=municipal_corporation' });
+    const reservation = await screen.findByText(/Backward Class/);
+    expect(reservation).toHaveTextContent('Ward reservation');
+    expect(reservation).toHaveTextContent('Backward Class "A" (Women)');
+    act(() => {
+      useAuthStore.setState((state) => ({
+        user: { ...state.user!, municipalCorporationConstituency: { id: 30, number: 'N-40', name: 'Ward One', category: 'General' } },
+      }));
+    });
+    expect(screen.getByText(/Ward reservation/)).toHaveTextContent('General');
+    act(() => {
+      useAuthStore.setState((state) => ({
+        user: { ...state.user!, municipalCorporationConstituency: { id: 30, number: 'N-40', name: 'Ward One', category: null } },
+      }));
+    });
+    expect(screen.queryByText(/Ward reservation/)).not.toBeInTheDocument();
+    act(() => {
+      useAuthStore.setState((state) => ({
+        user: { ...state.user!, municipalCorporationConstituency: { id: 31, number: 'N-41', name: 'Ward Two', category: 'Scheduled Caste (Women)' } },
+      }));
+    });
+    expect(await screen.findByText(/Ward reservation/)).toHaveTextContent('Scheduled Caste (Women)');
+    expect(screen.getByText(/N-41/)).toBeInTheDocument();
+  });
+
+  it('omits the reservation when the selected ward has no recorded category', async () => {
+    renderWithProviders(<WardCandidateListPage />, { route: '/?type=municipal_corporation' });
+    await screen.findByText(/Ward One/);
+    expect(screen.queryByText(/Ward reservation/)).not.toBeInTheDocument();
+  });
+
+  it('does not display a ward reservation in the assembly view', async () => {
+    useAuthStore.setState((state) => ({
+      user: { ...state.user!, municipalCorporationConstituency: { id: 30, name: 'Ward One', category: 'General' } },
+    }));
+    renderWithProviders(<WardCandidateListPage />, { route: '/?type=state_assembly' });
+    await screen.findByText(/SA One/);
+    expect(screen.queryByText(/Ward reservation/)).not.toBeInTheDocument();
   });
 
   it('renders the page header title', () => {
