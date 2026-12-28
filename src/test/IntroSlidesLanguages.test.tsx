@@ -10,7 +10,7 @@ describe('intro ward localization', () => {
     expect(Object.keys(wardTranslations).sort()).toEqual(LANGUAGES.map(({ code }) => code).sort());
     await i18n.changeLanguage('en');
     const { unmount } = render(<IntroSlides onDone={() => {}} />);
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 9; i++) {
       fireEvent.click(screen.getByRole('button', { name: i18n.t('pages.constituencyOnboarding.next') }));
     }
     for (const { code } of LANGUAGES) {

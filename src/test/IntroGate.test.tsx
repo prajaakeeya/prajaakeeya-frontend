@@ -26,11 +26,11 @@ describe('intro gate', () => {
     expect(screen.queryByRole('region', { name: 'Prajaakeeya introduction' })).toBeNull();
   });
 
-  it('advances through nine slides and continues', () => {
+  it('advances through eleven slides and continues', () => {
     window.history.replaceState({}, '', '/');
     render(<MemoryRouter><IntroGate /></MemoryRouter>);
-    for (let i = 0; i < 9; i++) fireEvent.click(screen.getByRole('button', { name: 'pages.constituencyOnboarding.next' }));
-    expect(screen.getByText('Slide 10 of 10')).toBeInTheDocument();
+    for (let i = 0; i < 10; i++) fireEvent.click(screen.getByRole('button', { name: 'pages.constituencyOnboarding.next' }));
+    expect(screen.getByText('Slide 11 of 11')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'pages.constituencyOnboarding.finish' }));
     expect(screen.queryByRole('region', { name: 'Prajaakeeya introduction' })).toBeNull();
   });

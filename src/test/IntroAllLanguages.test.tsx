@@ -32,6 +32,8 @@ const artKeys: Record<number, string[]> = {
   7: ['hotel', 'inn', 'welcome', 'garden'],
 };
 
+import ideologyTranslations from '../components/ideologyTranslations.json';
+
 describe('all intro languages', () => {
   it('covers every supported non-English language and follows the selector through the slides', async () => {
     const codes = LANGUAGES.map(({ code }) => code).filter(code => code !== 'en');
@@ -47,7 +49,9 @@ describe('all intro languages', () => {
       await i18n.changeLanguage('en');
       const { unmount } = render(<IntroSlides onDone={() => {}} />);
       fireEvent.change(screen.getByLabelText('Language'), { target: { value: code } });
-      await waitFor(() => expect(screen.getByRole('heading', { name: data.titles[0] })).toBeInTheDocument());
+      await waitFor(() => expect(screen.getByRole('heading', { name: (ideologyTranslations as Record<string, { title: string }>)[code].title })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('pages.constituencyOnboarding.next') }));
+    await waitFor(() => expect(screen.getByRole('heading', { name: data.titles[0] })).toBeInTheDocument());
       for (let slide = 0; slide < counts.length; slide++) {
         const title = slide === 7 ? wardTranslations[code].title : data.titles[slide];
         const description = slide === 7 ? wardTranslations[code].alt : data.descriptions[slide];
