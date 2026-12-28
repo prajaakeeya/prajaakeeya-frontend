@@ -1,3 +1,4 @@
+import partyNominationHeadlines from './partyNominationHeadlines.json';
 import OfflineBanner from './OfflineBanner';
 import partyNominationTranslations from './partyNominationTranslations';
 import wardSigns from './wardSigns.json';
@@ -68,8 +69,8 @@ export default function IntroSlides({ onDone, includePartyNomination = true }: {
       <Box component="main" sx={{ width: '100%', maxWidth: 900, mx: 'auto', px: { xs: 2, sm: 4 }, pb: { xs: 1, sm: 4 }, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'center' }}>
         <Typography sx={{ color: '#8dcfc8', fontWeight: 700, letterSpacing: '.14em', fontSize: 12, mb: 1 }}>{isPartyNomination ? 'PRAJAAKEEYA' : 'PRAJAAKEEYA SOP'}</Typography>
         <Typography component="h1" sx={{ fontWeight: 800, fontSize: { xs: localized ? 20 : 24, sm: 32 }, lineHeight: 1.2, mb: { xs: 1, sm: 2 } }}>{slide.title}</Typography>
-        <Box sx={{ borderRadius: 2, overflow: 'hidden', width: isPartyNomination ? 'fit-content' : undefined, maxWidth: '100%', mx: isPartyNomination ? 'auto' : undefined, bgcolor: '#f8f4e9', boxShadow: '0 12px 35px #0004' }}>
-          {isPartyNomination ? <Box component="img" src="/intro-slides-20261227/upp-party-nomination.png" alt={slide.alt} sx={{ display: "block", maxWidth: "100%", maxHeight: { xs: "58vh", sm: "65vh" }, width: "auto", height: "auto", mx: "auto" }} /> : <>
+        <Box sx={{ borderRadius: 2, overflow: 'hidden', width: isPartyNomination ? { xs: 'min(100%, 52.1vh)', sm: 'min(100%, 58.4vh)' } : undefined, maxWidth: '100%', mx: isPartyNomination ? 'auto' : undefined, bgcolor: isPartyNomination ? 'transparent' : '#f8f4e9', boxShadow: '0 12px 35px #0004' }}>
+          {isPartyNomination ? <Box sx={{ width: '100%' }}><Box component="p" sx={{ m: 0, mx: '3.5%', width: '93%', boxSizing: 'border-box', borderRadius: '8px 8px 0 0', px: { xs: 1.25, sm: 1.75 }, py: 1, bgcolor: '#f8f4e9', textAlign: 'center', fontSize: { xs: 13, sm: 16 }, lineHeight: 1.2, fontWeight: 700, color: '#30251e', overflowWrap: 'anywhere' }}>{(partyNominationHeadlines as Record<string, string>)[lang] ?? partyNominationHeadlines.en}</Box><Box sx={{ overflow: 'hidden' }}><Box component="img" src="/intro-slides-20261227/upp-party-nomination.png" alt={slide.alt} sx={{ display: 'block', width: '100%', height: 'auto', mt: '-16.1%' }} /></Box></Box> : <>
           {index === 0 && <CandidatePortrait alt={slide.alt} step={step} labels={localized?.frames[0]} force={!!localized} />}
         {hasSequencePortrait(index) && <SequencePortrait index={index} alt={slide.alt} step={step} labels={localized?.frames[index]} force={!!localized} art={({...sceneArt1, ...sceneArt2, ...sceneArt3, ...sceneArt4} as Record<string, Record<string, string>>)[lang]} />}
         {hasPanoramaPortrait(index) && <PanoramaPortrait index={index} alt={slide.alt} step={step} force={!!localized} art={localized ? { ...({...sceneArt1, ...sceneArt2, ...sceneArt3, ...sceneArt4} as Record<string, Record<string, string>>)[lang], ...(wardSigns as Record<string, Record<string, string>>)[lang] } : undefined} />}
