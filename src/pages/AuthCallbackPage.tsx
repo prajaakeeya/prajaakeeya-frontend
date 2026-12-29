@@ -70,7 +70,10 @@ const AuthCallbackPage = () => {
     } else {
       setAuth(jwt, user);
     }
-    navigate('/user/dashboard', { replace: true });
+    try { localStorage.setItem('__PRAJKP_ONBOARDING__', 'complete'); } catch { /* ignore storage errors */ }
+    const isPortalRegister = sessionStorage.getItem('__PORTAL_REGISTER__') === '1';
+    sessionStorage.removeItem('__PORTAL_REGISTER__');
+    navigate(isPortalRegister ? '/portal' : '/', { replace: true });
   };
 
   // COOKIE_AUTH callback: ?code=<one-time>&state=<csrf>. Verify CSRF, exchange
@@ -172,7 +175,12 @@ const AuthCallbackPage = () => {
   if (showError) {
     return (
       <Box sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 3 }}>
-        <Stack spacing={2} alignItems="center" maxWidth={420}>
+        <Stack
+          spacing={2}
+          sx={{
+            alignItems: "center",
+            maxWidth: 420
+          }}>
           <Alert severity="error" sx={{ width: '100%' }}>
             {error || stateError || 'Missing authentication token'}
           </Alert>

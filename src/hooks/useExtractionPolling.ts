@@ -7,7 +7,7 @@ import apiClient from '../services/apiClient';
 const POLL_INTERVAL_MS = 30_000;
 
 const useExtractionPolling = (onUpdate: (data: unknown) => void) => {
-  const intervalRef = useRef<NodeJS.Timeout>();
+  const intervalRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   useEffect(() => {
     // Guard the poll so a transient failure doesn't surface as an unhandled

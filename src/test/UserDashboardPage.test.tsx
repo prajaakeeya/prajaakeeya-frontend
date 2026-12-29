@@ -88,11 +88,11 @@ describe('UserDashboardPage', () => {
     } as any);
   });
 
-  it('renders the desktop hero banner heading', () => {
+  it('renders the desktop hero banner heading', async () => {
     renderWithProviders(<UserDashboardPage />, { route: '/user/dashboard' });
     // Non-aspirant hero shows the English brand line ("The Real Prajaakeeya")
     // since i18n.language is 'en'.
-    expect(screen.getByText('The Real Prajaakeeya')).toBeInTheDocument();
+    expect(await screen.findByText('The Real Prajaakeeya')).toBeInTheDocument();
   });
 
   it('renders the embedded aspirants list (WardCandidateListPage)', () => {
@@ -109,7 +109,10 @@ describe('UserDashboardPage', () => {
     expect(await screen.findByText('1,234')).toBeInTheDocument();
   });
 
-  // NOTE: the action-tile navigation tests (Register-as-Aspirant, Public Issues,
-  // etc.) were removed — those tiles no longer live on the dashboard. The nav
-  // moved to the shared header (UserLayout), which owns that behavior now.
+  it('renders the action tiles on desktop', () => {
+    renderWithProviders(<UserDashboardPage />, { route: '/user/dashboard' });
+    expect(screen.getByText('userDashboard.actions.registeredAspirants')).toBeInTheDocument();
+    expect(screen.getByText('userDashboard.actions.civicIssues')).toBeInTheDocument();
+    expect(screen.getByText('userDashboard.actions.howUPPWorks')).toBeInTheDocument();
+  });
 });
